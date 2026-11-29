@@ -64,7 +64,8 @@ def run(args) -> dict:
         n_subjects = max(1, args.count // len(compare))
         specs = build_batch(n_subjects, forced_themes=args.themes, when=when,
                             seed=args.seed)
-        jobs = [(s, q, f"{s.pid}__{q}") for s in specs for q in compare]
+        # Short compare suffix (_m/_h) keeps ids <=32; pairs share one title.
+        jobs = [(s, q, f"{s.pid}_{q[0]}") for s in specs for q in compare]
     else:
         specs = build_batch(args.count, forced_themes=args.themes, when=when,
                             seed=args.seed)
@@ -73,6 +74,7 @@ def run(args) -> dict:
     site = args.out
     accepted: list[dict] = []
     rejected: list[dict] = []
+    subject_title: dict[str, tuple] = {}  # one title/tags per subject (pair)
     qc_in = qc_out = 0
     stopped = None
 
@@ -92,6 +94,14 @@ def run(args) -> dict:
         if not passed(qc):
             rejected.append({"id": eid, "qc": qc})
             continue
+
+        # One title per subject: the first accepted variant sets it; its pair
+        # (medium/high of the same subject) reuses it.
+        if spec.pid in subject_title:
+            tr, te, tg = subject_title[spec.pid]
+            qc = {**qc, "title_ru": tr, "title_en": te, "tags": tg}
+        else:
+            subject_title[spec.pid] = (qc["title_ru"], qc["title_en"], qc["tags"])
 
         img = load_image(res.image_bytes)
         w = warmth(img)

@@ -44,7 +44,9 @@ def render_gallery(accepted: list[dict], rejected: list[dict], summary: dict,
          "| preview | id (copy to reject) | title | style · palette · time | quality | AI | warmth |",
          "|---|---|---|---|---|---|---|"]
     for it in accepted:
-        thumb = it["files"]["thumb"]
+        # GALLERY.md lives at the repo root; previews live under site/, so the
+        # rendered path must be site/previews/... for GitHub (web + mobile).
+        thumb = f"site/{it['files']['thumb']}"
         qc = it.get("_qc", {})
         L.append(
             f"| <img src=\"{thumb}\" width=\"150\"> | `{it['id']}` | "

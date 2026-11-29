@@ -16,6 +16,9 @@ import yaml
 from . import config
 from .utils import slugify
 
+_ID_STOPWORDS = {"with", "over", "under", "and", "the", "from", "into", "onto",
+                 "fresh", "pale", "deep", "soft", "bright", "little", "scene"}
+
 NEGATIVE_BASE = (
     "text, letters, words, numbers, caption, signature, watermark, logo, frame, "
     "border, collage, split screen, UI, deformed hands, extra fingers, extra "
@@ -140,7 +143,7 @@ def build_batch(count: int, *, forced_themes=None, when=None, seed=0) -> list[Pr
     viewpoints = styles_doc["viewpoints"]
 
     max_warm = int(math.floor(count * config.MAX_WARM_FRACTION))
-    _, tagsets = _existing_tag_index()
+    existing_ids, tagsets = _existing_tag_index()
     used_ids: set[str] = set()
 
     specs: list[PromptSpec] = []
@@ -178,12 +181,16 @@ def build_batch(count: int, *, forced_themes=None, when=None, seed=0) -> list[Pr
             "large empty areas. Portrait 2:3 composition. Single scene."
         )
 
-        base_id = f"{cat_key}_{slugify(subject)}"[:48].strip("_")
-        pid = base_id
-        n = 2
-        while pid in used_ids:
-            pid = f"{base_id}_{n}"
-            n += 1
+        # Short, catalogue-style id: {theme}_{1-2 keywords}_{NN}, <=32 chars
+        # (e.g. winter_snowy_forest_01). Unique vs the existing catalogue + batch.
+        kws = [w for w in slugify(subject).split("_")
+               if len(w) > 3 and w not in _ID_STOPWORDS][:2]
+        prefix = f"{theme_key}_{'_'.join(kws)}".strip("_")[:26].strip("_")
+        nn = 1
+        pid = f"{prefix}_{nn:02d}"
+        while pid in used_ids or pid in existing_ids:
+            nn += 1
+            pid = f"{prefix}_{nn:02d}"
         used_ids.add(pid)
 
         af = at = None
