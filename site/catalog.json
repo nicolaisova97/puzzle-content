@@ -1,6 +1,109 @@
 {
   "schema": "snappuzzle.catalog/1",
   "base_url": "https://nicolaisova97.github.io/puzzle-content/",
-  "count": 0,
-  "items": []
+  "count": 3,
+  "items": [
+    {
+      "id": "seasonal_snowy_forest_at_dusk_deep_blue_shadows",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Сезонное",
+        "en": "Snowy Forest Dusk"
+      },
+      "tags": [
+        "snowy",
+        "forest",
+        "dusk",
+        "deep",
+        "blue",
+        "shadows"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-1)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/seasonal_snowy_forest_at_dusk_deep_blue_shadows.webp",
+        "thumb": "previews/seasonal_snowy_forest_at_dusk_deep_blue_shadows.webp"
+      },
+      "style": "painterly",
+      "palette": "cold_blue",
+      "time_of_day": "morning",
+      "warmth": -0.013,
+      "theme": "winter"
+    },
+    {
+      "id": "seasonal_mountain_village_under_fresh_snow_cool",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Сезонное",
+        "en": "Mountain Village Under"
+      },
+      "tags": [
+        "mountain",
+        "village",
+        "under",
+        "fresh",
+        "snow",
+        "cool"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-1)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/seasonal_mountain_village_under_fresh_snow_cool.webp",
+        "thumb": "previews/seasonal_mountain_village_under_fresh_snow_cool.webp"
+      },
+      "style": "photo",
+      "palette": "warm",
+      "time_of_day": "night",
+      "warmth": 0.549,
+      "theme": "winter"
+    },
+    {
+      "id": "seasonal_northern_lights_over_a_snowfield_night",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Сезонное",
+        "en": "Northern Lights Over"
+      },
+      "tags": [
+        "northern",
+        "lights",
+        "over",
+        "snowfield",
+        "night",
+        "sky"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-1)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/seasonal_northern_lights_over_a_snowfield_night.webp",
+        "thumb": "previews/seasonal_northern_lights_over_a_snowfield_night.webp"
+      },
+      "style": "vintage_book",
+      "palette": "night",
+      "time_of_day": "fog",
+      "warmth": -0.011,
+      "theme": "winter"
+    }
+  ]
 }
