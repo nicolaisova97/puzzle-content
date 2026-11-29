@@ -28,6 +28,14 @@ def _write(path: str, data: bytes):
         f.write(data)
 
 
+def _existing_titles() -> list[str]:
+    try:
+        d = json.load(open(config.EXISTING_CATALOG, encoding="utf-8"))
+        return [it["title"]["en"] for it in d.get("items", [])]
+    except Exception:
+        return []
+
+
 def _enforce_diversity(accepted: list[dict], rejected: list[dict]) -> list[dict]:
     """Backstop on MEASURED warmth: if more than the cap came out warm, drop the
     warmest extras (the prompt builder already caps warm palettes)."""
@@ -56,19 +64,28 @@ def run(args) -> dict:
     when = dt.date.fromisoformat(args.date) if args.date else dt.date.today()
     budget = Budget(max_cost_usd=args.max_cost, max_images=args.max_images)
 
-    # Build the job list: (spec, quality, entry_id). In --compare mode the same
-    # subjects are generated at each listed quality (e.g. medium,high) so the PR
-    # shows side-by-side pairs; otherwise one image per subject.
     compare = [q.strip() for q in args.compare.split(",")] if args.compare else None
+    n_subjects = max(1, args.count // len(compare)) if compare else args.count
+
+    # Creative-director step: brainstorm ~3-4x ideas, score (wow + puzzle), pick
+    # the best n_subjects. Disabled with --no-ideas or CREATIVE_DIRECTOR=0.
+    cd_ideas = []
+    ideas = None
+    if config.CREATIVE_DIRECTOR and not args.no_ideas:
+        from . import creative_director as cd
+        from .prompts import active_themes, load_calendar
+        themes = active_themes(load_calendar(), when, args.themes)
+        cd_ideas = cd.brainstorm(themes, n_subjects, _existing_titles(),
+                                 dry_run=args.dry_run, seed=args.seed)
+        ideas = cd.chosen(cd_ideas)
+
+    specs = build_batch(n_subjects, forced_themes=args.themes, when=when,
+                        seed=args.seed, ideas=ideas)
+    # (spec, quality, entry_id). --compare pairs each subject at each quality
+    # with a short _m/_h suffix (ids stay <=32); pairs share one title.
     if compare:
-        n_subjects = max(1, args.count // len(compare))
-        specs = build_batch(n_subjects, forced_themes=args.themes, when=when,
-                            seed=args.seed)
-        # Short compare suffix (_m/_h) keeps ids <=32; pairs share one title.
         jobs = [(s, q, f"{s.pid}_{q[0]}") for s in specs for q in compare]
     else:
-        specs = build_batch(args.count, forced_themes=args.themes, when=when,
-                            seed=args.seed)
         jobs = [(s, args.quality, s.pid) for s in specs]
 
     site = args.out
@@ -131,6 +148,13 @@ def run(args) -> dict:
         "images": budget.images, "image_cap": budget.max_images,
         "stopped": stopped, "accepted": len(accepted), "rejected": len(rejected),
         "diversity": summary,
+        "creative_director": {
+            "model": config.CD_MODEL, "brainstormed": len(cd_ideas),
+            "chosen": sum(1 for i in cd_ideas if i.chosen),
+            "ideas": [{"subject": i.subject, "theme": i.theme, "wow": i.wow,
+                       "puzzle": i.puzzle, "score": round(i.score, 1),
+                       "chosen": i.chosen, "note": i.note} for i in cd_ideas],
+        },
         "per_image": [{"id": e["id"], "quality": e.get("quality"),
                        "score": e["_qc"]["score"], "reasons": e["_qc"]["reasons"],
                        "cost_usd": e.get("_cost"), "warmth": e["warmth"],
@@ -192,6 +216,8 @@ def main():
     p.add_argument("--quality", default=config.IMAGE_QUALITY)
     p.add_argument("--compare", default=None,
                    help="comma qualities to pair per subject, e.g. 'medium,high'")
+    p.add_argument("--no-ideas", action="store_true",
+                   help="skip the creative-director idea step")
     p.add_argument("--date", default=None, help="ISO date to simulate (scheduling)")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--max-cost", type=float, default=config.MAX_COST_USD)

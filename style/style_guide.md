@@ -30,6 +30,25 @@ A batch must mix things up (the pipeline enforces and records this):
 - **Viewpoints** vary: wide, close-up, top-down, interior-looking-out, underwater,
   low angle.
 
+## Creative director (idea step)
+
+Before generation, a text model brainstorms ~3–4× more ideas than pictures
+needed and scores each 1–10 on **wow** ("want to assemble") and **puzzle**
+("interesting to assemble" — many varied areas and details, no large plain
+zones). The best, non-duplicate ideas go to generation. Favour: unusual
+viewpoints (top-down, close-up), living moments (animals/people in action),
+atmospheric places, a small easter egg (a hidden cat). Avoid: incompatible
+splices (a village **and** underwater).
+
+## Style & viewpoint rules
+
+- **Style weights:** `photo` appears ~2× as often as the others; `painterly`,
+  `watercolor`, `vintage_book`, `ukiyoe`, `folk` get the normal share.
+- **Stained glass** uses *soft* contrast — muted glass tones and thin pale
+  leading, **no harsh black outline**.
+- **Underwater viewpoint is sea-only** — never spliced into land themes.
+- **Default quality is `high`**; the medium/high compare mode is off by default.
+
 ## Composition tips for good puzzles
 
 - Fill the frame edge-to-edge with texture (foliage, rooftops, waves, patterns).

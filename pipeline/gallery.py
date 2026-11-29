@@ -59,6 +59,17 @@ def render_gallery(accepted: list[dict], rejected: list[dict], summary: dict,
         for r in rejected:
             L.append(f"- `{r['id']}` — score {r['qc'].get('score','?')}/10: "
                      f"{'; '.join(r['qc'].get('reasons', []))}")
+
+    cd = report.get("creative_director") or {}
+    if cd.get("ideas"):
+        L.append(f"\n## Creative director — {cd['chosen']}/{cd['brainstormed']} "
+                 f"ideas chosen (`{cd.get('model')}`)\n")
+        L.append("| ✓ | idea | theme | wow | puzzle | note |")
+        L.append("|---|---|---|---|---|---|")
+        for it in sorted(cd["ideas"], key=lambda x: x["score"], reverse=True):
+            L.append(f"| {'✅' if it['chosen'] else ''} | {it['subject']} | "
+                     f"{it['theme']} | {it['wow']} | {it['puzzle']} | "
+                     f"{it.get('note','')} |")
     return "\n".join(L) + "\n"
 
 

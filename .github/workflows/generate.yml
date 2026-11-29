@@ -20,7 +20,7 @@ on:
       quality:
         description: "Quality when not comparing (low/medium/high/xhigh/max)"
         required: false
-        default: "medium"
+        default: "high"
       model:
         description: "Image model id"
         required: false

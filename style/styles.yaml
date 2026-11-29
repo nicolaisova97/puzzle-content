@@ -9,49 +9,59 @@
 
 schema: snappuzzle.content.styles/1
 
+# `weight` controls how often a style appears in a batch (photo is the most
+# common, so it gets 2× the share). Styles are expanded by weight, then rotated.
 styles:
+  - key: photo
+    label_ru: "Фото"
+    label_en: "Photo"
+    weight: 2
+    prompt: >-
+      realistic high-detail photograph, natural light, sharp focus, documentary
+      landscape / wildlife / city photography
   - key: painterly
     label_ru: "Живопись"
     label_en: "Painterly"
+    weight: 1
     prompt: >-
       detailed cosy painterly illustration, visible brushwork, rich small
       details, storybook feel
   - key: watercolor
     label_ru: "Акварель"
     label_en: "Watercolor"
+    weight: 1
     prompt: >-
       delicate watercolour painting, soft washes and paper texture, fine ink
       linework, airy
-  - key: photo
-    label_ru: "Фото"
-    label_en: "Photo"
-    prompt: >-
-      realistic high-detail photograph, natural light, sharp focus, documentary
-      landscape / wildlife / city photography
   - key: vintage_book
     label_ru: "Книжная"
     label_en: "Vintage book"
+    weight: 1
     prompt: >-
       vintage mid-century children's book illustration, flat gouache shapes,
       limited ink palette, textured paper
-  - key: stained_glass
-    label_ru: "Витраж"
-    label_en: "Stained glass"
-    prompt: >-
-      stained-glass mosaic, bold black leading lines, luminous coloured glass
-      panes, geometric segmentation
   - key: ukiyoe
     label_ru: "Гравюра"
     label_en: "Woodblock"
+    weight: 1
     prompt: >-
       Japanese ukiyo-e woodblock print, flat colour fields, fine outlines,
       stylised waves and clouds
   - key: folk
     label_ru: "Орнамент"
     label_en: "Folk art"
+    weight: 1
     prompt: >-
       bright folk-art ornamental style, symmetrical decorative patterns, bold
       saturated colours, naive shapes
+  - key: stained_glass
+    label_ru: "Витраж"
+    label_en: "Stained glass"
+    weight: 1
+    # Soft contrast: muted glass tones, THIN pale leading — no harsh black outline.
+    prompt: >-
+      soft stained-glass mosaic, muted pastel glass panes, thin pale-grey leading
+      lines (no harsh black outline), gentle low contrast, geometric segmentation
 
 # Palettes rotate so cold/green/pastel/night/snow dominate; warm is capped.
 palettes:
@@ -108,11 +118,14 @@ times:
     label_en: "Snow"
     prompt: "snowfall, overcast sky, cold diffuse light"
 
-# Viewpoints rotate so it's not always an eye-level landscape.
+# Viewpoints rotate so it's not always an eye-level landscape. "underwater" is
+# SEA-ONLY (the pipeline skips it for non-sea themes — no village-underwater
+# splices).
 viewpoints:
   - "wide establishing view"
   - "close-up detail composition"
   - "top-down / bird's-eye view"
   - "cosy interior looking out"
-  - "underwater view"
   - "low angle looking up"
+  - key: "underwater view"
+    sea_only: true

@@ -14,7 +14,7 @@ IMAGE_PROVIDER = os.environ.get("IMAGE_PROVIDER", "openai")  # openai|imagen|rep
 # recommended model. Flare is the faster/cheaper sibling.
 IMAGE_MODEL = os.environ.get("IMAGE_MODEL", "gpt-image-2.6-sunburst")
 IMAGE_SIZE = os.environ.get("IMAGE_SIZE", "1024x1536")  # portrait 2:3
-IMAGE_QUALITY = os.environ.get("IMAGE_QUALITY", "medium")  # low|medium|high|xhigh|max
+IMAGE_QUALITY = os.environ.get("IMAGE_QUALITY", "high")  # low|medium|high|xhigh|max
 
 # GPT-Image-2.6 bills per IMAGE OUTPUT TOKEN ($30 / 1M for sunburst & flare); the
 # real cost is computed from usage.output_tokens_details.image_tokens on each
@@ -61,6 +61,11 @@ QC_MODEL = os.environ.get("QC_MODEL", "gpt-6-luna")
 QC_IN_PRICE = 0.10 / 1_000_000   # USD per input token
 QC_OUT_PRICE = 0.50 / 1_000_000  # USD per output token
 QC_THRESHOLD = float(os.environ.get("QC_THRESHOLD", "7"))  # 1..10, below = reject
+
+# ---- Creative director (idea step before generation) ------------------------
+CREATIVE_DIRECTOR = os.environ.get("CREATIVE_DIRECTOR", "1") not in ("0", "false")
+CD_MODEL = os.environ.get("CD_MODEL", "gpt-6-luna")  # text model for ideas
+CD_OVERSAMPLE = float(os.environ.get("CD_OVERSAMPLE", "3.5"))  # ideas per picture
 QC_MAX_REGEN = int(os.environ.get("QC_MAX_REGEN", "1"))  # regenerate at most once
 
 # ---- Batch diversity --------------------------------------------------------

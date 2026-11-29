@@ -122,25 +122,56 @@ def _in_window(when: dt.date, window: dict) -> bool:
     return md >= fm or md <= tm  # wraps the new year
 
 
-def build_batch(count: int, *, forced_themes=None, when=None, seed=0) -> list[PromptSpec]:
+def _parse_viewpoints(raw):
+    """Normalise the viewpoints list into (text, sea_only) tuples."""
+    out = []
+    for v in raw:
+        if isinstance(v, dict):
+            out.append((v["key"], bool(v.get("sea_only"))))
+        else:
+            out.append((v, False))
+    return out
+
+
+def build_batch(count: int, *, forced_themes=None, when=None, seed=0,
+                ideas=None) -> list[PromptSpec]:
     cal = load_calendar()
     styles_doc = load_styles()
     cats = cal["categories"]
     when = when or dt.date.today()
-    rng = random.Random(seed)
 
     themes = active_themes(cal, when, forced_themes)
     if not themes:  # fall back to permanent categories
         themes = [(k, {"category": k, "subjects": [
             f"a {k} scene rich in fine detail"]}, None)
             for k in list(cats)[:3]]
+    theme_by_key = {k: (t, avail) for k, t, avail in themes}
 
     styles = styles_doc["styles"]
+    # Weighted style rotation: expand each style by its weight (photo ×2).
+    weighted_styles = []
+    for s in styles:
+        weighted_styles += [s] * int(s.get("weight", 1))
     palettes = styles_doc["palettes"]
     warm_palettes = [p for p in palettes if p["warm"]]
     cool_palettes = [p for p in palettes if not p["warm"]]
     times = styles_doc["times"]
-    viewpoints = styles_doc["viewpoints"]
+    viewpoints = _parse_viewpoints(styles_doc["viewpoints"])
+
+    # Build the ordered list of subject "sources": the creative director's chosen
+    # ideas if given, else the calendar subjects.
+    sources = []  # (subject, theme_key, suggested_viewpoint)
+    if ideas:
+        for idea in ideas[:count]:
+            sources.append((idea.subject, idea.theme, idea.viewpoint))
+    else:
+        per = {}
+        for i in range(count):
+            tk, t, _ = themes[i % len(themes)]
+            subs = t["subjects"]
+            per[tk] = per.get(tk, 0)
+            sources.append((subs[per[tk] % len(subs)], tk, None))
+            per[tk] += 1
 
     max_warm = int(math.floor(count * config.MAX_WARM_FRACTION))
     existing_ids, tagsets = _existing_tag_index()
@@ -148,19 +179,20 @@ def build_batch(count: int, *, forced_themes=None, when=None, seed=0) -> list[Pr
 
     specs: list[PromptSpec] = []
     warm_used = 0
-    ti = 0
-    for i in range(count):
-        theme_key, theme, avail = themes[i % len(themes)]
+    for i, (subject, theme_key, sug_view) in enumerate(sources):
+        theme, avail = theme_by_key.get(theme_key, (themes[0][1], themes[0][2]))
         cat_key = theme.get("category", "seasonal")
         cat = cats.get(cat_key, {"ru": cat_key.capitalize()})
-        subjects = theme["subjects"]
-        subject = subjects[(i // len(themes)) % len(subjects)]
-        # Nudge duplicates by appending a distinguishing viewpoint.
-        viewpoint = viewpoints[(i + seed) % len(viewpoints)]
+
+        # Viewpoint: honour a suggestion, else rotate. "underwater" only for sea.
+        allowed = [v for v, sea in viewpoints if (cat_key == "sea" or not sea)]
+        viewpoint = sug_view or allowed[(i + seed) % len(allowed)]
+        if "underwater" in viewpoint.lower() and cat_key != "sea":
+            viewpoint = allowed[(i + seed) % len(allowed)]
         if _too_similar(subject, tagsets):
             subject = f"{subject}, {viewpoint}"
 
-        style = styles[(i + seed) % len(styles)]
+        style = weighted_styles[(i + seed) % len(weighted_styles)]
         time = times[(i + seed // 2) % len(times)]
         # Palette rotation with warm cap.
         if warm_used < max_warm and (i % 3 == 2):
@@ -184,7 +216,7 @@ def build_batch(count: int, *, forced_themes=None, when=None, seed=0) -> list[Pr
         # Short, catalogue-style id: {theme}_{1-2 keywords}_{NN}, <=32 chars
         # (e.g. winter_snowy_forest_01). Unique vs the existing catalogue + batch.
         kws = [w for w in slugify(subject).split("_")
-               if len(w) > 3 and w not in _ID_STOPWORDS][:2]
+               if len(w) > 3 and w not in _ID_STOPWORDS and w != theme_key][:2]
         prefix = f"{theme_key}_{'_'.join(kws)}".strip("_")[:26].strip("_")
         nn = 1
         pid = f"{prefix}_{nn:02d}"

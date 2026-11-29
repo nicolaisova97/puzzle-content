@@ -45,8 +45,11 @@ Open the PR in the **GitHub mobile app**:
 - Each run's **cost, image count, and per-image QC** are in the PR (and in
   `runs/<timestamp>/report.json`). A run **stops** if it would exceed the caps
   (`$3` / `12` images by default).
-- Model & price: **`gpt-image-1`**, `1024×1536`, `medium` quality ≈ **$0.063 /
-  image** (≈ $0.76 for a batch of 12). Change via the `IMAGE_QUALITY` variable.
+- Model & price: **`gpt-image-2.6-sunburst`**, `1024×1536`, default **`high`**
+  quality ≈ **$0.04 / image** (measured from image-token usage; medium ≈ $0.034).
+  A batch of 12 ≈ **$0.5**. The creative-director idea step + AI quality check
+  (`gpt-6-luna`) add well under **$0.01 per run** total. Change quality via the
+  `IMAGE_QUALITY` variable. (`gpt-image-1`/`1.5` are retired.)
 
 ## Run locally (optional, free)
 ```bash
