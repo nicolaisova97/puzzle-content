@@ -1,0 +1,1 @@
+"""SnapPuzzle content-generation pipeline."""

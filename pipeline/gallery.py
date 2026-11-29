@@ -1,0 +1,73 @@
+"""Renders the review gallery (GALLERY.md) and PR body, plus the batch diversity
+summary. Previews are relative paths so GitHub (incl. the mobile app) renders
+them when viewing the branch.
+"""
+from __future__ import annotations
+
+from collections import Counter
+
+from . import config
+
+
+def diversity_summary(items: list[dict]) -> dict:
+    n = len(items) or 1
+    warm = sum(1 for it in items if it.get("warmth", 0) > config.WARMTH_WARM_CUTOFF)
+    return {
+        "count": len(items),
+        "warm": warm,
+        "warm_fraction": round(warm / n, 3),
+        "warm_cap": round(config.MAX_WARM_FRACTION, 3),
+        "warm_ok": warm <= config.MAX_WARM_FRACTION * len(items) + 1e-9,
+        "by_style": dict(Counter(it.get("style") for it in items)),
+        "by_palette": dict(Counter(it.get("palette") for it in items)),
+        "by_time": dict(Counter(it.get("time_of_day") for it in items)),
+        "mean_warmth": round(sum(it.get("warmth", 0) for it in items) / n, 3),
+    }
+
+
+def render_gallery(accepted: list[dict], rejected: list[dict], summary: dict,
+                   report: dict) -> str:
+    L = ["# Batch review\n",
+         f"- Images: **{len(accepted)}** accepted"
+         f"{', ' + str(len(rejected)) + ' auto-rejected' if rejected else ''}.",
+         f"- Run cost: **${report.get('cost_usd', 0):.3f}** "
+         f"(cap ${report.get('cost_cap', config.MAX_COST_USD):.2f}), "
+         f"provider `{report.get('provider')}`, model `{report.get('model')}`.",
+         f"- Warm palettes: **{summary['warm']}/{summary['count']}** "
+         f"(cap {summary['warm_cap']:.0%}) — "
+         f"{'✅ balanced' if summary['warm_ok'] else '⚠️ too warm'}.",
+         f"- Styles: {summary['by_style']}",
+         f"- Palettes: {summary['by_palette']} · Times: {summary['by_time']}\n",
+         "## Reject from your phone\n",
+         "Comment on this PR with, e.g. `reject: id1, id2` to drop those pictures. "
+         "**Merge = approve the rest.**\n",
+         "| preview | id (copy to reject) | title | theme · style · palette · time | AI | warmth |",
+         "|---|---|---|---|---|---|"]
+    for it in accepted:
+        thumb = it["files"]["thumb"]
+        qc = it.get("_qc", {})
+        L.append(
+            f"| <img src=\"{thumb}\" width=\"120\"> | `{it['id']}` | "
+            f"{it['title']['ru']} / {it['title']['en']} | "
+            f"{it.get('theme')} · {it.get('style')} · {it.get('palette')} · "
+            f"{it.get('time_of_day')} | {qc.get('score','?')}/10 | "
+            f"{it.get('warmth')} |")
+    if rejected:
+        L.append("\n## Auto-rejected (below quality threshold)\n")
+        for r in rejected:
+            L.append(f"- `{r['id']}` — score {r['qc'].get('score','?')}/10: "
+                     f"{'; '.join(r['qc'].get('reasons', []))}")
+    return "\n".join(L) + "\n"
+
+
+def pr_body(summary: dict, report: dict) -> str:
+    return (
+        f"Automated content batch — {summary['count']} picture(s).\n\n"
+        f"- Cost: ${report.get('cost_usd', 0):.3f} / ${report.get('cost_cap'):.2f} cap\n"
+        f"- Warm palettes {summary['warm']}/{summary['count']} "
+        f"({'balanced' if summary['warm_ok'] else 'TOO WARM'})\n"
+        f"- Styles {summary['by_style']}\n\n"
+        "👉 **Review the gallery in [`GALLERY.md`](./GALLERY.md).**\n\n"
+        "Reject individual pictures from your phone by commenting "
+        "`reject: id1, id2`. **Merge to approve & publish.**\n"
+    )

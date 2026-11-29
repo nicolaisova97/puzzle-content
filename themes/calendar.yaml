@@ -1,0 +1,100 @@
+# SnapPuzzle content calendar.
+# Themes drive the subject matter for a generation batch. A theme can be seasonal
+# (a whole month) or a holiday (a date window). The scheduler picks the themes
+# whose window covers the run date; a manual run can force any theme by key.
+#
+# `window` dates are month-day (MM-DD); holiday windows may wrap the New Year.
+# `available_from` / `available_to` (if set) are written into each catalog entry
+# so the app shows the picture only inside that window (ISO dates are filled in
+# per-year by the pipeline from the current year).
+
+schema: snappuzzle.content.calendar/1
+
+# ---- Permanent categories (always eligible; mirror the app catalog) ----------
+# category key  ->  Russian display name used in catalog entries + the id prefix.
+categories:
+  nature:   { ru: "Природа",  en: "Nature" }
+  animals:  { ru: "Животные", en: "Animals" }
+  cozy:     { ru: "Уют",      en: "Cozy" }
+  cities:   { ru: "Города",   en: "Cities" }
+  sea:      { ru: "Море",     en: "Sea" }
+  food:     { ru: "Еда и уют", en: "Food" }
+  flowers:  { ru: "Цветы",    en: "Flowers" }
+  fantasy:  { ru: "Фэнтези",  en: "Fantasy" }
+  seasonal: { ru: "Сезонное", en: "Seasonal" }
+
+# ---- Seasonal themes (by month) ---------------------------------------------
+seasons:
+  winter:
+    months: [12, 1, 2]
+    category: seasonal
+    subjects:
+      - snowy forest at dusk, deep blue shadows on white snow
+      - frozen lake with skaters, pale winter daylight
+      - mountain village under fresh snow, cool blue palette
+      - northern lights over a snowfield, night sky
+      - winter harbour with boats under frost, grey-blue morning fog
+  spring:
+    months: [3, 4, 5]
+    category: seasonal
+    subjects:
+      - blossoming orchard after rain, fresh green and white
+      - meadow of wildflowers under a clear sky, cool greens
+      - misty morning river with willows, soft pastel light
+      - terraced tea hills in spring, layered greens
+  summer:
+    months: [6, 7, 8]
+    category: seasonal
+    subjects:
+      - lavender field under a bright blue sky, midday
+      - rocky coastline with turquoise sea, strong daylight
+      - alpine lake reflecting peaks, cool clear palette
+      - green rice terraces at noon, saturated greens
+  autumn:
+    months: [9, 10, 11]
+    category: seasonal
+    subjects:
+      - birch grove in fog, muted amber and grey
+      - vineyard on a hillside, overcast soft light
+      - mountain trail with red maples, cool crisp air
+
+# ---- Holiday themes (date windows) ------------------------------------------
+holidays:
+  new_year:
+    window: { from: "12-20", to: "01-07" }
+    category: seasonal
+    available: { from: "12-15", to: "01-10" }
+    subjects:
+      - snowy town square with a lit fir tree at night, blue hour
+      - cosy room with a decorated tree seen from the doorway, warm lamps
+      - fireworks over a snowy river, deep night sky
+  christmas:
+    window: { from: "12-18", to: "12-28" }
+    category: seasonal
+    available: { from: "12-10", to: "12-31" }
+    subjects:
+      - quiet snowy chapel in a pine forest, cool twilight
+      - gingerbread houses on a windowsill, soft daylight (no text)
+      - reindeer in a snowy clearing at dawn, pale light
+  valentine:
+    window: { from: "02-07", to: "02-16" }
+    category: flowers
+    available: { from: "02-01", to: "02-16" }
+    subjects:
+      - field of pink and red tulips under a cool sky
+      - a pair of swans on a misty lake at dawn
+  easter:
+    window: { from: "03-20", to: "04-25" }
+    category: spring
+    available: { from: "03-15", to: "04-30" }
+    subjects:
+      - spring garden with painted eggs hidden among tulips (no text)
+      - rolling green hills with blossoming trees, fresh morning
+  halloween:
+    window: { from: "10-24", to: "11-01" }
+    category: fantasy
+    available: { from: "10-20", to: "11-02" }
+    subjects:
+      - misty pumpkin patch at dusk, muted purple and grey
+      - old lantern-lit cottage in a foggy wood, cool palette
+      - full moon over a bare autumn forest, deep blue night

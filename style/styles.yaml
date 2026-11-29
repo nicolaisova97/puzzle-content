@@ -1,0 +1,118 @@
+# The diversity engine. A batch rotates through STYLES, PALETTES and TIMES so the
+# catalogue does NOT look like 65 warm-orange "cozy sunset" paintings. The
+# pipeline cycles these lists (round-robin, deterministic per run) and records the
+# chosen style/palette/time into each catalog entry's metadata (for app filters).
+#
+# Hard rule enforced by the pipeline: at most 1/3 of a batch may be a "warm"
+# palette, and "golden hour / sunset / yellow cast" is forbidden unless the theme
+# explicitly asks for it.
+
+schema: snappuzzle.content.styles/1
+
+styles:
+  - key: painterly
+    label_ru: "Живопись"
+    label_en: "Painterly"
+    prompt: >-
+      detailed cosy painterly illustration, visible brushwork, rich small
+      details, storybook feel
+  - key: watercolor
+    label_ru: "Акварель"
+    label_en: "Watercolor"
+    prompt: >-
+      delicate watercolour painting, soft washes and paper texture, fine ink
+      linework, airy
+  - key: photo
+    label_ru: "Фото"
+    label_en: "Photo"
+    prompt: >-
+      realistic high-detail photograph, natural light, sharp focus, documentary
+      landscape / wildlife / city photography
+  - key: vintage_book
+    label_ru: "Книжная"
+    label_en: "Vintage book"
+    prompt: >-
+      vintage mid-century children's book illustration, flat gouache shapes,
+      limited ink palette, textured paper
+  - key: stained_glass
+    label_ru: "Витраж"
+    label_en: "Stained glass"
+    prompt: >-
+      stained-glass mosaic, bold black leading lines, luminous coloured glass
+      panes, geometric segmentation
+  - key: ukiyoe
+    label_ru: "Гравюра"
+    label_en: "Woodblock"
+    prompt: >-
+      Japanese ukiyo-e woodblock print, flat colour fields, fine outlines,
+      stylised waves and clouds
+  - key: folk
+    label_ru: "Орнамент"
+    label_en: "Folk art"
+    prompt: >-
+      bright folk-art ornamental style, symmetrical decorative patterns, bold
+      saturated colours, naive shapes
+
+# Palettes rotate so cold/green/pastel/night/snow dominate; warm is capped.
+palettes:
+  - key: cold_blue
+    label_ru: "Холодная синяя"
+    label_en: "Cold blue"
+    warm: false
+    prompt: "cool blue palette, teal and slate tones, crisp cold light"
+  - key: green
+    label_ru: "Зелёная"
+    label_en: "Green"
+    warm: false
+    prompt: "fresh green palette, emerald and moss tones, natural daylight"
+  - key: pastel
+    label_ru: "Пастельная"
+    label_en: "Pastel"
+    warm: false
+    prompt: "soft pastel palette, muted pinks blues and mint, gentle even light"
+  - key: night
+    label_ru: "Ночная"
+    label_en: "Night"
+    warm: false
+    prompt: "deep night palette, indigo and violet, moonlight and cool highlights"
+  - key: snow_white
+    label_ru: "Снежная"
+    label_en: "Snow white"
+    warm: false
+    prompt: "snowy high-key palette, whites and pale blue-greys, bright overcast"
+  - key: warm
+    label_ru: "Тёплая"
+    label_en: "Warm"
+    warm: true
+    prompt: "warm palette, amber and terracotta, soft warm light"
+
+times:
+  - key: morning
+    label_ru: "Утро"
+    label_en: "Morning"
+    prompt: "early morning, soft directional light, long cool shadows"
+  - key: day
+    label_ru: "День"
+    label_en: "Day"
+    prompt: "bright midday, clear even light"
+  - key: night
+    label_ru: "Ночь"
+    label_en: "Night"
+    prompt: "night scene, artificial or moon light, dark sky"
+  - key: fog
+    label_ru: "Туман"
+    label_en: "Fog"
+    prompt: "foggy atmosphere, low contrast, muted tones, depth haze"
+  - key: snow
+    label_ru: "Снег"
+    label_en: "Snow"
+    prompt: "snowfall, overcast sky, cold diffuse light"
+
+# Viewpoints rotate so it's not always an eye-level landscape.
+viewpoints:
+  - "wide establishing view"
+  - "close-up detail composition"
+  - "top-down / bird's-eye view"
+  - "cosy interior looking out"
+  - "underwater view"
+  - "low angle looking up"

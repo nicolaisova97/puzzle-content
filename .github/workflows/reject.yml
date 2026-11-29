@@ -1,0 +1,59 @@
+name: Reject pictures from a PR comment
+
+# Comment `reject: id1, id2` on a content PR (from your phone) and this removes
+# those pictures from the PR branch. Merging then publishes only the rest.
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  reject:
+    if: ${{ github.event.issue.pull_request && startsWith(github.event.comment.body, 'reject:') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Resolve PR branch
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          REF=$(gh pr view ${{ github.event.issue.number }} \
+            --repo ${{ github.repository }} --json headRefName -q .headRefName)
+          echo "branch=$REF" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.pr.outputs.branch }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      - name: Remove rejected ids
+        id: rm
+        run: |
+          IDS=$(echo "${{ github.event.comment.body }}" | sed -E 's/^reject:\s*//I' | tr ',' ' ')
+          echo "Rejecting: $IDS"
+          OUT=$(python -m pipeline.reject --site site $IDS)
+          echo "$OUT"
+          echo "result=$OUT" >> "$GITHUB_OUTPUT"
+
+      - name: Commit to the PR branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "content-bot"
+          git config user.email "content-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            gh pr comment ${{ github.event.issue.number }} --body "No matching pictures to reject."
+            exit 0
+          fi
+          git commit -m "reject: ${{ github.event.comment.body }}"
+          git push origin HEAD:${{ steps.pr.outputs.branch }}
+          gh pr comment ${{ github.event.issue.number }} --body "🗑️ ${{ steps.rm.outputs.result }}. Merge to publish the rest."

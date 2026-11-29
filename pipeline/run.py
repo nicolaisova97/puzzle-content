@@ -1,0 +1,172 @@
+"""Orchestrator: build a diverse batch → generate → QC (+1 regen) → enforce
+diversity → write images/previews, merge catalog.json, render GALLERY.md + report.
+
+    python -m pipeline.run --count 6 --themes winter --dry-run
+
+In --dry-run nothing hits an API: stub images + stub assessments exercise the
+whole pipeline (PR → reject → merge → Pages) for free.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import math
+import os
+
+from . import catalog_writer, config, gallery
+from .generate import Budget, BudgetExceeded, generate_image
+from .prompts import build_batch
+from .providers import get_provider
+from .quality_check import assess, passed
+from .utils import encode_full, encode_preview, load_image, warmth
+
+
+def _write(path: str, data: bytes):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "wb") as f:
+        f.write(data)
+
+
+def _enforce_diversity(accepted: list[dict], rejected: list[dict]) -> list[dict]:
+    """Backstop on MEASURED warmth: if more than the cap came out warm, drop the
+    warmest extras (the prompt builder already caps warm palettes)."""
+    allowed = int(math.floor(len(accepted) * config.MAX_WARM_FRACTION))
+    warm = sorted((e for e in accepted if e.get("warmth", 0) > config.WARMTH_WARM_CUTOFF),
+                  key=lambda e: e["warmth"], reverse=True)
+    drop = warm[allowed:]
+    if not drop:
+        return accepted
+    drop_ids = {e["id"] for e in drop}
+    for e in drop:
+        rejected.append({"id": e["id"], "qc": {
+            "score": e.get("_qc", {}).get("score"),
+            "reasons": ["batch too warm — diversity backstop"]}})
+    return [e for e in accepted if e["id"] not in drop_ids]
+
+
+def run(args) -> dict:
+    provider = get_provider(args.provider, dry_run=args.dry_run)
+    if not args.dry_run and not provider.available():
+        # No key yet (e.g. a scheduled run before the secret is added): skip
+        # cleanly instead of failing the workflow.
+        print(json.dumps({"skipped": f"no API key for provider {provider.key!r}"}))
+        return {"skipped": True}
+
+    when = dt.date.fromisoformat(args.date) if args.date else dt.date.today()
+    specs = build_batch(args.count, forced_themes=args.themes, when=when,
+                        seed=args.seed)
+    budget = Budget(max_cost_usd=args.max_cost, max_images=args.max_images)
+
+    site = args.out
+    accepted: list[dict] = []
+    rejected: list[dict] = []
+    stopped = None
+
+    for spec in specs:
+        try:
+            res = generate_image(provider, spec, budget, quality=args.quality)
+            qc = assess(res.image_bytes, spec, dry_run=args.dry_run)
+            if not passed(qc):
+                # One regeneration attempt.
+                res = generate_image(provider, spec, budget, quality=args.quality)
+                qc = assess(res.image_bytes, spec, dry_run=args.dry_run)
+        except BudgetExceeded as e:
+            stopped = str(e)
+            break
+
+        if not passed(qc):
+            rejected.append({"id": spec.pid, "qc": qc})
+            continue
+
+        img = load_image(res.image_bytes)
+        w = warmth(img)
+        full_bytes, ext = encode_full(img)
+        full_rel = f"images/{spec.pid}.{ext}"
+        thumb_rel = f"previews/{spec.pid}.webp"
+        _write(os.path.join(site, full_rel), full_bytes)
+        _write(os.path.join(site, thumb_rel), encode_preview(img))
+        entry = catalog_writer.entry(spec, qc, full_rel=full_rel,
+                                     thumb_rel=thumb_rel, warmth=w)
+        entry["_qc"] = qc
+        accepted.append(entry)
+
+    accepted = _enforce_diversity(accepted, rejected)
+    summary = gallery.diversity_summary(accepted)
+    report = {
+        "generated_at": dt.datetime.now().isoformat(timespec="seconds"),
+        "provider": provider.key, "model": config.IMAGE_MODEL,
+        "quality": args.quality, "size": config.IMAGE_SIZE,
+        "cost_usd": round(budget.spent_usd, 4), "cost_cap": budget.max_cost_usd,
+        "images": budget.images, "image_cap": budget.max_images,
+        "stopped": stopped, "accepted": len(accepted), "rejected": len(rejected),
+        "diversity": summary,
+        "per_image": [{"id": e["id"], "score": e["_qc"]["score"],
+                       "warmth": e["warmth"], "style": e["style"],
+                       "palette": e["palette"]} for e in accepted],
+        "rejected_items": rejected,
+    }
+
+    # Merge catalog (strip transient _qc), write gallery + report + index.
+    pub = [{k: v for k, v in e.items() if k != "_qc"} for e in accepted]
+    os.makedirs(site, exist_ok=True)
+    catalog_path = os.path.join(site, "catalog.json")
+    doc = catalog_writer.merge_into(catalog_path, pub)
+    with open(catalog_path, "w", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False, indent=2)
+
+    with open(os.path.join(config.REPO_ROOT, "GALLERY.md"), "w", encoding="utf-8") as f:
+        f.write(gallery.render_gallery(accepted, rejected, summary, report))
+    runs = os.path.join(config.RUNS_DIR,
+                        dt.datetime.now().strftime("%Y%m%d-%H%M%S"))
+    os.makedirs(runs, exist_ok=True)
+    with open(os.path.join(runs, "report.json"), "w", encoding="utf-8") as f:
+        json.dump(report, f, ensure_ascii=False, indent=2)
+    _write_index(site, doc)
+
+    print(json.dumps({"accepted": report["accepted"],
+                      "rejected": report["rejected"],
+                      "cost_usd": report["cost_usd"], "stopped": stopped},
+                     ensure_ascii=False))
+    return report
+
+
+def _write_index(site: str, doc: dict):
+    rows = "\n".join(
+        f'<figure><img src="{it["files"]["thumb"]}" loading="lazy">'
+        f'<figcaption>{it["title"]["ru"]} · {it.get("style","")}/'
+        f'{it.get("palette","")}</figcaption></figure>'
+        for it in doc["items"])
+    html = f"""<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SnapPuzzle content</title>
+<style>body{{font-family:system-ui;margin:16px;background:#14121f;color:#eee}}
+a{{color:#9cf}} .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}}
+figure{{margin:0}} img{{width:100%;border-radius:10px}} figcaption{{font-size:12px;opacity:.8}}</style>
+<h1>SnapPuzzle content ({doc['count']})</h1>
+<p>Machine-readable catalogue: <a href="catalog.json">catalog.json</a> ·
+schema <code>{doc['schema']}</code></p>
+<div class="grid">{rows}</div></html>"""
+    with open(os.path.join(site, "index.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+
+
+def main():
+    p = argparse.ArgumentParser(description="SnapPuzzle content pipeline")
+    p.add_argument("--count", type=int, default=6)
+    p.add_argument("--themes", nargs="*", default=None,
+                   help="force theme keys (e.g. winter new_year); default = by date")
+    p.add_argument("--provider", default=config.IMAGE_PROVIDER)
+    p.add_argument("--quality", default=config.IMAGE_QUALITY)
+    p.add_argument("--date", default=None, help="ISO date to simulate (scheduling)")
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--max-cost", type=float, default=config.MAX_COST_USD)
+    p.add_argument("--max-images", type=int, default=config.MAX_IMAGES)
+    p.add_argument("--out", default=config.SITE_DIR)
+    p.add_argument("--dry-run", action="store_true",
+                   help="offline stubs — no API, no key, no cost")
+    run(p.parse_args())
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,1241 @@
+{
+  "schema": "snappuzzle.catalog/1",
+  "count": 65,
+  "items": [
+    {
+      "id": "animals_fox_family",
+      "category": "Животные",
+      "title": {
+        "en": "Autumn Fox Family",
+        "ru": "Лисья семья осенью"
+      },
+      "tags": [
+        "fox",
+        "cubs",
+        "autumn",
+        "forest",
+        "mushrooms",
+        "leaves",
+        "wildlife",
+        "cozy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "cozy_cats_windowsill",
+      "category": "Уют",
+      "title": {
+        "en": "Cats by the Window",
+        "ru": "Спящие коты у окна"
+      },
+      "tags": [
+        "cats",
+        "kittens",
+        "window",
+        "cozy",
+        "tea",
+        "knitting",
+        "autumn",
+        "nap"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "nature_alpine_chalet_deer",
+      "category": "Природа",
+      "title": {
+        "en": "Alpine Chalet",
+        "ru": "Альпийское шале"
+      },
+      "tags": [
+        "alps",
+        "chalet",
+        "deer",
+        "marmot",
+        "lake",
+        "waterfall",
+        "wildflowers",
+        "mountains"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "nature_alpine_lake_boat",
+      "category": "Природа",
+      "title": {
+        "en": "Alpine Lake Retreat",
+        "ru": "Альпийское озеро"
+      },
+      "tags": [
+        "alps",
+        "lake",
+        "cabin",
+        "rowboat",
+        "reflection",
+        "pines",
+        "wildflowers",
+        "calm"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "nature_alpine_cottage_stream",
+      "category": "Природа",
+      "title": {
+        "en": "Alpine Meadow Cottage",
+        "ru": "Альпийский луг"
+      },
+      "tags": [
+        "alps",
+        "cottage",
+        "stream",
+        "bridge",
+        "marmot",
+        "robin",
+        "wildflowers",
+        "meadow"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "animals_puffins_cliff",
+      "category": "Животные",
+      "title": {
+        "en": "Puffin Cliffs in Bloom",
+        "ru": "Тупики на скалах"
+      },
+      "tags": [
+        "puffin",
+        "seabird",
+        "cliff",
+        "ocean",
+        "thrift",
+        "harebell",
+        "nest",
+        "coast"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "food_autumn_lake_cafe",
+      "category": "Еда и уют",
+      "title": {
+        "en": "Autumn Lakeside Café",
+        "ru": "Осеннее кафе у озера"
+      },
+      "tags": [
+        "cafe",
+        "autumn",
+        "lake",
+        "sunset",
+        "coffee",
+        "croissant",
+        "terrace",
+        "cozy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "nature_vineyard_autumn",
+      "category": "Природа",
+      "title": {
+        "en": "Autumn Vineyard",
+        "ru": "Осенний виноградник"
+      },
+      "tags": [
+        "vineyard",
+        "autumn",
+        "tuscany",
+        "grapes",
+        "villa",
+        "cypress",
+        "harvest",
+        "hills"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "flowers_roses_window",
+      "category": "Цветы",
+      "title": {
+        "en": "Roses by the Window",
+        "ru": "Розы у окна"
+      },
+      "tags": [
+        "roses",
+        "bouquet",
+        "vase",
+        "window",
+        "coffee",
+        "pastel",
+        "still life",
+        "soft"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "food_farmers_market",
+      "category": "Еда и уют",
+      "title": {
+        "en": "Farmers Market Stall",
+        "ru": "Фермерский рынок"
+      },
+      "tags": [
+        "market",
+        "produce",
+        "vegetables",
+        "fruit",
+        "cheese",
+        "baskets",
+        "abundance",
+        "stall"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "fantasy_rainbow_castle",
+      "category": "Фэнтези",
+      "title": {
+        "en": "Rainbow Castle",
+        "ru": "Радужный замок"
+      },
+      "tags": [
+        "fantasy",
+        "castle",
+        "floating",
+        "rainbow",
+        "airship",
+        "clouds",
+        "waterfall",
+        "dream"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "sea_lighthouse_tidepool",
+      "category": "Море",
+      "title": {
+        "en": "Lighthouse Tide Pools",
+        "ru": "Маяк и заводи"
+      },
+      "tags": [
+        "lighthouse",
+        "coast",
+        "tidepool",
+        "crab",
+        "starfish",
+        "rocks",
+        "sea",
+        "flowers"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "sea_beach_huts_harbor",
+      "category": "Море",
+      "title": {
+        "en": "Seaside Beach Huts",
+        "ru": "Пляжные домики"
+      },
+      "tags": [
+        "beach huts",
+        "harbor",
+        "boats",
+        "seagull",
+        "shells",
+        "coast",
+        "summer",
+        "colorful"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "flowers_cottage_garden",
+      "category": "Цветы",
+      "title": {
+        "en": "Cottage Garden",
+        "ru": "Сад у коттеджа"
+      },
+      "tags": [
+        "cottage",
+        "garden",
+        "hydrangea",
+        "lavender",
+        "daisies",
+        "path",
+        "stone",
+        "spring"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "food_garden_breakfast",
+      "category": "Еда и уют",
+      "title": {
+        "en": "Garden Breakfast Table",
+        "ru": "Завтрак в саду у окна"
+      },
+      "tags": [
+        "breakfast",
+        "tart",
+        "berries",
+        "croissant",
+        "kitchen",
+        "window",
+        "greenery",
+        "bright"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "cozy_cabin_lake_dog",
+      "category": "Уют",
+      "title": {
+        "en": "Lakeside Cabin",
+        "ru": "Домик у озера"
+      },
+      "tags": [
+        "cabin",
+        "campfire",
+        "dog",
+        "lake",
+        "sunset",
+        "autumn",
+        "plaid",
+        "cozy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "cozy_cabin_interior_dog",
+      "category": "Уют",
+      "title": {
+        "en": "Mountain Cabin",
+        "ru": "Уютная горная хижина"
+      },
+      "tags": [
+        "cabin",
+        "fireplace",
+        "dog",
+        "chess",
+        "mountains",
+        "plaid",
+        "lantern",
+        "cozy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "cozy_treehouse_nook",
+      "category": "Уют",
+      "title": {
+        "en": "Treehouse Nook",
+        "ru": "Укрытие на дереве"
+      },
+      "tags": [
+        "treehouse",
+        "telescope",
+        "globe",
+        "books",
+        "lanterns",
+        "adventure",
+        "nook",
+        "whimsical"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "cozy_treehouse_sunset",
+      "category": "Уют",
+      "title": {
+        "en": "Treehouse at Sunset",
+        "ru": "Домик на дереве"
+      },
+      "tags": [
+        "treehouse",
+        "hanging chair",
+        "lanterns",
+        "hydrangea",
+        "mountains",
+        "lake",
+        "sunset",
+        "cozy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "animals_hedgehogs_garden",
+      "category": "Животные",
+      "title": {
+        "en": "Garden Hedgehogs",
+        "ru": "Ёжики в утреннем саду"
+      },
+      "tags": [
+        "hedgehog",
+        "garden",
+        "strawberry",
+        "snail",
+        "clover",
+        "dew",
+        "watering can",
+        "cute"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "seasonal_easter_picnic",
+      "category": "Сезонное",
+      "title": {
+        "en": "Easter Garden Picnic",
+        "ru": "Пасхальный пикник"
+      },
+      "tags": [
+        "easter",
+        "bunny",
+        "eggs",
+        "tulips",
+        "cake",
+        "greenhouse",
+        "spring",
+        "pastel"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "nature_forest_path_woodland",
+      "category": "Природа",
+      "title": {
+        "en": "Woodland Forest Path",
+        "ru": "Лесная тропа"
+      },
+      "tags": [
+        "forest",
+        "path",
+        "squirrel",
+        "deer",
+        "mushrooms",
+        "sunbeams",
+        "moss",
+        "woodland"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "fantasy_mermaid_palace",
+      "category": "Фэнтези",
+      "title": {
+        "en": "Mermaid Palace",
+        "ru": "Дворец русалки"
+      },
+      "tags": [
+        "mermaid",
+        "underwater",
+        "palace",
+        "coral",
+        "turtle",
+        "jellyfish",
+        "pearl",
+        "fantasy"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "fantasy_mushroom_village",
+      "category": "Фэнтези",
+      "title": {
+        "en": "Mushroom Village",
+        "ru": "Грибная деревня"
+      },
+      "tags": [
+        "fantasy",
+        "mushroom",
+        "village",
+        "lanterns",
+        "bridge",
+        "waterfall",
+        "bluebells",
+        "twilight"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "cities_cafe_wisteria_alley",
+      "category": "Города",
+      "title": {
+        "en": "Café Lane in Bloom",
+        "ru": "Переулок с кафе"
+      },
+      "tags": [
+        "cafe",
+        "alley",
+        "wisteria",
+        "cobblestone",
+        "cats",
+        "flowers",
+        "village",
+        "charming"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "fantasy_floating_islands",
+      "category": "Фэнтези",
+      "title": {
+        "en": "Floating Islands",
+        "ru": "Парящие острова"
+      },
+      "tags": [
+        "fantasy",
+        "floating island",
+        "villa",
+        "waterfall",
+        "wisteria",
+        "terrace",
+        "sky",
+        "dream"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "food_orchard_stilllife",
+      "category": "Еда и уют",
+      "title": {
+        "en": "Golden Harvest",
+        "ru": "Золотой урожай"
+      },
+      "tags": [
+        "still life",
+        "bread",
+        "cheese",
+        "grapes",
+        "sunflowers",
+        "lantern",
+        "vineyard",
+        "harvest"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "nature_japanese_garden",
+      "category": "Природа",
+      "title": {
+        "en": "Japanese Garden",
+        "ru": "Японский сад на закате"
+      },
+      "tags": [
+        "japan",
+        "garden",
+        "koi",
+        "pond",
+        "cherry blossom",
+        "bridge",
+        "lantern",
+        "serene"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "nature_sunflower_cottage",
+      "category": "Природа",
+      "title": {
+        "en": "Sunflower Cottage",
+        "ru": "Подсолнухи у домика"
+      },
+      "tags": [
+        "sunflowers",
+        "cottage",
+        "sunset",
+        "field",
+        "fence",
+        "basket",
+        "provence",
+        "golden"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "cities_wisteria_cafe_twilight",
+      "category": "Города",
+      "title": {
+        "en": "Wisteria Café",
+        "ru": "Кафе под глицинией"
+      },
+      "tags": [
+        "cafe",
+        "wisteria",
+        "cobblestone",
+        "village",
+        "twilight",
+        "flowers",
+        "alley",
+        "warm"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "sea_kelp_otters",
+      "category": "Море",
+      "title": {
+        "en": "Kelp Forest Otters",
+        "ru": "Выдры в ламинарии"
+      },
+      "tags": [
+        "otter",
+        "kelp",
+        "underwater",
+        "starfish",
+        "urchin",
+        "anemone",
+        "sea life",
+        "green"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "cities_night_market_lanterns",
+      "category": "Города",
+      "title": {
+        "en": "Rainy Night Market",
+        "ru": "Дождливый ночной рынок"
+      },
+      "tags": [
+        "night market",
+        "lanterns",
+        "rain",
+        "reflections",
+        "street food",
+        "asia",
+        "moody",
+        "lights"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "nature_lavender_provence",
+      "category": "Природа",
+      "title": {
+        "en": "Lavender Farmhouse",
+        "ru": "Лаванда Прованса"
+      },
+      "tags": [
+        "lavender",
+        "provence",
+        "farmhouse",
+        "beehive",
+        "sunflowers",
+        "cart",
+        "cat",
+        "golden"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "sea_amalfi_lemon_terrace",
+      "category": "Море",
+      "title": {
+        "en": "Amalfi Lemon Terrace",
+        "ru": "Терраса на Амальфи"
+      },
+      "tags": [
+        "amalfi",
+        "terrace",
+        "lemons",
+        "bougainvillea",
+        "sea",
+        "coast",
+        "italy",
+        "bright"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "sea_mediterranean_terrace",
+      "category": "Море",
+      "title": {
+        "en": "Sea Terrace",
+        "ru": "Терраса у моря"
+      },
+      "tags": [
+        "mediterranean",
+        "terrace",
+        "lemons",
+        "bougainvillea",
+        "hydrangea",
+        "sea",
+        "wine",
+        "bright"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "seasonal_halloween_pumpkins",
+      "category": "Сезонное",
+      "title": {
+        "en": "Halloween Pumpkin Farm",
+        "ru": "Тыквенная ферма"
+      },
+      "tags": [
+        "halloween",
+        "pumpkin",
+        "scarecrow",
+        "barn",
+        "moon",
+        "crow",
+        "autumn",
+        "spooky"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "fantasy_wizard_study_cat",
+      "category": "Фэнтези",
+      "title": {
+        "en": "Wizard's Study Cat",
+        "ru": "Кабинет волшебника"
+      },
+      "tags": [
+        "wizard",
+        "cat",
+        "study",
+        "potions",
+        "crystals",
+        "telescope",
+        "scrolls",
+        "moonlit"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "animals_panda_family",
+      "category": "Животные",
+      "title": {
+        "en": "Panda Family",
+        "ru": "Семья панд"
+      },
+      "tags": [
+        "panda",
+        "cubs",
+        "bamboo",
+        "blossom",
+        "stream",
+        "waterfall",
+        "forest",
+        "cute"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "cities_paris_rooftop_eiffel",
+      "category": "Города",
+      "title": {
+        "en": "Parisian Rooftop",
+        "ru": "Парижская крыша"
+      },
+      "tags": [
+        "paris",
+        "balcony",
+        "eiffel tower",
+        "hydrangea",
+        "rooftops",
+        "croissant",
+        "pigeon",
+        "french"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "flowers_cobblestone_market",
+      "category": "Цветы",
+      "title": {
+        "en": "Flower Market",
+        "ru": "Цветочный рынок"
+      },
+      "tags": [
+        "flower market",
+        "tulips",
+        "peony",
+        "hydrangea",
+        "buckets",
+        "cobblestone",
+        "rain",
+        "pastel"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "cozy_reading_nook_rain",
+      "category": "Уют",
+      "title": {
+        "en": "Rainy Reading Nook",
+        "ru": "Уголок для чтения"
+      },
+      "tags": [
+        "reading nook",
+        "armchair",
+        "books",
+        "rain",
+        "lamp",
+        "lilac",
+        "lantern",
+        "cozy"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "food_rose_tea_party",
+      "category": "Еда и уют",
+      "title": {
+        "en": "Rose Garden Tea Party",
+        "ru": "Чаепитие в саду"
+      },
+      "tags": [
+        "tea party",
+        "cakes",
+        "macarons",
+        "peony",
+        "lace",
+        "teapot",
+        "garden",
+        "romantic"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "sea_fishing_harbor",
+      "category": "Море",
+      "title": {
+        "en": "Fishing Harbor",
+        "ru": "Рыбацкая гавань у моря"
+      },
+      "tags": [
+        "harbor",
+        "fishing boats",
+        "bougainvillea",
+        "white village",
+        "blue water",
+        "nets",
+        "greece",
+        "calm"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "fantasy_dragon_hoard",
+      "category": "Фэнтези",
+      "title": {
+        "en": "Dragon's Hoard",
+        "ru": "Спящий дракон"
+      },
+      "tags": [
+        "dragon",
+        "treasure",
+        "gems",
+        "gold",
+        "crown",
+        "sword",
+        "cave",
+        "fantasy"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "animals_winter_deer",
+      "category": "Животные",
+      "title": {
+        "en": "Winter Deer Family",
+        "ru": "Оленья семья зимой"
+      },
+      "tags": [
+        "deer",
+        "stag",
+        "fawn",
+        "snow",
+        "birch",
+        "berries",
+        "bullfinch",
+        "winter"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "seasonal_xmas_market_bluehour",
+      "category": "Сезонное",
+      "title": {
+        "en": "Market at Blue Hour",
+        "ru": "Рынок в синий час"
+      },
+      "tags": [
+        "christmas",
+        "market",
+        "gingerbread",
+        "lanterns",
+        "tree",
+        "snow",
+        "castle",
+        "festive"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "seasonal_xmas_market_dusk",
+      "category": "Сезонное",
+      "title": {
+        "en": "Christmas Market",
+        "ru": "Рождественский рынок"
+      },
+      "tags": [
+        "christmas",
+        "market",
+        "gingerbread",
+        "lanterns",
+        "tree",
+        "snow",
+        "castle",
+        "warm"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "seasonal_xmas_village",
+      "category": "Сезонное",
+      "title": {
+        "en": "Christmas Village",
+        "ru": "Рождественская деревня"
+      },
+      "tags": [
+        "christmas",
+        "village",
+        "snowman",
+        "bridge",
+        "skaters",
+        "church",
+        "snow",
+        "evening"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "nature_dutch_tulips_windmill",
+      "category": "Природа",
+      "title": {
+        "en": "Dutch Tulip Canal",
+        "ru": "Канал с тюльпанами"
+      },
+      "tags": [
+        "netherlands",
+        "tulips",
+        "windmill",
+        "canal",
+        "bicycle",
+        "ducks",
+        "bridge",
+        "spring"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "food_garden_picnic",
+      "category": "Еда и уют",
+      "title": {
+        "en": "Sunlit Garden Picnic",
+        "ru": "Пикник в саду"
+      },
+      "tags": [
+        "picnic",
+        "lemonade",
+        "hydrangea",
+        "bunting",
+        "cake",
+        "hat",
+        "garden",
+        "summer"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "nature_greenhouse",
+      "category": "Природа",
+      "title": {
+        "en": "Sunlit Greenhouse",
+        "ru": "Солнечная оранжерея"
+      },
+      "tags": [
+        "greenhouse",
+        "plants",
+        "potting bench",
+        "hydrangea",
+        "orchid",
+        "ferns",
+        "watering can",
+        "lush"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "cities_santorini",
+      "category": "Города",
+      "title": {
+        "en": "Santorini by the Sea",
+        "ru": "Санторини у моря"
+      },
+      "tags": [
+        "santorini",
+        "greece",
+        "white village",
+        "blue domes",
+        "bougainvillea",
+        "sea",
+        "steps",
+        "bright"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "sea_turtle_reef",
+      "category": "Море",
+      "title": {
+        "en": "Turtle Coral Reef",
+        "ru": "Черепаха на рифе"
+      },
+      "tags": [
+        "turtle",
+        "coral reef",
+        "fish",
+        "clownfish",
+        "shipwreck",
+        "sunbeams",
+        "underwater",
+        "tropical"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "cities_venice_canal_cat",
+      "category": "Города",
+      "title": {
+        "en": "Venetian Canal",
+        "ru": "Венецианский канал"
+      },
+      "tags": [
+        "venice",
+        "canal",
+        "gondola",
+        "bridge",
+        "flowers",
+        "cat",
+        "italy",
+        "warm"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "food_vineyard_courtyard",
+      "category": "Еда и уют",
+      "title": {
+        "en": "Vineyard Courtyard",
+        "ru": "Двор виноградника"
+      },
+      "tags": [
+        "vineyard",
+        "courtyard",
+        "wine",
+        "grapes",
+        "lavender",
+        "tuscany",
+        "barrel table",
+        "golden"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "nature_balloon_festival",
+      "category": "Природа",
+      "title": {
+        "en": "Balloon Festival",
+        "ru": "Воздушные шары"
+      },
+      "tags": [
+        "hot air balloon",
+        "sunrise",
+        "valley",
+        "picnic",
+        "river",
+        "flowers",
+        "festival",
+        "golden"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "sea_tropical_cove_arch",
+      "category": "Море",
+      "title": {
+        "en": "Tropical Cove",
+        "ru": "Тропическая бухта"
+      },
+      "tags": [
+        "cove",
+        "turquoise",
+        "boat",
+        "sea arch",
+        "hibiscus",
+        "bougainvillea",
+        "beach",
+        "tropical"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "animals_rainforest_birds",
+      "category": "Животные",
+      "title": {
+        "en": "Rainforest Birds",
+        "ru": "Тропические птицы"
+      },
+      "tags": [
+        "macaw",
+        "toucan",
+        "parrot",
+        "orchid",
+        "waterfall",
+        "jungle",
+        "butterfly",
+        "colorful"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "nature_tropical_waterfall",
+      "category": "Природа",
+      "title": {
+        "en": "Tropical Waterfall",
+        "ru": "Тропический водопад"
+      },
+      "tags": [
+        "waterfall",
+        "orchid",
+        "jungle",
+        "stream",
+        "butterfly",
+        "moss",
+        "ferns",
+        "lush"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "animals_owl_family",
+      "category": "Животные",
+      "title": {
+        "en": "Twilight Owl Family",
+        "ru": "Семья сов в сумерках"
+      },
+      "tags": [
+        "owl",
+        "owlets",
+        "tree",
+        "lanterns",
+        "moon",
+        "mushrooms",
+        "berries",
+        "twilight"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "cities_moroccan_riad",
+      "category": "Города",
+      "title": {
+        "en": "Moroccan Riad",
+        "ru": "Марокканский двор-риад"
+      },
+      "tags": [
+        "morocco",
+        "riad",
+        "rugs",
+        "lanterns",
+        "spices",
+        "tilework",
+        "tea",
+        "vibrant"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "sea_nordic_harbor_dog",
+      "category": "Море",
+      "title": {
+        "en": "Nordic Harbor",
+        "ru": "Северная гавань"
+      },
+      "tags": [
+        "nordic",
+        "lofoten",
+        "harbor",
+        "red cabins",
+        "boat",
+        "lupines",
+        "dog",
+        "mountains"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "food_candy_shop",
+      "category": "Еда и уют",
+      "title": {
+        "en": "Vintage Candy Shop",
+        "ru": "Винтажная кондитерская"
+      },
+      "tags": [
+        "candy",
+        "sweets",
+        "lollipop",
+        "macaron",
+        "chocolate",
+        "jars",
+        "pink",
+        "vintage"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "flowers_shopfront",
+      "category": "Цветы",
+      "title": {
+        "en": "Flower Shopfront",
+        "ru": "Цветочная витрина"
+      },
+      "tags": [
+        "flower shop",
+        "buckets",
+        "hydrangea",
+        "peony",
+        "tulips",
+        "cobblestone",
+        "facade",
+        "charming"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "cozy_toy_shop",
+      "category": "Уют",
+      "title": {
+        "en": "Vintage Toy Shop",
+        "ru": "Магазин игрушек"
+      },
+      "tags": [
+        "toy shop",
+        "teddy bear",
+        "rocking horse",
+        "train",
+        "blocks",
+        "dollhouse",
+        "globe",
+        "nostalgic"
+      ],
+      "difficulty": "hard"
+    }
+  ]
+}

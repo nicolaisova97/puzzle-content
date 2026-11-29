@@ -1,0 +1,83 @@
+name: Generate content batch
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"   # Mondays 07:00 UTC — weekly batch
+  workflow_dispatch:
+    inputs:
+      themes:
+        description: "Theme keys (space-separated), e.g. 'winter new_year'. Blank = by date."
+        required: false
+        default: ""
+      count:
+        description: "How many pictures"
+        required: false
+        default: "6"
+      dry_run:
+        description: "Dry run (no API, no cost — stub images)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      - name: Run pipeline
+        id: run
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          MAX_COST_USD: ${{ vars.MAX_COST_USD || '3.0' }}
+          MAX_IMAGES: ${{ vars.MAX_IMAGES || '12' }}
+          IMAGE_QUALITY: ${{ vars.IMAGE_QUALITY || 'medium' }}
+        run: |
+          set -e
+          DRY=""
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            DRY=""                       # scheduled = real generation
+          elif [ "${{ inputs.dry_run }}" = "false" ]; then
+            DRY=""
+          else
+            DRY="--dry-run"              # manual defaults to dry-run
+          fi
+          THEMES=""
+          if [ -n "${{ inputs.themes }}" ]; then THEMES="--themes ${{ inputs.themes }}"; fi
+          COUNT="${{ inputs.count }}"; COUNT="${COUNT:-6}"
+          python -m pipeline.run --count "$COUNT" $THEMES $DRY
+
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          BRANCH="content/$(date -u +%Y%m%d-%H%M%S)-${{ github.run_id }}"
+          git config user.name "content-bot"
+          git config user.email "content-bot@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add site GALLERY.md runs
+          if git diff --cached --quiet; then
+            echo "No changes to propose."; exit 0
+          fi
+          git commit -m "content: new batch ($(date -u +%F))"
+          git push origin "$BRANCH"
+          python - <<'PY' > pr_body.md
+          import json, glob
+          r = json.load(open(sorted(glob.glob("runs/*/report.json"))[-1]))
+          d = r["diversity"]
+          print(f"Automated content batch — {d['count']} picture(s).\n")
+          print(f"- Cost: ${r['cost_usd']:.3f} / ${r['cost_cap']:.2f} cap · provider `{r['provider']}`")
+          print(f"- Warm palettes {d['warm']}/{d['count']} ({'balanced' if d['warm_ok'] else 'TOO WARM'})")
+          print(f"- Styles {d['by_style']}\n")
+          print("👉 Review the gallery in [`GALLERY.md`](./GALLERY.md).\n")
+          print("Reject from your phone by commenting `reject: id1, id2`. **Merge to approve & publish.**")
+          PY
+          gh pr create --title "Content batch $(date -u +%F)" --body-file pr_body.md --head "$BRANCH" --base main
