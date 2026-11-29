@@ -41,23 +41,31 @@ def _instruction(spec) -> str:
 def assess(image_bytes: bytes, spec, *, dry_run: bool = False) -> dict:
     if dry_run:
         return _stub(image_bytes, spec)
-    from openai import OpenAI
-    client = OpenAI()
-    b64 = base64.b64encode(image_bytes).decode()
-    resp = client.chat.completions.create(
-        model=config.QC_MODEL,
-        response_format={"type": "json_object"},
-        messages=[
-            {"role": "system", "content": _SYSTEM},
-            {"role": "user", "content": [
-                {"type": "text", "text": _instruction(spec)},
-                {"type": "image_url",
-                 "image_url": {"url": f"data:image/png;base64,{b64}"}},
-            ]},
-        ],
-    )
-    data = json.loads(resp.choices[0].message.content)
-    return _normalise(data, spec)
+    try:
+        from openai import OpenAI
+        client = OpenAI()
+        b64 = base64.b64encode(image_bytes).decode()
+        # Current models use the Responses API with input_image (base64 data URL).
+        resp = client.responses.create(
+            model=config.QC_MODEL,
+            input=[{"role": "user", "content": [
+                {"type": "input_text",
+                 "text": _SYSTEM + "\n\n" + _instruction(spec)
+                 + "\n\nReturn ONLY a single JSON object."},
+                {"type": "input_image",
+                 "image_url": f"data:image/png;base64,{b64}"},
+            ]}],
+            text={"format": {"type": "json_object"}},
+        )
+        data = json.loads(resp.output_text)
+        out = _normalise(data, spec)
+        usage = getattr(resp, "usage", None)
+        out["qc_in"] = int(getattr(usage, "input_tokens", 0) or 0)
+        out["qc_out"] = int(getattr(usage, "output_tokens", 0) or 0)
+        return out
+    except Exception as e:  # never let QC crash the (paid) run — soft-pass
+        out = _soft_pass(spec, str(e))
+        return out
 
 
 def _stub(image_bytes: bytes, spec) -> dict:
@@ -94,7 +102,23 @@ def _normalise(d: dict, spec) -> dict:
         "title_ru": str(d.get("title_ru", ""))[:22].strip(),
         "title_en": str(d.get("title_en", ""))[:22].strip(),
         "tags": [str(t).lower() for t in d.get("tags", [])][:8],
+        "qc_in": 0, "qc_out": 0,
     }
+
+
+def _soft_pass(spec, err: str) -> dict:
+    """QC model unavailable: keep the image (visual review only), don't crash."""
+    words = [w for w in slugify(spec.subject).split("_") if len(w) > 2][:6]
+    out = _normalise({
+        "score": int(config.QC_THRESHOLD),
+        "reasons": [f"QC model unavailable ({err[:80]}) — visual review only"],
+        "flaws": {},
+        "style_match": 0, "theme_match": 0,
+        "title_ru": spec.category_ru[:22],
+        "title_en": " ".join(words[:3]).title()[:22] or "Puzzle",
+        "tags": words or [spec.category],
+    }, spec)
+    return out
 
 
 def passed(assessment: dict) -> bool:

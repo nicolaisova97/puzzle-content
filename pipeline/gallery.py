@@ -41,16 +41,16 @@ def render_gallery(accepted: list[dict], rejected: list[dict], summary: dict,
          "## Reject from your phone\n",
          "Comment on this PR with, e.g. `reject: id1, id2` to drop those pictures. "
          "**Merge = approve the rest.**\n",
-         "| preview | id (copy to reject) | title | theme · style · palette · time | AI | warmth |",
-         "|---|---|---|---|---|---|"]
+         "| preview | id (copy to reject) | title | style · palette · time | quality | AI | warmth |",
+         "|---|---|---|---|---|---|---|"]
     for it in accepted:
         thumb = it["files"]["thumb"]
         qc = it.get("_qc", {})
         L.append(
-            f"| <img src=\"{thumb}\" width=\"120\"> | `{it['id']}` | "
+            f"| <img src=\"{thumb}\" width=\"150\"> | `{it['id']}` | "
             f"{it['title']['ru']} / {it['title']['en']} | "
-            f"{it.get('theme')} · {it.get('style')} · {it.get('palette')} · "
-            f"{it.get('time_of_day')} | {qc.get('score','?')}/10 | "
+            f"{it.get('style')} · {it.get('palette')} · {it.get('time_of_day')} | "
+            f"**{it.get('quality')}** | {qc.get('score','?')}/10 | "
             f"{it.get('warmth')} |")
     if rejected:
         L.append("\n## Auto-rejected (below quality threshold)\n")

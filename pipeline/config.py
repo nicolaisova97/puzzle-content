@@ -10,27 +10,44 @@ import os
 
 # ---- Image generation -------------------------------------------------------
 IMAGE_PROVIDER = os.environ.get("IMAGE_PROVIDER", "openai")  # openai|imagen|replicate|stub
-IMAGE_MODEL = os.environ.get("IMAGE_MODEL", "gpt-image-1")
+# gpt-image-1 / 1.5 are retired; GPT-Image-2.6 Sunburst (detailed) is the current
+# recommended model. Flare is the faster/cheaper sibling.
+IMAGE_MODEL = os.environ.get("IMAGE_MODEL", "gpt-image-2.6-sunburst")
 IMAGE_SIZE = os.environ.get("IMAGE_SIZE", "1024x1536")  # portrait 2:3
-IMAGE_QUALITY = os.environ.get("IMAGE_QUALITY", "medium")  # low|medium|high
+IMAGE_QUALITY = os.environ.get("IMAGE_QUALITY", "medium")  # low|medium|high|xhigh|max
 
-# Per-image USD price, by (model, size, quality). Verify against OpenAI's pricing
-# page; update here when it changes. Used ONLY for budgeting/estimates.
-PRICE_TABLE = {
-    ("gpt-image-1", "1024x1536", "low"): 0.016,
-    ("gpt-image-1", "1024x1536", "medium"): 0.063,
-    ("gpt-image-1", "1024x1536", "high"): 0.25,
-    ("gpt-image-1", "1024x1024", "low"): 0.011,
-    ("gpt-image-1", "1024x1024", "medium"): 0.042,
-    ("gpt-image-1", "1024x1024", "high"): 0.167,
+# GPT-Image-2.6 bills per IMAGE OUTPUT TOKEN ($30 / 1M for sunburst & flare); the
+# real cost is computed from usage.output_tokens_details.image_tokens on each
+# response. OpenAI does not publish a flat per-image price, so the table below is
+# a CONSERVATIVE (deliberately high) estimate used only for the pre-call budget
+# guard — the recorded cost is the measured one.
+OUTPUT_TOKEN_PRICE = {  # USD per 1M image output tokens
+    "gpt-image-2.6-sunburst": 30.0,
+    "gpt-image-2.6-flare": 30.0,
 }
+
+# Conservative per-image guard estimates (1024x1536). Real cost is measured.
+PRICE_TABLE = {
+    ("gpt-image-2.6-sunburst", "1024x1536", "low"): 0.03,
+    ("gpt-image-2.6-sunburst", "1024x1536", "medium"): 0.07,
+    ("gpt-image-2.6-sunburst", "1024x1536", "high"): 0.25,
+    ("gpt-image-2.6-sunburst", "1024x1536", "xhigh"): 0.45,
+    ("gpt-image-2.6-sunburst", "1024x1536", "max"): 0.70,
+    ("gpt-image-2.6-flare", "1024x1536", "medium"): 0.05,
+    ("gpt-image-2.6-flare", "1024x1536", "high"): 0.18,
+}
+
+
+def output_token_rate(model: str) -> float:
+    """USD per single image output token for `model` (0 if unknown)."""
+    return OUTPUT_TOKEN_PRICE.get(model, 30.0) / 1_000_000.0
 
 
 def price_per_image(model: str = IMAGE_MODEL, size: str = IMAGE_SIZE,
                     quality: str = IMAGE_QUALITY) -> float:
-    """Best-effort per-image price; falls back to the medium 2:3 rate."""
+    """Conservative per-image guard estimate; falls back to the high 2:3 rate."""
     return PRICE_TABLE.get((model, size, quality),
-                           PRICE_TABLE[("gpt-image-1", "1024x1536", "medium")])
+                           PRICE_TABLE[("gpt-image-2.6-sunburst", "1024x1536", "high")])
 
 
 # ---- Hard limits per run (STOP if exceeded) ---------------------------------
@@ -39,7 +56,10 @@ MAX_IMAGES = int(os.environ.get("MAX_IMAGES", "12"))
 
 # ---- Quality check (vision) -------------------------------------------------
 QC_PROVIDER = os.environ.get("QC_PROVIDER", "openai")
-QC_MODEL = os.environ.get("QC_MODEL", "gpt-4o-mini")  # cheap vision model
+# gpt-6-luna: current cheapest vision-capable model ($0.1/$0.5 per 1M in/out).
+QC_MODEL = os.environ.get("QC_MODEL", "gpt-6-luna")
+QC_IN_PRICE = 0.10 / 1_000_000   # USD per input token
+QC_OUT_PRICE = 0.50 / 1_000_000  # USD per output token
 QC_THRESHOLD = float(os.environ.get("QC_THRESHOLD", "7"))  # 1..10, below = reject
 QC_MAX_REGEN = int(os.environ.get("QC_MAX_REGEN", "1"))  # regenerate at most once
 
@@ -53,6 +73,7 @@ WARMTH_WARM_CUTOFF = float(os.environ.get("WARMTH_WARM_CUTOFF", "0.08"))
 FULL_FORMAT = os.environ.get("FULL_FORMAT", "webp")  # webp|jpg
 PREVIEW_MAX = int(os.environ.get("PREVIEW_MAX", "640"))  # preview longest side px
 CATALOG_LICENSE = "AI-generated (OpenAI)"
+CATALOG_SOURCE = f"AI (OpenAI {IMAGE_MODEL})"
 
 # ---- Repo layout ------------------------------------------------------------
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))

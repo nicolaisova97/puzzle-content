@@ -13,6 +13,26 @@ on:
         description: "How many pictures"
         required: false
         default: "6"
+      compare:
+        description: "Pair each subject at these qualities, e.g. 'medium,high'. Blank = single quality."
+        required: false
+        default: ""
+      quality:
+        description: "Quality when not comparing (low/medium/high/xhigh/max)"
+        required: false
+        default: "medium"
+      model:
+        description: "Image model id"
+        required: false
+        default: "gpt-image-2.6-sunburst"
+      max_cost:
+        description: "Hard USD cap for the run"
+        required: false
+        default: "3"
+      max_images:
+        description: "Hard image-generation cap (incl. regenerations)"
+        required: false
+        default: "12"
       dry_run:
         description: "Dry run (no API, no cost — stub images)"
         type: boolean
@@ -36,23 +56,22 @@ jobs:
         id: run
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          MAX_COST_USD: ${{ vars.MAX_COST_USD || '3.0' }}
-          MAX_IMAGES: ${{ vars.MAX_IMAGES || '12' }}
-          IMAGE_QUALITY: ${{ vars.IMAGE_QUALITY || 'medium' }}
+          IMAGE_MODEL: ${{ inputs.model || vars.IMAGE_MODEL || 'gpt-image-2.6-sunburst' }}
         run: |
           set -e
-          DRY=""
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            DRY=""                       # scheduled = real generation
-          elif [ "${{ inputs.dry_run }}" = "false" ]; then
-            DRY=""
-          else
-            DRY="--dry-run"              # manual defaults to dry-run
+          DRY="--dry-run"
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.dry_run }}" = "false" ]; then
+            DRY=""                       # scheduled, or manual with dry_run off = real
           fi
           THEMES=""
           if [ -n "${{ inputs.themes }}" ]; then THEMES="--themes ${{ inputs.themes }}"; fi
+          CMP=""
+          if [ -n "${{ inputs.compare }}" ]; then CMP="--compare ${{ inputs.compare }}"; fi
           COUNT="${{ inputs.count }}"; COUNT="${COUNT:-6}"
-          python -m pipeline.run --count "$COUNT" $THEMES $DRY
+          python -m pipeline.run --count "$COUNT" $THEMES $CMP $DRY \
+            --quality "${{ inputs.quality || 'medium' }}" \
+            --max-cost "${{ inputs.max_cost || '3' }}" \
+            --max-images "${{ inputs.max_images || '12' }}"
 
       - name: Open pull request
         env:

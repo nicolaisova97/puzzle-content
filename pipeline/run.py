@@ -54,61 +54,83 @@ def run(args) -> dict:
         return {"skipped": True}
 
     when = dt.date.fromisoformat(args.date) if args.date else dt.date.today()
-    specs = build_batch(args.count, forced_themes=args.themes, when=when,
-                        seed=args.seed)
     budget = Budget(max_cost_usd=args.max_cost, max_images=args.max_images)
+
+    # Build the job list: (spec, quality, entry_id). In --compare mode the same
+    # subjects are generated at each listed quality (e.g. medium,high) so the PR
+    # shows side-by-side pairs; otherwise one image per subject.
+    compare = [q.strip() for q in args.compare.split(",")] if args.compare else None
+    if compare:
+        n_subjects = max(1, args.count // len(compare))
+        specs = build_batch(n_subjects, forced_themes=args.themes, when=when,
+                            seed=args.seed)
+        jobs = [(s, q, f"{s.pid}__{q}") for s in specs for q in compare]
+    else:
+        specs = build_batch(args.count, forced_themes=args.themes, when=when,
+                            seed=args.seed)
+        jobs = [(s, args.quality, s.pid) for s in specs]
 
     site = args.out
     accepted: list[dict] = []
     rejected: list[dict] = []
+    qc_in = qc_out = 0
     stopped = None
 
-    for spec in specs:
+    for spec, quality, eid in jobs:
         try:
-            res = generate_image(provider, spec, budget, quality=args.quality)
+            res = generate_image(provider, spec, budget, quality=quality)
             qc = assess(res.image_bytes, spec, dry_run=args.dry_run)
+            qc_in += qc.get("qc_in", 0); qc_out += qc.get("qc_out", 0)
             if not passed(qc):
-                # One regeneration attempt.
-                res = generate_image(provider, spec, budget, quality=args.quality)
+                res = generate_image(provider, spec, budget, quality=quality)
                 qc = assess(res.image_bytes, spec, dry_run=args.dry_run)
+                qc_in += qc.get("qc_in", 0); qc_out += qc.get("qc_out", 0)
         except BudgetExceeded as e:
             stopped = str(e)
             break
 
         if not passed(qc):
-            rejected.append({"id": spec.pid, "qc": qc})
+            rejected.append({"id": eid, "qc": qc})
             continue
 
         img = load_image(res.image_bytes)
         w = warmth(img)
         full_bytes, ext = encode_full(img)
-        full_rel = f"images/{spec.pid}.{ext}"
-        thumb_rel = f"previews/{spec.pid}.webp"
+        full_rel = f"images/{eid}.{ext}"
+        thumb_rel = f"previews/{eid}.webp"
         _write(os.path.join(site, full_rel), full_bytes)
         _write(os.path.join(site, thumb_rel), encode_preview(img))
-        entry = catalog_writer.entry(spec, qc, full_rel=full_rel,
-                                     thumb_rel=thumb_rel, warmth=w)
+        entry = catalog_writer.entry(spec, qc, entry_id=eid, full_rel=full_rel,
+                                     thumb_rel=thumb_rel, warmth=w, quality=quality)
         entry["_qc"] = qc
+        entry["_cost"] = round(res.cost_usd, 4)
         accepted.append(entry)
 
     accepted = _enforce_diversity(accepted, rejected)
     summary = gallery.diversity_summary(accepted)
+    qc_cost = qc_in * config.QC_IN_PRICE + qc_out * config.QC_OUT_PRICE
     report = {
         "generated_at": dt.datetime.now().isoformat(timespec="seconds"),
         "provider": provider.key, "model": config.IMAGE_MODEL,
-        "quality": args.quality, "size": config.IMAGE_SIZE,
-        "cost_usd": round(budget.spent_usd, 4), "cost_cap": budget.max_cost_usd,
+        "quality": args.compare or args.quality, "size": config.IMAGE_SIZE,
+        "qc_model": config.QC_MODEL,
+        "cost_usd": round(budget.spent_usd + qc_cost, 4),
+        "image_cost_usd": round(budget.spent_usd, 4),
+        "qc_cost_usd": round(qc_cost, 4), "qc_tokens": {"in": qc_in, "out": qc_out},
+        "cost_cap": budget.max_cost_usd,
         "images": budget.images, "image_cap": budget.max_images,
         "stopped": stopped, "accepted": len(accepted), "rejected": len(rejected),
         "diversity": summary,
-        "per_image": [{"id": e["id"], "score": e["_qc"]["score"],
-                       "warmth": e["warmth"], "style": e["style"],
-                       "palette": e["palette"]} for e in accepted],
+        "per_image": [{"id": e["id"], "quality": e.get("quality"),
+                       "score": e["_qc"]["score"], "reasons": e["_qc"]["reasons"],
+                       "cost_usd": e.get("_cost"), "warmth": e["warmth"],
+                       "style": e["style"], "palette": e["palette"]}
+                      for e in accepted],
         "rejected_items": rejected,
     }
 
-    # Merge catalog (strip transient _qc), write gallery + report + index.
-    pub = [{k: v for k, v in e.items() if k != "_qc"} for e in accepted]
+    # Merge catalog (strip transient keys), write gallery + report + index.
+    pub = [{k: v for k, v in e.items() if not k.startswith("_")} for e in accepted]
     os.makedirs(site, exist_ok=True)
     catalog_path = os.path.join(site, "catalog.json")
     doc = catalog_writer.merge_into(catalog_path, pub)
@@ -158,6 +180,8 @@ def main():
                    help="force theme keys (e.g. winter new_year); default = by date")
     p.add_argument("--provider", default=config.IMAGE_PROVIDER)
     p.add_argument("--quality", default=config.IMAGE_QUALITY)
+    p.add_argument("--compare", default=None,
+                   help="comma qualities to pair per subject, e.g. 'medium,high'")
     p.add_argument("--date", default=None, help="ISO date to simulate (scheduling)")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--max-cost", type=float, default=config.MAX_COST_USD)

@@ -13,20 +13,20 @@ SCHEMA = "snappuzzle.catalog/1"
 BASE_URL = "https://nicolaisova97.github.io/puzzle-content/"
 
 
-def entry(spec, qc: dict, *, full_rel: str, thumb_rel: str,
+def entry(spec, qc: dict, *, full_rel: str, thumb_rel: str, entry_id: str = None,
           difficulty: str = "medium", warmth: float = 0.0,
-          daily_pool: bool = False) -> dict:
+          quality: str = "medium", daily_pool: bool = False) -> dict:
     title_ru = (qc.get("title_ru") or spec.category_ru)[:22]
     title_en = (qc.get("title_en") or spec.subject.title())[:22]
     tags = qc.get("tags") or []
     e = {
-        "id": spec.pid,
+        "id": entry_id or spec.pid,
         "category": spec.category_ru,
         "title": {"ru": title_ru, "en": title_en},
         "tags": tags,
         "difficulty": difficulty,
         "price": 0,
-        "source": "AI (OpenAI gpt-image-1)",
+        "source": config.CATALOG_SOURCE,
         "license": config.CATALOG_LICENSE,
         "flags": {"isNew": True, "isRare": False, "isPro": False},
         "files": {"full": full_rel, "thumb": thumb_rel},
@@ -34,6 +34,7 @@ def entry(spec, qc: dict, *, full_rel: str, thumb_rel: str,
         "style": spec.style["key"],
         "palette": spec.palette["key"],
         "time_of_day": spec.time["key"],
+        "quality": quality,
         "warmth": round(warmth, 3),
         "theme": spec.theme,
     }

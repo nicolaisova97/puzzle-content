@@ -38,10 +38,23 @@ class OpenAIImageProvider(ImageProvider):
         resp = client.images.generate(
             model=self.model, prompt=full, size=size, quality=quality, n=1,
         )
-        b64 = resp.data[0].b64_json
+        b64 = resp.data[0].b64_json  # GPT-image models always return base64
         img = base64.b64decode(b64)
         return GenResult(
             image_bytes=img, mime="image/png", provider=self.key,
-            model=self.model, cost_usd=config.price_per_image(
-                self.model, size, quality),
+            model=self.model, cost_usd=self._cost(resp, size, quality),
         )
+
+    def _cost(self, resp, size: str, quality: str) -> float:
+        """Measured cost from image output tokens × the model's token rate;
+        falls back to the conservative per-image estimate if usage is absent."""
+        try:
+            usage = getattr(resp, "usage", None)
+            details = getattr(usage, "output_tokens_details", None)
+            tokens = getattr(details, "image_tokens", None) \
+                or getattr(usage, "output_tokens", None)
+            if tokens:
+                return tokens * config.output_token_rate(self.model)
+        except Exception:
+            pass
+        return config.price_per_image(self.model, size, quality)
