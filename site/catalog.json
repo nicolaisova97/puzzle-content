@@ -1,7 +1,7 @@
 {
   "schema": "snappuzzle.catalog/1",
   "base_url": "https://nicolaisova97.github.io/puzzle-content/",
-  "count": 4,
+  "count": 3,
   "items": [
     {
       "id": "seasonal_snowy_forest_at_dusk_deep_blue_shadows",
@@ -35,40 +35,6 @@
       "palette": "cold_blue",
       "time_of_day": "morning",
       "warmth": -0.013,
-      "theme": "winter"
-    },
-    {
-      "id": "seasonal_frozen_lake_with_skaters_pale_winter_da",
-      "category": "Сезонное",
-      "title": {
-        "ru": "Сезонное",
-        "en": "Frozen Lake With"
-      },
-      "tags": [
-        "frozen",
-        "lake",
-        "with",
-        "skaters",
-        "pale",
-        "winter"
-      ],
-      "difficulty": "medium",
-      "price": 0,
-      "source": "AI (OpenAI gpt-image-1)",
-      "license": "AI-generated (OpenAI)",
-      "flags": {
-        "isNew": true,
-        "isRare": false,
-        "isPro": false
-      },
-      "files": {
-        "full": "images/seasonal_frozen_lake_with_skaters_pale_winter_da.webp",
-        "thumb": "previews/seasonal_frozen_lake_with_skaters_pale_winter_da.webp"
-      },
-      "style": "watercolor",
-      "palette": "green",
-      "time_of_day": "day",
-      "warmth": 0.01,
       "theme": "winter"
     },
     {

@@ -13,6 +13,6 @@ Comment on this PR with, e.g. `reject: id1, id2` to drop those pictures. **Merge
 | preview | id (copy to reject) | title | theme · style · palette · time | AI | warmth |
 |---|---|---|---|---|---|
 | <img src="previews/seasonal_snowy_forest_at_dusk_deep_blue_shadows.webp" width="120"> | `seasonal_snowy_forest_at_dusk_deep_blue_shadows` | Сезонное / Snowy Forest Dusk | winter · painterly · cold_blue · morning | 9/10 | -0.013 |
-| <img src="previews/seasonal_frozen_lake_with_skaters_pale_winter_da.webp" width="120"> | `seasonal_frozen_lake_with_skaters_pale_winter_da` | Сезонное / Frozen Lake With | winter · watercolor · green · day | 9/10 | 0.01 |
+| ❌ rejected —  <img src="previews/seasonal_frozen_lake_with_skaters_pale_winter_da.webp" width="120"> | `seasonal_frozen_lake_with_skaters_pale_winter_da` | Сезонное / Frozen Lake With | winter · watercolor · green · day | 9/10 | 0.01 
 | <img src="previews/seasonal_mountain_village_under_fresh_snow_cool.webp" width="120"> | `seasonal_mountain_village_under_fresh_snow_cool` | Сезонное / Mountain Village Under | winter · photo · warm · night | 10/10 | 0.549 |
 | <img src="previews/seasonal_northern_lights_over_a_snowfield_night.webp" width="120"> | `seasonal_northern_lights_over_a_snowfield_night` | Сезонное / Northern Lights Over | winter · vintage_book · night · fog | 9/10 | -0.011 |
