@@ -29,11 +29,17 @@ def _write(path: str, data: bytes):
 
 
 def _existing_titles() -> list[str]:
-    try:
-        d = json.load(open(config.EXISTING_CATALOG, encoding="utf-8"))
-        return [it["title"]["en"] for it in d.get("items", [])]
-    except Exception:
-        return []
+    """EN titles the creative director must not duplicate: the app catalogue
+    plus whatever is already published (site/catalog.json)."""
+    titles: list[str] = []
+    for path in (config.EXISTING_CATALOG,
+                 os.path.join(config.SITE_DIR, "catalog.json")):
+        try:
+            d = json.load(open(path, encoding="utf-8"))
+            titles += [it["title"]["en"] for it in d.get("items", [])]
+        except Exception:
+            pass
+    return titles
 
 
 def _enforce_diversity(accepted: list[dict], rejected: list[dict]) -> list[dict]:
