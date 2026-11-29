@@ -1,7 +1,7 @@
 {
   "schema": "snappuzzle.catalog/1",
   "base_url": "https://nicolaisova97.github.io/puzzle-content/",
-  "count": 5,
+  "count": 22,
   "items": [
     {
       "id": "seasonal_snowy_forest_at_dusk_deep_blue_shadows__high",
@@ -188,6 +188,645 @@
       "theme": "new_year",
       "availableFrom": "2026-12-15",
       "availableTo": "2027-01-10"
+    },
+    {
+      "id": "new_year_families_watch_01",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Зимний фейерверк",
+        "en": "Winter Fireworks"
+      },
+      "tags": [
+        "winter",
+        "fireworks",
+        "river",
+        "family",
+        "snow",
+        "lanterns",
+        "boats",
+        "reflections"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/new_year_families_watch_01.webp",
+        "thumb": "previews/new_year_families_watch_01.webp"
+      },
+      "style": "photo",
+      "palette": "cold_blue",
+      "time_of_day": "morning",
+      "quality": "high",
+      "warmth": -0.155,
+      "theme": "new_year",
+      "availableFrom": "2026-12-15",
+      "availableTo": "2027-01-10"
+    },
+    {
+      "id": "christmas_artisan_blows_01",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Мастер стеклодув",
+        "en": "Glassblower's Shop"
+      },
+      "tags": [
+        "glassblowing",
+        "artisan",
+        "ornaments",
+        "furnace",
+        "workshop",
+        "ribbons",
+        "warm"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/christmas_artisan_blows_01.webp",
+        "thumb": "previews/christmas_artisan_blows_01.webp"
+      },
+      "style": "painterly",
+      "palette": "warm",
+      "time_of_day": "night",
+      "quality": "high",
+      "warmth": 0.345,
+      "theme": "christmas",
+      "availableFrom": "2026-12-10",
+      "availableTo": "2026-12-31"
+    },
+    {
+      "id": "winter_travellers_board_01",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Зимняя посадка",
+        "en": "Snowbound Boarding"
+      },
+      "tags": [
+        "steam train",
+        "snowfall",
+        "station",
+        "travellers",
+        "winter",
+        "night",
+        "watercolor"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/winter_travellers_board_01.webp",
+        "thumb": "previews/winter_travellers_board_01.webp"
+      },
+      "style": "watercolor",
+      "palette": "night",
+      "time_of_day": "fog",
+      "quality": "high",
+      "warmth": -0.117,
+      "theme": "winter"
+    },
+    {
+      "id": "winter_hikers_study_01",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Ледяной водопад",
+        "en": "Frozen Falls"
+      },
+      "tags": [
+        "winter",
+        "waterfall",
+        "ice",
+        "hikers",
+        "snow",
+        "forest",
+        "boulders"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/winter_hikers_study_01.webp",
+        "thumb": "previews/winter_hikers_study_01.webp"
+      },
+      "style": "vintage_book",
+      "palette": "snow_white",
+      "time_of_day": "snow",
+      "quality": "high",
+      "warmth": -0.02,
+      "theme": "winter"
+    },
+    {
+      "id": "winter_harbor_seals_01",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Тюлени у причала",
+        "en": "Seals by the Harbor"
+      },
+      "tags": [
+        "harbor",
+        "seals",
+        "fishing boat",
+        "broken ice",
+        "nets",
+        "buoys",
+        "woodblock"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/winter_harbor_seals_01.webp",
+        "thumb": "previews/winter_harbor_seals_01.webp"
+      },
+      "style": "ukiyoe",
+      "palette": "warm",
+      "time_of_day": "morning",
+      "quality": "high",
+      "warmth": 0.23,
+      "theme": "winter"
+    },
+    {
+      "id": "winter_climbers_pick_01",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Ледяной грот",
+        "en": "Grotto Climbers"
+      },
+      "tags": [
+        "ice",
+        "climbers",
+        "grotto",
+        "stained-glass",
+        "pastel",
+        "mountaineering",
+        "crystals"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/winter_climbers_pick_01.webp",
+        "thumb": "previews/winter_climbers_pick_01.webp"
+      },
+      "style": "stained_glass",
+      "palette": "pastel",
+      "time_of_day": "night",
+      "quality": "high",
+      "warmth": -0.145,
+      "theme": "winter"
+    },
+    {
+      "id": "new_year_residents_gather_01",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Зимняя площадь",
+        "en": "Winter Square"
+      },
+      "tags": [
+        "winter",
+        "christmas",
+        "town square",
+        "fir tree",
+        "lanterns",
+        "snow",
+        "ice sculptures"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/new_year_residents_gather_01.webp",
+        "thumb": "previews/new_year_residents_gather_01.webp"
+      },
+      "style": "photo",
+      "palette": "warm",
+      "time_of_day": "fog",
+      "quality": "high",
+      "warmth": 0.222,
+      "theme": "new_year",
+      "availableFrom": "2026-12-15",
+      "availableTo": "2027-01-10"
+    },
+    {
+      "id": "new_year_bell_keeper_01",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Хранитель часов",
+        "en": "Winter Clockkeeper"
+      },
+      "tags": [
+        "clockkeeper",
+        "clockwork",
+        "bells",
+        "snow",
+        "courtyard",
+        "winter",
+        "crowd"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/new_year_bell_keeper_01.webp",
+        "thumb": "previews/new_year_bell_keeper_01.webp"
+      },
+      "style": "photo",
+      "palette": "snow_white",
+      "time_of_day": "snow",
+      "quality": "high",
+      "warmth": -0.007,
+      "theme": "new_year",
+      "availableFrom": "2026-12-15",
+      "availableTo": "2027-01-10"
+    },
+    {
+      "id": "new_year_procession_carrie_01",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Фонарный путь",
+        "en": "Lantern Procession"
+      },
+      "tags": [
+        "winter",
+        "lanterns",
+        "snow",
+        "procession",
+        "village",
+        "evergreen",
+        "painterly"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/new_year_procession_carrie_01.webp",
+        "thumb": "previews/new_year_procession_carrie_01.webp"
+      },
+      "style": "painterly",
+      "palette": "cold_blue",
+      "time_of_day": "morning",
+      "quality": "high",
+      "warmth": -0.083,
+      "theme": "new_year",
+      "availableFrom": "2026-12-15",
+      "availableTo": "2027-01-10"
+    },
+    {
+      "id": "new_year_small_fishing_01",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Праздник в гавани",
+        "en": "Harbor Festival"
+      },
+      "tags": [
+        "harbor",
+        "fishing boats",
+        "festive lights",
+        "watercolor",
+        "coastal village",
+        "celebration",
+        "warm colors"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/new_year_small_fishing_01.webp",
+        "thumb": "previews/new_year_small_fishing_01.webp"
+      },
+      "style": "watercolor",
+      "palette": "warm",
+      "time_of_day": "day",
+      "quality": "high",
+      "warmth": 0.239,
+      "theme": "new_year",
+      "availableFrom": "2026-12-15",
+      "availableTo": "2027-01-10"
+    },
+    {
+      "id": "new_year_midnight_train_01",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Полночный поезд",
+        "en": "Midnight Train"
+      },
+      "tags": [
+        "train",
+        "snow",
+        "station",
+        "passengers",
+        "porters",
+        "winter",
+        "vintage"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/new_year_midnight_train_01.webp",
+        "thumb": "previews/new_year_midnight_train_01.webp"
+      },
+      "style": "vintage_book",
+      "palette": "pastel",
+      "time_of_day": "night",
+      "quality": "high",
+      "warmth": 0.077,
+      "theme": "new_year",
+      "availableFrom": "2026-12-15",
+      "availableTo": "2027-01-10"
+    },
+    {
+      "id": "new_year_guests_dance_01",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Танец в оранжерее",
+        "en": "Midnight Greenhouse"
+      },
+      "tags": [
+        "greenhouse",
+        "midnight",
+        "dancing",
+        "citrus",
+        "lanterns",
+        "woodblock",
+        "flowers"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/new_year_guests_dance_01.webp",
+        "thumb": "previews/new_year_guests_dance_01.webp"
+      },
+      "style": "ukiyoe",
+      "palette": "night",
+      "time_of_day": "fog",
+      "quality": "high",
+      "warmth": -0.087,
+      "theme": "new_year",
+      "availableFrom": "2026-12-15",
+      "availableTo": "2027-01-10"
+    },
+    {
+      "id": "new_year_river_ferry_01",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Праздник на реке",
+        "en": "Midnight River Ferry"
+      },
+      "tags": [
+        "folkart",
+        "ferry",
+        "river",
+        "celebration",
+        "winter",
+        "lanterns",
+        "reflections"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/new_year_river_ferry_01.webp",
+        "thumb": "previews/new_year_river_ferry_01.webp"
+      },
+      "style": "folk",
+      "palette": "warm",
+      "time_of_day": "snow",
+      "quality": "high",
+      "warmth": 0.312,
+      "theme": "new_year",
+      "availableFrom": "2026-12-15",
+      "availableTo": "2027-01-10"
+    },
+    {
+      "id": "new_year_children_arrange_01",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Снежные фонари",
+        "en": "Snow Lantern Path"
+      },
+      "tags": [
+        "winter",
+        "lanterns",
+        "children",
+        "rabbit",
+        "garden",
+        "snow",
+        "stainedglass"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/new_year_children_arrange_01.webp",
+        "thumb": "previews/new_year_children_arrange_01.webp"
+      },
+      "style": "stained_glass",
+      "palette": "cold_blue",
+      "time_of_day": "morning",
+      "quality": "high",
+      "warmth": -0.131,
+      "theme": "new_year",
+      "availableFrom": "2026-12-15",
+      "availableTo": "2027-01-10"
+    },
+    {
+      "id": "christmas_toymakers_paint_01",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Мастерская игрушек",
+        "en": "Toymakers' Workshop"
+      },
+      "tags": [
+        "toymakers",
+        "wooden-toys",
+        "miniature-train",
+        "workshop",
+        "craftsmanship",
+        "warm-light",
+        "hand-painted"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/christmas_toymakers_paint_01.webp",
+        "thumb": "previews/christmas_toymakers_paint_01.webp"
+      },
+      "style": "photo",
+      "palette": "warm",
+      "time_of_day": "night",
+      "quality": "high",
+      "warmth": 0.255,
+      "theme": "christmas",
+      "availableFrom": "2026-12-10",
+      "availableTo": "2026-12-31"
+    },
+    {
+      "id": "christmas_decorated_street_01",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Рождественский трамвай",
+        "en": "Christmas Tram"
+      },
+      "tags": [
+        "tram",
+        "carolers",
+        "winter",
+        "christmas",
+        "snow",
+        "shopfronts",
+        "night"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/christmas_decorated_street_01.webp",
+        "thumb": "previews/christmas_decorated_street_01.webp"
+      },
+      "style": "painterly",
+      "palette": "night",
+      "time_of_day": "fog",
+      "quality": "high",
+      "warmth": -0.027,
+      "theme": "christmas",
+      "availableFrom": "2026-12-10",
+      "availableTo": "2026-12-31"
+    },
+    {
+      "id": "christmas_choir_sings_01",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Хор в снежной обители",
+        "en": "Cloister Carolers"
+      },
+      "tags": [
+        "choir",
+        "cloister",
+        "watercolor",
+        "snow",
+        "candlelight",
+        "evergreen",
+        "cat"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/christmas_choir_sings_01.webp",
+        "thumb": "previews/christmas_choir_sings_01.webp"
+      },
+      "style": "watercolor",
+      "palette": "snow_white",
+      "time_of_day": "snow",
+      "quality": "high",
+      "warmth": 0.004,
+      "theme": "christmas",
+      "availableFrom": "2026-12-10",
+      "availableTo": "2026-12-31"
     }
   ]
 }
