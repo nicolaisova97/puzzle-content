@@ -1,6 +1,381 @@
 {
   "schema": "snappuzzle.catalog/1",
   "base_url": "https://nicolaisova97.github.io/puzzle-content/",
-  "count": 0,
-  "items": []
+  "count": 10,
+  "items": [
+    {
+      "id": "seasonal_snowy_forest_at_dusk_deep_blue_shadows__medium",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Зимний лес в сумерках",
+        "en": "Twilight Snowy Forest"
+      },
+      "tags": [
+        "snowy",
+        "forest",
+        "twilight",
+        "blue",
+        "cabin",
+        "wildlife",
+        "stream"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/seasonal_snowy_forest_at_dusk_deep_blue_shadows__medium.webp",
+        "thumb": "previews/seasonal_snowy_forest_at_dusk_deep_blue_shadows__medium.webp"
+      },
+      "style": "painterly",
+      "palette": "cold_blue",
+      "time_of_day": "morning",
+      "quality": "medium",
+      "warmth": -0.236,
+      "theme": "winter"
+    },
+    {
+      "id": "seasonal_snowy_forest_at_dusk_deep_blue_shadows__high",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Сумерки в снежном лесу",
+        "en": "Snowy Forest Dusk"
+      },
+      "tags": [
+        "snowy",
+        "forest",
+        "dusk",
+        "blue",
+        "winter",
+        "wildlife",
+        "cottage"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/seasonal_snowy_forest_at_dusk_deep_blue_shadows__high.webp",
+        "thumb": "previews/seasonal_snowy_forest_at_dusk_deep_blue_shadows__high.webp"
+      },
+      "style": "painterly",
+      "palette": "cold_blue",
+      "time_of_day": "morning",
+      "quality": "high",
+      "warmth": -0.211,
+      "theme": "winter"
+    },
+    {
+      "id": "seasonal_snowy_town_square_with_a_lit_fir_tree_a__medium",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Зимняя площадь",
+        "en": "Winter Town Square"
+      },
+      "tags": [
+        "winter",
+        "snow",
+        "town",
+        "fir tree",
+        "lanterns",
+        "watercolor",
+        "green",
+        "christmas"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/seasonal_snowy_town_square_with_a_lit_fir_tree_a__medium.webp",
+        "thumb": "previews/seasonal_snowy_town_square_with_a_lit_fir_tree_a__medium.webp"
+      },
+      "style": "watercolor",
+      "palette": "green",
+      "time_of_day": "day",
+      "quality": "medium",
+      "warmth": 0.009,
+      "theme": "new_year",
+      "availableFrom": "2026-12-15",
+      "availableTo": "2027-01-10"
+    },
+    {
+      "id": "seasonal_snowy_town_square_with_a_lit_fir_tree_a__high",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Зимняя площадь",
+        "en": "Winter Town Square"
+      },
+      "tags": [
+        "watercolor",
+        "winter",
+        "snowy",
+        "townsquare",
+        "christmas",
+        "fir tree",
+        "blue hour"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/seasonal_snowy_town_square_with_a_lit_fir_tree_a__high.webp",
+        "thumb": "previews/seasonal_snowy_town_square_with_a_lit_fir_tree_a__high.webp"
+      },
+      "style": "watercolor",
+      "palette": "green",
+      "time_of_day": "day",
+      "quality": "high",
+      "warmth": 0.014,
+      "theme": "new_year",
+      "availableFrom": "2026-12-15",
+      "availableTo": "2027-01-10"
+    },
+    {
+      "id": "seasonal_frozen_lake_with_skaters_pale_winter_da__medium",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Каток в старом городе",
+        "en": "Old Town Ice Rink"
+      },
+      "tags": [
+        "ice skating",
+        "winter",
+        "town",
+        "moonlight",
+        "snow",
+        "holiday",
+        "rink"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/seasonal_frozen_lake_with_skaters_pale_winter_da__medium.webp",
+        "thumb": "previews/seasonal_frozen_lake_with_skaters_pale_winter_da__medium.webp"
+      },
+      "style": "photo",
+      "palette": "warm",
+      "time_of_day": "night",
+      "quality": "medium",
+      "warmth": 0.257,
+      "theme": "winter"
+    },
+    {
+      "id": "seasonal_cosy_room_with_a_decorated_tree_seen_fr__medium",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Уют у ёлки",
+        "en": "Cozy Christmas Room"
+      },
+      "tags": [
+        "christmas",
+        "cozy",
+        "fireplace",
+        "tree",
+        "storybook",
+        "night",
+        "interior"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/seasonal_cosy_room_with_a_decorated_tree_seen_fr__medium.webp",
+        "thumb": "previews/seasonal_cosy_room_with_a_decorated_tree_seen_fr__medium.webp"
+      },
+      "style": "vintage_book",
+      "palette": "night",
+      "time_of_day": "fog",
+      "quality": "medium",
+      "warmth": 0.004,
+      "theme": "new_year",
+      "availableFrom": "2026-12-15",
+      "availableTo": "2027-01-10"
+    },
+    {
+      "id": "seasonal_cosy_room_with_a_decorated_tree_seen_fr__high",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Рождество у камина",
+        "en": "Christmas by the Fire"
+      },
+      "tags": [
+        "christmas",
+        "cozy",
+        "storybook",
+        "tree",
+        "fireplace",
+        "lamplight",
+        "night"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/seasonal_cosy_room_with_a_decorated_tree_seen_fr__high.webp",
+        "thumb": "previews/seasonal_cosy_room_with_a_decorated_tree_seen_fr__high.webp"
+      },
+      "style": "vintage_book",
+      "palette": "night",
+      "time_of_day": "fog",
+      "quality": "high",
+      "warmth": 0.066,
+      "theme": "new_year",
+      "availableFrom": "2026-12-15",
+      "availableTo": "2027-01-10"
+    },
+    {
+      "id": "seasonal_mountain_village_under_fresh_snow_cool__medium",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Снежная деревня",
+        "en": "Snowbound Village"
+      },
+      "tags": [
+        "stainedglass",
+        "snow",
+        "mountains",
+        "village",
+        "winter",
+        "blue",
+        "river",
+        "fish"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/seasonal_mountain_village_under_fresh_snow_cool__medium.webp",
+        "thumb": "previews/seasonal_mountain_village_under_fresh_snow_cool__medium.webp"
+      },
+      "style": "stained_glass",
+      "palette": "snow_white",
+      "time_of_day": "snow",
+      "quality": "medium",
+      "warmth": -0.181,
+      "theme": "winter"
+    },
+    {
+      "id": "seasonal_fireworks_over_a_snowy_river_deep_night__medium",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Фейерверк над рекой",
+        "en": "Winter Fireworks"
+      },
+      "tags": [
+        "fireworks",
+        "winter",
+        "river",
+        "snow",
+        "night",
+        "woodblock",
+        "japan"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/seasonal_fireworks_over_a_snowy_river_deep_night__medium.webp",
+        "thumb": "previews/seasonal_fireworks_over_a_snowy_river_deep_night__medium.webp"
+      },
+      "style": "ukiyoe",
+      "palette": "warm",
+      "time_of_day": "morning",
+      "quality": "medium",
+      "warmth": 0.302,
+      "theme": "new_year",
+      "availableFrom": "2026-12-15",
+      "availableTo": "2027-01-10"
+    },
+    {
+      "id": "seasonal_fireworks_over_a_snowy_river_deep_night__high",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Зимний фейерверк",
+        "en": "Winter Fireworks"
+      },
+      "tags": [
+        "fireworks",
+        "snow",
+        "river",
+        "woodblock",
+        "japan",
+        "lanterns",
+        "winter"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/seasonal_fireworks_over_a_snowy_river_deep_night__high.webp",
+        "thumb": "previews/seasonal_fireworks_over_a_snowy_river_deep_night__high.webp"
+      },
+      "style": "ukiyoe",
+      "palette": "warm",
+      "time_of_day": "morning",
+      "quality": "high",
+      "warmth": 0.269,
+      "theme": "new_year",
+      "availableFrom": "2026-12-15",
+      "availableTo": "2027-01-10"
+    }
+  ]
 }

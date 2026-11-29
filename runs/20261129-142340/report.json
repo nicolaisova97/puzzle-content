@@ -1,0 +1,246 @@
+{
+  "generated_at": "2026-11-29T14:23:40",
+  "provider": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "quality": "medium,high",
+  "size": "1024x1536",
+  "qc_model": "gpt-6-luna",
+  "cost_usd": 0.5309,
+  "image_cost_usd": 0.5258,
+  "qc_cost_usd": 0.005,
+  "qc_tokens": {
+    "in": 28756,
+    "out": 4290
+  },
+  "cost_cap": 4.0,
+  "images": 14,
+  "image_cap": 20,
+  "stopped": null,
+  "accepted": 10,
+  "rejected": 2,
+  "diversity": {
+    "count": 10,
+    "warm": 3,
+    "warm_fraction": 0.3,
+    "warm_cap": 0.333,
+    "warm_ok": true,
+    "by_style": {
+      "painterly": 2,
+      "watercolor": 2,
+      "photo": 1,
+      "vintage_book": 2,
+      "stained_glass": 1,
+      "ukiyoe": 2
+    },
+    "by_palette": {
+      "cold_blue": 2,
+      "green": 2,
+      "warm": 3,
+      "night": 2,
+      "snow_white": 1
+    },
+    "by_time": {
+      "morning": 4,
+      "day": 2,
+      "night": 1,
+      "fog": 2,
+      "snow": 1
+    },
+    "mean_warmth": 0.029
+  },
+  "per_image": [
+    {
+      "id": "seasonal_snowy_forest_at_dusk_deep_blue_shadows__medium",
+      "quality": "medium",
+      "score": 9,
+      "reasons": [
+        "Rich detail throughout the forest, stream, cabin, and wildlife",
+        "Cold blue palette with deep shadows across the snow",
+        "Painterly illustration suits the requested style",
+        "Twilight mood is present, though the scene is fairly bright"
+      ],
+      "cost_usd": 0.034,
+      "warmth": -0.236,
+      "style": "painterly",
+      "palette": "cold_blue"
+    },
+    {
+      "id": "seasonal_snowy_forest_at_dusk_deep_blue_shadows__high",
+      "quality": "high",
+      "score": 9,
+      "reasons": [
+        "Rich, intricate detail throughout the snowy forest and stream",
+        "Cold blue shadows contrast beautifully with white snow",
+        "Painterly rendering suits the requested style",
+        "Dusk atmosphere and woodland setting are clear"
+      ],
+      "cost_usd": 0.0412,
+      "warmth": -0.211,
+      "style": "painterly",
+      "palette": "cold_blue"
+    },
+    {
+      "id": "seasonal_snowy_town_square_with_a_lit_fir_tree_a__medium",
+      "quality": "medium",
+      "score": 10,
+      "reasons": [
+        "Rich fine detail throughout the scene",
+        "Festive lit fir tree anchors the composition",
+        "Blue-hour sky and warm lanterns create strong contrast",
+        "Excellent portrait composition for a puzzle",
+        "Watercolor-like texture and green palette"
+      ],
+      "cost_usd": 0.034,
+      "warmth": 0.009,
+      "style": "watercolor",
+      "palette": "green"
+    },
+    {
+      "id": "seasonal_snowy_town_square_with_a_lit_fir_tree_a__high",
+      "quality": "high",
+      "score": 9,
+      "reasons": [
+        "Rich fine detail throughout the square, tree, buildings, and foreground",
+        "Strong snowy town-square scene with a warmly lit fir at blue hour",
+        "Watercolor texture and green accents suit the requested style and palette",
+        "Small areas of open blue sky and snow are less detailed than the rest"
+      ],
+      "cost_usd": 0.0412,
+      "warmth": 0.014,
+      "style": "watercolor",
+      "palette": "green"
+    },
+    {
+      "id": "seasonal_frozen_lake_with_skaters_pale_winter_da__medium",
+      "quality": "medium",
+      "score": 9,
+      "reasons": [
+        "Crowded skating rink and surrounding town provide abundant fine detail",
+        "Scratched ice, snowy rooftops, lights, and people create varied puzzle regions",
+        "Nighttime moonlight differs from the requested pale winter daylight"
+      ],
+      "cost_usd": 0.034,
+      "warmth": 0.257,
+      "style": "photo",
+      "palette": "warm"
+    },
+    {
+      "id": "seasonal_cosy_room_with_a_decorated_tree_seen_fr__medium",
+      "quality": "medium",
+      "score": 10,
+      "reasons": [
+        "Rich, intricate details throughout the room",
+        "Clearly viewed from the doorway",
+        "Decorated tree and warm lamps match the subject",
+        "Night palette and vintage storybook illustration"
+      ],
+      "cost_usd": 0.034,
+      "warmth": 0.004,
+      "style": "vintage_book",
+      "palette": "night"
+    },
+    {
+      "id": "seasonal_cosy_room_with_a_decorated_tree_seen_fr__high",
+      "quality": "high",
+      "score": 9,
+      "reasons": [
+        "Rich, intricate furnishings and holiday decorations throughout",
+        "Strong vintage storybook illustration style",
+        "Cozy room, decorated tree, doorway view, and warm lamps match the subject",
+        "Nighttime palette is clear and atmospheric"
+      ],
+      "cost_usd": 0.0412,
+      "warmth": 0.066,
+      "style": "vintage_book",
+      "palette": "night"
+    },
+    {
+      "id": "seasonal_mountain_village_under_fresh_snow_cool__medium",
+      "quality": "medium",
+      "score": 9,
+      "reasons": [
+        "Rich stained-glass outlines and intricate detail throughout",
+        "Snowy mountain village and cool blue-white palette match well",
+        "Underwater fish add visual interest but distract slightly from the village theme"
+      ],
+      "cost_usd": 0.034,
+      "warmth": -0.181,
+      "style": "stained_glass",
+      "palette": "snow_white"
+    },
+    {
+      "id": "seasonal_fireworks_over_a_snowy_river_deep_night__medium",
+      "quality": "medium",
+      "score": 9,
+      "reasons": [
+        "Dense fine detail across fireworks, river, snow, buildings, and figures",
+        "Strong warm palette contrasts beautifully with the deep night sky",
+        "Portrait composition suits a jigsaw puzzle",
+        "Broad sky areas are textured with stars and fireworks"
+      ],
+      "cost_usd": 0.034,
+      "warmth": 0.302,
+      "style": "ukiyoe",
+      "palette": "warm"
+    },
+    {
+      "id": "seasonal_fireworks_over_a_snowy_river_deep_night__high",
+      "quality": "high",
+      "score": 9,
+      "reasons": [
+        "Rich fine detail across the scene",
+        "Vivid fireworks over a snowy river",
+        "Excellent woodblock-inspired linework",
+        "Warm lantern light contrasts with the deep blue sky"
+      ],
+      "cost_usd": 0.0412,
+      "warmth": 0.269,
+      "style": "ukiyoe",
+      "palette": "warm"
+    }
+  ],
+  "rejected_items": [
+    {
+      "id": "seasonal_mountain_village_under_fresh_snow_cool__high",
+      "qc": {
+        "score": 8,
+        "reasons": [
+          "Dense stained-glass-like lines and varied textures make it excellent for puzzling.",
+          "Snowy mountain village and cool blue tones match the requested theme.",
+          "Large underwater cutaway with fish distracts from the village subject.",
+          "Snow-covered scenery is richly detailed with no large plain areas."
+        ],
+        "flaws": {
+          "anatomy": false,
+          "text": false,
+          "collage": true,
+          "flat_zones": false
+        },
+        "style_match": 9,
+        "theme_match": 7,
+        "title_ru": "Зимняя горная деревня",
+        "title_en": "Snowbound Village",
+        "tags": [
+          "stainedglass",
+          "snow",
+          "mountains",
+          "village",
+          "winter",
+          "blue",
+          "river"
+        ],
+        "qc_in": 2054,
+        "qc_out": 438
+      }
+    },
+    {
+      "id": "seasonal_frozen_lake_with_skaters_pale_winter_da__high",
+      "qc": {
+        "score": 9,
+        "reasons": [
+          "batch too warm — diversity backstop"
+        ]
+      }
+    }
+  ]
+}
