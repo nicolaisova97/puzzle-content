@@ -1,0 +1,323 @@
+{
+  "generated_at": "2026-11-30T20:06:00",
+  "provider": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "quality": "medium",
+  "size": "1024x1536",
+  "qc_model": "gpt-6-luna",
+  "cost_usd": 0.2059,
+  "image_cost_usd": 0.2038,
+  "qc_cost_usd": 0.0021,
+  "qc_tokens": {
+    "in": 12353,
+    "out": 1816
+  },
+  "cost_cap": 3.0,
+  "images": 6,
+  "image_cap": 12,
+  "stopped": null,
+  "accepted": 4,
+  "rejected": 2,
+  "diversity": {
+    "count": 4,
+    "warm": 2,
+    "warm_fraction": 0.5,
+    "warm_cap": 0.333,
+    "warm_ok": false,
+    "by_style": {
+      "photo": 1,
+      "painterly": 1,
+      "watercolor": 1,
+      "ukiyoe": 1
+    },
+    "by_palette": {
+      "cold_blue": 1,
+      "warm": 2,
+      "night": 1
+    },
+    "by_time": {
+      "morning": 2,
+      "night": 1,
+      "fog": 1
+    },
+    "mean_warmth": 0.157
+  },
+  "creative_director": {
+    "model": "gpt-6-luna",
+    "brainstormed": 21,
+    "chosen": 6,
+    "ideas": [
+      {
+        "subject": "A village band plays beneath a canopy of copper leaves as dancers circle a harvest bonfire.",
+        "theme": "autumn",
+        "wow": 9,
+        "puzzle": 9,
+        "score": 9.0,
+        "chosen": true,
+        "note": "Musicians, instruments, swirling costumes, lanterns, and glowing firelight pack the scene with color and detail."
+      },
+      {
+        "subject": "Commuters hurry across a cobbled station platform as a steam train arrives through autumn mist.",
+        "theme": "autumn",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": true,
+        "note": "Crowded figures, luggage, rails, steam, and tiled platform details keep every area visually active."
+      },
+      {
+        "subject": "A family paddles a narrow boat through a canal crowded with floating leaves and reflected row houses.",
+        "theme": "autumn",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": true,
+        "note": "The boat, windows, ripples, reflections, and drifting leaves make a richly varied pattern."
+      },
+      {
+        "subject": "A pony receives a gentle hoof trim beside colorful stalls at a country autumn fair.",
+        "theme": "autumn",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": true,
+        "note": "The expressive pony, farrier's tools, bunting, hay bales, and fairgoers offer detail throughout."
+      },
+      {
+        "subject": "A clockmaker repairs a brass pocket watch beside an open window overlooking autumn rooftops.",
+        "theme": "autumn",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": true,
+        "note": "Tiny gears, tools, shelves, windowpanes, and densely packed roofs contrast beautifully in texture."
+      },
+      {
+        "subject": "A child and grandparent press cider beside a wooden apple press in a leaf-covered yard.",
+        "theme": "autumn",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": true,
+        "note": "The hand-cranked press, apple crates, glass jugs, patterned aprons, and scattered fruit reward close inspection."
+      },
+      {
+        "subject": "A sleepy cat watches a tailor stitch a patchwork coat in a snug upstairs workshop on a rainy autumn day.",
+        "theme": "autumn",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "Fabric scraps, spools, tools, rain-speckled panes, and the cat's curled tail create a wealth of fine detail."
+      },
+      {
+        "subject": "A pastry chef decorates spiced tarts in a crowded kitchen with autumn herbs hanging from the rafters.",
+        "theme": "autumn",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "Tart patterns, bowls, utensils, dangling herbs, and tiled surfaces provide dense detail without empty space."
+      },
+      {
+        "subject": "A fox sneaks beneath a row of market carts as a florist arranges late-season branches and berries.",
+        "theme": "autumn",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "The hidden fox, cart spokes, flower bundles, berry clusters, baskets, and cobbles invite careful searching."
+      },
+      {
+        "subject": "A pair of otters investigates fallen apples along a winding autumn creek.",
+        "theme": "autumn",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Playful otters, pebbles, ripples, apples, and overhanging branches distribute detail across the picture."
+      },
+      {
+        "subject": "A pair of gardeners gathers the last pears beneath a ladder in a copper-leaved orchard.",
+        "theme": "autumn",
+        "wow": 7,
+        "puzzle": 8,
+        "score": 7.5,
+        "chosen": false,
+        "note": "Fruit baskets, ladder rungs, patterned leaves, and busy branches create detail from corner to corner."
+      },
+      {
+        "subject": "A baker turns chestnuts over a tiny brazier on a bustling, leaf-strewn village lane.",
+        "theme": "autumn",
+        "wow": 7,
+        "puzzle": 8,
+        "score": 7.5,
+        "chosen": false,
+        "note": "Roasting chestnuts, baskets, paving stones, shopfront details, and passersby fill the frame."
+      },
+      {
+        "subject": "A flock of geese waddles over an old stone bridge beneath arching russet trees.",
+        "theme": "autumn",
+        "wow": 7,
+        "puzzle": 8,
+        "score": 7.5,
+        "chosen": false,
+        "note": "Feather patterns, rough masonry, tangled branches, and scattered leaves provide varied piece shapes."
+      },
+      {
+        "subject": "Two mushroom foragers compare their baskets in a damp woodland hollow full of russet leaves.",
+        "theme": "autumn",
+        "wow": 7,
+        "puzzle": 8,
+        "score": 7.5,
+        "chosen": false,
+        "note": "Distinct mushroom caps, woven baskets, leaf clusters, and mossy stones make a rewarding close-look scene."
+      },
+      {
+        "subject": "A bicycle courier rides through an old courtyard as swirling leaves catch on its iron railings.",
+        "theme": "autumn",
+        "wow": 7,
+        "puzzle": 8,
+        "score": 7.5,
+        "chosen": false,
+        "note": "The moving rider, bicycle spokes, paving patterns, flowerpots, and curled leaves keep the scene lively."
+      },
+      {
+        "subject": "A flock of turkeys pecks around a weathered red barn while a farmer fills a grain trough.",
+        "theme": "autumn",
+        "wow": 7,
+        "puzzle": 8,
+        "score": 7.5,
+        "chosen": false,
+        "note": "Feather markings, barn boards, farm tools, grain, and scattered gourds create a busy, cozy composition."
+      },
+      {
+        "subject": "A beekeeper checks a hive among late-blooming asters and fallen maple leaves.",
+        "theme": "autumn",
+        "wow": 7,
+        "puzzle": 8,
+        "score": 7.5,
+        "chosen": false,
+        "note": "Hive frames, flower heads, bees, protective clothing, and layered leaves make the whole frame intricate."
+      },
+      {
+        "subject": "A small fishing boat is hauled up a pebbled riverbank beneath trees shedding golden leaves.",
+        "theme": "autumn",
+        "wow": 7,
+        "puzzle": 8,
+        "score": 7.5,
+        "chosen": false,
+        "note": "Ropes, nets, fish crates, river stones, ripples, and textured foliage offer varied areas to assemble."
+      },
+      {
+        "subject": "A badger carries fallen apples past tiny toadstools in a leaf-covered stone garden wall.",
+        "theme": "autumn",
+        "wow": 7,
+        "puzzle": 8,
+        "score": 7.5,
+        "chosen": false,
+        "note": "The patterned badger, layered stonework, miniature fungi, apples, and leaf veins make a charmingly intricate puzzle."
+      },
+      {
+        "subject": "A red squirrel stuffs acorns into a mossy tree hollow while leaves tumble around it.",
+        "theme": "autumn",
+        "wow": 7,
+        "puzzle": 7,
+        "score": 7.0,
+        "chosen": false,
+        "note": "Bark textures, acorn caps, tiny fungi, and overlapping leaves offer lots of satisfying small shapes."
+      },
+      {
+        "subject": "A woodcutter stacks neatly split logs beside a leaf-covered path in a mountain forest.",
+        "theme": "autumn",
+        "wow": 6,
+        "puzzle": 8,
+        "score": 7.0,
+        "chosen": false,
+        "note": "Repeating log ends contrast with tangled roots, tools, mushrooms, and layered foliage."
+      }
+    ]
+  },
+  "per_image": [
+    {
+      "id": "autumn_village_band_01",
+      "quality": "medium",
+      "score": 9,
+      "reasons": [
+        "Rich detail across dancers, musicians, village, harvest produce, and autumn foliage",
+        "Strong portrait composition with an engaging bonfire centerpiece",
+        "Photographic look and subject closely match the request",
+        "Warm copper leaves and fire contrast with cool blue mountain scenery"
+      ],
+      "cost_usd": 0.034,
+      "warmth": -0.008,
+      "style": "photo",
+      "palette": "cold_blue"
+    },
+    {
+      "id": "autumn_family_paddles_01",
+      "quality": "medium",
+      "score": 9,
+      "reasons": [
+        "Rich detail across the boat, canal, row houses, and autumn foliage",
+        "Warm painterly lighting and reflections create strong visual variety",
+        "Family paddling through a leaf-filled canal clearly matches the subject",
+        "Portrait composition is well suited to a jigsaw puzzle"
+      ],
+      "cost_usd": 0.034,
+      "warmth": 0.321,
+      "style": "painterly",
+      "palette": "warm"
+    },
+    {
+      "id": "autumn_pony_receives_01",
+      "quality": "medium",
+      "score": 9,
+      "reasons": [
+        "Rich fine detail across the fairground and foreground",
+        "Clear scene of a pony receiving a hoof trim",
+        "Atmospheric night palette with autumn colors",
+        "Watercolor texture suits the requested style"
+      ],
+      "cost_usd": 0.034,
+      "warmth": -0.046,
+      "style": "watercolor",
+      "palette": "night"
+    },
+    {
+      "id": "autumn_child_grandparent_01",
+      "quality": "medium",
+      "score": 10,
+      "reasons": [
+        "Rich fine detail throughout the scene",
+        "Warm autumn palette with strong visual variety",
+        "Clear child-and-grandparent cider-pressing theme",
+        "Woodblock-inspired outlines and patterned surfaces"
+      ],
+      "cost_usd": 0.034,
+      "warmth": 0.359,
+      "style": "ukiyoe",
+      "palette": "warm"
+    }
+  ],
+  "rejected_items": [
+    {
+      "id": "autumn_commuters_hurry_01",
+      "qc": {
+        "score": 9,
+        "reasons": [
+          "batch too warm — diversity backstop"
+        ]
+      }
+    },
+    {
+      "id": "autumn_clockmaker_repairs_01",
+      "qc": {
+        "score": 9,
+        "reasons": [
+          "batch too warm — diversity backstop"
+        ]
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schema": "snappuzzle.catalog/1",
   "base_url": "https://nicolaisova97.github.io/puzzle-content/",
-  "count": 5,
+  "count": 9,
   "items": [
     {
       "id": "seasonal_snowy_forest_at_dusk_deep_blue_shadows__high",
@@ -188,6 +188,151 @@
       "theme": "new_year",
       "availableFrom": "2026-12-15",
       "availableTo": "2027-01-10"
+    },
+    {
+      "id": "autumn_village_band_01",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Осенний хоровод",
+        "en": "Harvest Bonfire Dance"
+      },
+      "tags": [
+        "harvest",
+        "bonfire",
+        "village",
+        "dancers",
+        "musicians",
+        "autumn",
+        "folklore"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/autumn_village_band_01.webp",
+        "thumb": "previews/autumn_village_band_01.webp"
+      },
+      "style": "photo",
+      "palette": "cold_blue",
+      "time_of_day": "morning",
+      "quality": "medium",
+      "warmth": -0.008,
+      "theme": "autumn"
+    },
+    {
+      "id": "autumn_family_paddles_01",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Осенний канал",
+        "en": "Autumn Canal Ride"
+      },
+      "tags": [
+        "family",
+        "canal",
+        "boat",
+        "autumn",
+        "leaves",
+        "rowhouses",
+        "reflections",
+        "lanterns"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/autumn_family_paddles_01.webp",
+        "thumb": "previews/autumn_family_paddles_01.webp"
+      },
+      "style": "painterly",
+      "palette": "warm",
+      "time_of_day": "night",
+      "quality": "medium",
+      "warmth": 0.321,
+      "theme": "autumn"
+    },
+    {
+      "id": "autumn_pony_receives_01",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Осенний уход за пони",
+        "en": "Autumn Pony Care"
+      },
+      "tags": [
+        "pony",
+        "farrier",
+        "autumn",
+        "fair",
+        "watercolor",
+        "moonlight",
+        "pumpkins"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/autumn_pony_receives_01.webp",
+        "thumb": "previews/autumn_pony_receives_01.webp"
+      },
+      "style": "watercolor",
+      "palette": "night",
+      "time_of_day": "fog",
+      "quality": "medium",
+      "warmth": -0.046,
+      "theme": "autumn"
+    },
+    {
+      "id": "autumn_child_grandparent_01",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Осенний сидр",
+        "en": "Autumn Cider"
+      },
+      "tags": [
+        "woodblock",
+        "cider",
+        "apples",
+        "grandparent",
+        "child",
+        "autumn",
+        "press"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/autumn_child_grandparent_01.webp",
+        "thumb": "previews/autumn_child_grandparent_01.webp"
+      },
+      "style": "ukiyoe",
+      "palette": "warm",
+      "time_of_day": "morning",
+      "quality": "medium",
+      "warmth": 0.359,
+      "theme": "autumn"
     }
   ]
 }
