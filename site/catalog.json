@@ -1,7 +1,7 @@
 {
   "schema": "snappuzzle.catalog/1",
   "base_url": "https://nicolaisova97.github.io/puzzle-content/",
-  "count": 5,
+  "count": 9,
   "items": [
     {
       "id": "winter_snowy_forest_01",
@@ -201,6 +201,173 @@
       "time_of_day": "evening",
       "quality": "medium",
       "warmth": 0.302,
+      "theme": "new_year",
+      "availableFrom": "2026-12-15",
+      "availableTo": "2027-01-10",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      }
+    },
+    {
+      "id": "new_year_families_watch_01",
+      "category": "seasonal",
+      "title": {
+        "ru": "Зимний фейерверк",
+        "en": "Winter Fireworks"
+      },
+      "tags": [
+        "winter",
+        "fireworks",
+        "river",
+        "family",
+        "snow",
+        "lanterns",
+        "boats",
+        "reflections"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/new_year_families_watch_01.webp",
+        "thumb": "previews/new_year_families_watch_01.webp"
+      },
+      "style": "photo",
+      "palette": "cold_blue",
+      "time_of_day": "morning",
+      "quality": "high",
+      "warmth": -0.155,
+      "theme": "new_year",
+      "availableFrom": "2026-12-15",
+      "availableTo": "2027-01-10",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      }
+    },
+    {
+      "id": "winter_harbor_seals_01",
+      "category": "seasonal",
+      "title": {
+        "ru": "Тюлени у причала",
+        "en": "Seals by the Harbor"
+      },
+      "tags": [
+        "harbor",
+        "seals",
+        "fishing boat",
+        "broken ice",
+        "nets",
+        "buoys",
+        "woodblock"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/winter_harbor_seals_01.webp",
+        "thumb": "previews/winter_harbor_seals_01.webp"
+      },
+      "style": "ukiyoe",
+      "palette": "warm",
+      "time_of_day": "morning",
+      "quality": "high",
+      "warmth": 0.23,
+      "theme": "winter",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      }
+    },
+    {
+      "id": "new_year_midnight_train_01",
+      "category": "seasonal",
+      "title": {
+        "ru": "Полночный поезд",
+        "en": "Midnight Train"
+      },
+      "tags": [
+        "train",
+        "snow",
+        "station",
+        "passengers",
+        "porters",
+        "winter",
+        "vintage"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/new_year_midnight_train_01.webp",
+        "thumb": "previews/new_year_midnight_train_01.webp"
+      },
+      "style": "vintage_book",
+      "palette": "pastel",
+      "time_of_day": "night",
+      "quality": "high",
+      "warmth": 0.077,
+      "theme": "new_year",
+      "availableFrom": "2026-12-15",
+      "availableTo": "2027-01-10",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      }
+    },
+    {
+      "id": "new_year_river_ferry_01",
+      "category": "seasonal",
+      "title": {
+        "ru": "Праздник на реке",
+        "en": "Midnight River Ferry"
+      },
+      "tags": [
+        "folkart",
+        "ferry",
+        "river",
+        "celebration",
+        "winter",
+        "lanterns",
+        "reflections"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/new_year_river_ferry_01.webp",
+        "thumb": "previews/new_year_river_ferry_01.webp"
+      },
+      "style": "folk",
+      "palette": "warm",
+      "time_of_day": "snow",
+      "quality": "high",
+      "warmth": 0.312,
       "theme": "new_year",
       "availableFrom": "2026-12-15",
       "availableTo": "2027-01-10",
