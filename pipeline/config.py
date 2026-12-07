@@ -109,6 +109,11 @@ QC_MAX_REGEN = int(os.environ.get("QC_MAX_REGEN", "1"))  # regenerate at most on
 MAX_WARM_FRACTION = float(os.environ.get("MAX_WARM_FRACTION", str(1 / 3)))
 # An image counts as "warm" if its mean warmth (R-B, normalised) exceeds this.
 WARMTH_WARM_CUTOFF = float(os.environ.get("WARMTH_WARM_CUTOFF", "0.08"))
+# Warm pictures beyond the cap are NOT rejected — they go to a reserve (not
+# published) for manual selection. Pictures in these categories are meant to be
+# warm (e.g. food / "Еда и уют") and are exempt from the warm cap entirely.
+WARM_CAP_EXEMPT_CATEGORIES = set(
+    os.environ.get("WARM_CAP_EXEMPT_CATEGORIES", "food").split())
 
 # ---- Output -----------------------------------------------------------------
 FULL_FORMAT = os.environ.get("FULL_FORMAT", "webp")  # webp|jpg
@@ -124,3 +129,6 @@ THEME_DIR = os.path.join(REPO_ROOT, "themes")
 SITE_DIR = os.path.join(REPO_ROOT, "site")  # GitHub Pages publish root
 RUNS_DIR = os.path.join(REPO_ROOT, "runs")  # per-run images, previews, reports
 EXISTING_CATALOG = os.path.join(CATALOG_DIR, "existing_catalog.json")
+# Held-but-not-published pictures (never deployed — Pages only serves site/):
+RESERVE_DIR = os.path.join(REPO_ROOT, "pool", "reserve")    # warm-over-cap, keep
+REJECTED_DIR = os.path.join(REPO_ROOT, "pool", "rejected")  # failed QC/puzzle gate

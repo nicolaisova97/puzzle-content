@@ -42,21 +42,53 @@ def _existing_titles() -> list[str]:
     return titles
 
 
-def _enforce_diversity(accepted: list[dict], rejected: list[dict]) -> list[dict]:
-    """Backstop on MEASURED warmth: if more than the cap came out warm, drop the
-    warmest extras (the prompt builder already caps warm palettes)."""
+def _enforce_diversity(accepted: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Measured-warmth backstop → RESERVE (never reject). If more than the cap came
+    out warm, the warmest extras are moved to a reserve (not published) for manual
+    selection instead of being discarded. Pictures in a WARM_CAP_EXEMPT category
+    (e.g. food / "Еда и уют", which is meant to be warm) are never counted toward
+    the cap and never reserved. Returns (kept, reserved)."""
+    exempt = config.WARM_CAP_EXEMPT_CATEGORIES
     allowed = int(math.floor(len(accepted) * config.MAX_WARM_FRACTION))
-    warm = sorted((e for e in accepted if e.get("warmth", 0) > config.WARMTH_WARM_CUTOFF),
-                  key=lambda e: e["warmth"], reverse=True)
-    drop = warm[allowed:]
-    if not drop:
-        return accepted
-    drop_ids = {e["id"] for e in drop}
-    for e in drop:
-        rejected.append({"id": e["id"], "qc": {
-            "score": e.get("_qc", {}).get("score"),
-            "reasons": ["batch too warm — diversity backstop"]}})
-    return [e for e in accepted if e["id"] not in drop_ids]
+    warm = sorted(
+        (e for e in accepted
+         if e.get("warmth", 0) > config.WARMTH_WARM_CUTOFF
+         and e.get("category") not in exempt),
+        key=lambda e: e["warmth"], reverse=True)
+    reserved = warm[allowed:]
+    reserved_ids = {e["id"] for e in reserved}
+    kept = [e for e in accepted if e["id"] not in reserved_ids]
+    return kept, reserved
+
+
+def _reserve_files(site: str, entry: dict) -> None:
+    """Move an entry's already-written image + preview out of the published tree
+    (site/) into pool/reserve/, and record the reserve preview path for the
+    gallery. The picture is NOT added to catalog.json."""
+    import shutil
+    for key in ("full", "thumb"):
+        rel = entry["files"][key]            # e.g. images/<id>.webp
+        src = os.path.join(site, rel)
+        dst = os.path.join(config.RESERVE_DIR, rel)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        if os.path.exists(src):
+            shutil.move(src, dst)
+    entry["_reserve_thumb"] = os.path.join(
+        "pool/reserve", entry["files"]["thumb"]).replace(os.sep, "/")
+
+
+def _save_rejected(eid: str, res) -> str | None:
+    """Write a rejected picture (full + preview) to pool/rejected/ so it can be
+    reviewed. These are NOT published (Pages serves only site/). Returns the
+    preview path (repo-relative) for the gallery, or None if there is no image."""
+    if res is None or not getattr(res, "image_bytes", None):
+        return None
+    img = load_image(res.image_bytes)
+    full_bytes, ext = encode_full(img)
+    _write(os.path.join(config.REJECTED_DIR, "images", f"{eid}.{ext}"), full_bytes)
+    thumb_rel = f"previews/{eid}.webp"
+    _write(os.path.join(config.REJECTED_DIR, thumb_rel), encode_preview(img))
+    return f"pool/rejected/{thumb_rel}"
 
 
 def run(args) -> dict:
@@ -126,13 +158,14 @@ def run(args) -> dict:
             break
 
         if pz is None or not pz["ok"]:
-            rejected.append({"id": eid, "puzzle": pz, "qc": {
+            rejected.append({"id": eid, "puzzle": pz, "thumb": _save_rejected(eid, res),
+                             "qc": {
                 "score": None, "reasons":
                 ["puzzle pre-check: " + "; ".join(pz["reasons"])] if pz
                 else ["no image"]}})
             continue
         if qc is None or not passed(qc):
-            rejected.append({"id": eid, "puzzle": pz,
+            rejected.append({"id": eid, "puzzle": pz, "thumb": _save_rejected(eid, res),
                              "qc": qc or {"score": None, "reasons": ["rejected"]}})
             continue
 
@@ -158,7 +191,11 @@ def run(args) -> dict:
         entry["_cost"] = round(res.cost_usd, 4)
         accepted.append(entry)
 
-    accepted = _enforce_diversity(accepted, rejected)
+    accepted, reserved = _enforce_diversity(accepted)
+    # Move reserved (warm-over-cap) pictures out of the published tree; they are
+    # held for manual selection and NOT added to the catalogue.
+    for e in reserved:
+        _reserve_files(site, e)
     # Deterministic pricing: ~20% of the batch is paid (150/120 by wow), rest free.
     pricing.apply_prices(accepted)
     summary = gallery.diversity_summary(accepted)
@@ -174,6 +211,7 @@ def run(args) -> dict:
         "cost_cap": budget.max_cost_usd,
         "images": budget.images, "image_cap": budget.max_images,
         "stopped": stopped, "accepted": len(accepted), "rejected": len(rejected),
+        "reserved": len(reserved),
         "diversity": summary,
         "creative_director": {
             "model": config.CD_MODEL, "brainstormed": len(cd_ideas),
@@ -194,6 +232,15 @@ def run(args) -> dict:
                                    "twin_fraction", "dominant_tone")}}
                       for e in accepted],
         "rejected_items": rejected,
+        "reserved_items": [{"id": e["id"], "style": e.get("style"),
+                            "palette": e.get("palette"), "warmth": e.get("warmth"),
+                            "category": e.get("category"),
+                            "score": e.get("_qc", {}).get("score"),
+                            "thumb": e.get("_reserve_thumb"),
+                            "puzzle": {k: (e.get("_puzzle") or {}).get(k) for k in
+                                       ("sharpness", "flat_fraction", "color_zones",
+                                        "twin_fraction", "dominant_tone")}}
+                           for e in reserved],
     }
 
     # Merge catalog (strip transient keys), write gallery + report + index.
@@ -205,7 +252,8 @@ def run(args) -> dict:
         json.dump(doc, f, ensure_ascii=False, indent=2)
 
     with open(os.path.join(config.REPO_ROOT, "GALLERY.md"), "w", encoding="utf-8") as f:
-        f.write(gallery.render_gallery(accepted, rejected, summary, report))
+        f.write(gallery.render_gallery(accepted, rejected, summary, report,
+                                       reserved=reserved))
     runs = os.path.join(config.RUNS_DIR,
                         dt.datetime.now().strftime("%Y%m%d-%H%M%S"))
     os.makedirs(runs, exist_ok=True)
