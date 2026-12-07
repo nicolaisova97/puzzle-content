@@ -60,13 +60,13 @@
         "blue hour"
       ],
       "difficulty": "medium",
-      "price": 0,
+      "price": 150,
       "source": "AI (OpenAI gpt-image-2.6-sunburst)",
       "license": "AI-generated (OpenAI)",
       "flags": {
         "isNew": true,
         "isRare": false,
-        "isPro": false
+        "isPro": true
       },
       "files": {
         "full": "images/new_year_snowy_town_01.webp",
@@ -78,8 +78,6 @@
       "quality": "high",
       "warmth": 0.014,
       "theme": "new_year",
-      "availableFrom": "2026-12-15",
-      "availableTo": "2027-01-10",
       "category_label": {
         "ru": "Сезонное",
         "en": "Seasonal"
@@ -160,8 +158,6 @@
       "quality": "medium",
       "warmth": 0.004,
       "theme": "new_year",
-      "availableFrom": "2026-12-15",
-      "availableTo": "2027-01-10",
       "category_label": {
         "ru": "Сезонное",
         "en": "Seasonal"
@@ -202,8 +198,6 @@
       "quality": "medium",
       "warmth": 0.302,
       "theme": "new_year",
-      "availableFrom": "2026-12-15",
-      "availableTo": "2027-01-10",
       "category_label": {
         "ru": "Сезонное",
         "en": "Seasonal"
@@ -227,13 +221,13 @@
         "reflections"
       ],
       "difficulty": "medium",
-      "price": 0,
+      "price": 120,
       "source": "AI (OpenAI gpt-image-2.6-sunburst)",
       "license": "AI-generated (OpenAI)",
       "flags": {
         "isNew": true,
         "isRare": false,
-        "isPro": false
+        "isPro": true
       },
       "files": {
         "full": "images/new_year_families_watch_01.webp",
@@ -245,8 +239,6 @@
       "quality": "high",
       "warmth": -0.155,
       "theme": "new_year",
-      "availableFrom": "2026-12-15",
-      "availableTo": "2027-01-10",
       "category_label": {
         "ru": "Сезонное",
         "en": "Seasonal"
@@ -327,8 +319,6 @@
       "quality": "high",
       "warmth": 0.077,
       "theme": "new_year",
-      "availableFrom": "2026-12-15",
-      "availableTo": "2027-01-10",
       "category_label": {
         "ru": "Сезонное",
         "en": "Seasonal"
@@ -369,8 +359,6 @@
       "quality": "high",
       "warmth": 0.312,
       "theme": "new_year",
-      "availableFrom": "2026-12-15",
-      "availableTo": "2027-01-10",
       "category_label": {
         "ru": "Сезонное",
         "en": "Seasonal"
