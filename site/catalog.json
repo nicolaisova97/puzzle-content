@@ -1,7 +1,7 @@
 {
   "schema": "snappuzzle.catalog/1",
   "base_url": "https://nicolaisova97.github.io/puzzle-content/",
-  "count": 30,
+  "count": 33,
   "items": [
     {
       "id": "winter_snowy_forest_01",
@@ -1174,6 +1174,126 @@
       "palette": "warm",
       "warmth": 0.082,
       "theme": "flowers"
+    },
+    {
+      "id": "new_year_clockmakers_works_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Новогодний часовой дво",
+        "en": "Clockwork New Year"
+      },
+      "tags": [
+        "clockmaker",
+        "workshop",
+        "gears",
+        "newyear",
+        "apprentices",
+        "confetti",
+        "winter"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/new_year_clockmakers_works_01.webp",
+        "thumb": "previews/new_year_clockmakers_works_01.webp"
+      },
+      "style": "painterly",
+      "palette": "warm",
+      "time_of_day": "day",
+      "quality": "high",
+      "warmth": 0.251,
+      "theme": "new_year"
+    },
+    {
+      "id": "new_year_canal_side_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Канал в полночь",
+        "en": "Midnight Canal"
+      },
+      "tags": [
+        "winter",
+        "canal",
+        "skating",
+        "midnight",
+        "musicians",
+        "lanterns",
+        "folk art"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/new_year_canal_side_01.webp",
+        "thumb": "previews/new_year_canal_side_01.webp"
+      },
+      "style": "folk",
+      "palette": "cold_blue",
+      "time_of_day": "night",
+      "quality": "high",
+      "warmth": 0.026,
+      "theme": "new_year"
+    },
+    {
+      "id": "winter_snowbound_railway_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Зимний поезд",
+        "en": "Winter Platform"
+      },
+      "tags": [
+        "winter",
+        "steam train",
+        "railway",
+        "travelers",
+        "snow",
+        "storybook",
+        "village"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/winter_snowbound_railway_01.webp",
+        "thumb": "previews/winter_snowbound_railway_01.webp"
+      },
+      "style": "vintage_book",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "quality": "high",
+      "warmth": 0.08,
+      "theme": "winter"
     }
   ]
 }

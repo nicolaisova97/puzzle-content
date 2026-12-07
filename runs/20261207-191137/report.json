@@ -1,0 +1,414 @@
+{
+  "generated_at": "2026-12-07T19:11:37",
+  "provider": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "quality": "high",
+  "size": "1024x1536",
+  "qc_model": "gpt-6-luna",
+  "cost_usd": 0.3328,
+  "image_cost_usd": 0.3293,
+  "qc_cost_usd": 0.0035,
+  "qc_tokens": {
+    "in": 13876,
+    "out": 4262
+  },
+  "cost_cap": 1.0,
+  "images": 8,
+  "image_cap": 9,
+  "stopped": null,
+  "accepted": 4,
+  "rejected": 2,
+  "diversity": {
+    "count": 4,
+    "warm": 2,
+    "warm_fraction": 0.5,
+    "warm_cap": 0.333,
+    "warm_ok": false,
+    "by_style": {
+      "painterly": 1,
+      "folk": 2,
+      "vintage_book": 1
+    },
+    "by_palette": {
+      "warm": 2,
+      "cold_blue": 2
+    },
+    "by_time": {
+      "day": 3,
+      "night": 1
+    },
+    "mean_warmth": 0.114
+  },
+  "creative_director": {
+    "model": "gpt-6-luna",
+    "brainstormed": 21,
+    "chosen": 6,
+    "ideas": [
+      {
+        "subject": "A clockmaker’s workshop celebrates the new year as apprentices turn a giant clock mechanism, surrounded by brass gears, tiny clocks, ribbons, and confetti.",
+        "theme": "new_year",
+        "wow": 9,
+        "puzzle": 10,
+        "score": 9.5,
+        "chosen": true,
+        "note": "Layered gears and many little objects create intricate, tactile piece shapes, while the clock gives the celebration a clear focus."
+      },
+      {
+        "subject": "Neighbors gather around a towering, lantern-wrapped fir in a snowy town square as musicians play and children skate around its base.",
+        "theme": "new_year",
+        "wow": 9,
+        "puzzle": 9,
+        "score": 9.0,
+        "chosen": true,
+        "note": "The decorated tree anchors a busy circle of skaters, stalls, garlands, and bundled figures instead of leaving empty night sky."
+      },
+      {
+        "subject": "A midnight lantern procession winds through a snow-covered hillside village, with neighbors carrying glowing handmade lanterns past decorated doorways.",
+        "theme": "new_year",
+        "wow": 9,
+        "puzzle": 9,
+        "score": 9.0,
+        "chosen": true,
+        "note": "The glowing procession forms a vivid path among detailed roofs, footprints, windows, and winter decorations."
+      },
+      {
+        "subject": "A canal-side skating party marks midnight with musicians on a little bridge, bundled skaters, decorated ice lanterns, and reflections among the moored boats.",
+        "theme": "new_year",
+        "wow": 9,
+        "puzzle": 9,
+        "score": 9.0,
+        "chosen": true,
+        "note": "Boats, skaters, bridgework, and patterned reflections make the ice feel detailed rather than like a plain open surface."
+      },
+      {
+        "subject": "A coastal lighthouse keeper and neighbors watch midnight fireworks from a crowded lantern-lit stairway, with tide pools, wet rocks, and seabirds below.",
+        "theme": "new_year",
+        "wow": 9,
+        "puzzle": 9,
+        "score": 9.0,
+        "chosen": true,
+        "note": "The fireworks are balanced by richly detailed steps, rocks, tide pools, and figures throughout the vertical composition."
+      },
+      {
+        "subject": "A snowbound railway platform bustles as a little steam train arrives, with bundled travelers, lanterns, parcels, and snow-dusted luggage filling the scene.",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": true,
+        "note": "Repeating rails and roof beams contrast with tiny varied travelers, while steam and snow add satisfying soft-edged pieces."
+      },
+      {
+        "subject": "Snowshoers cross a narrow wooden bridge over a frozen ravine, where icicles, exposed rocks, and evergreen boughs crowd the banks.",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "The bridge creates a clear route through intricate rock, ice, boot-print, and evergreen patterns."
+      },
+      {
+        "subject": "A winter harbor crew unloads baskets of fish from a small blue boat as snow gathers on ropes, nets, crates, and mooring posts.",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "Knotted rigging and stacked crates offer crisp puzzle shapes, with busy figures and fish adding playful detail."
+      },
+      {
+        "subject": "A village blacksmith repairs sled runners in an open-front workshop while neighbors warm their hands near the forge and snow piles around the doorway.",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "Glowing tools, brickwork, winter clothing, and snow make a richly textured scene with warm-cool contrast."
+      },
+      {
+        "subject": "A pair of otters slides across a narrow frozen stream between snow-covered reeds, scattered alder cones, and paw-printed banks.",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "The winding waterway organizes a dense patchwork of ice, reeds, tracks, and expressive animal poses."
+      },
+      {
+        "subject": "A mountain rescue team guides a stranded sheep through a rocky snow pass, with packs, trail markers, windblown grasses, and tiny alpine flowers visible.",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "Distinctive gear and rock shapes make rewarding clusters, while the sheep and rescuers give the scene a lively focal point."
+      },
+      {
+        "subject": "A family raises sparkling glasses at midnight in a crowded conservatory party, with paper stars, potted palms, candles, and fireworks reflected in the glass.",
+        "theme": "new_year",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "Reflections, party details, foliage, and tiny bursts of light provide abundant variation across the frame."
+      },
+      {
+        "subject": "A rooftop gathering welcomes the new year as friends release small paper lanterns above closely packed chimneys, potted herbs, and strings of lights.",
+        "theme": "new_year",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "The lanterns add sparkle, while rooftops, partygoers, pots, and lights fill the entire composition with varied shapes."
+      },
+      {
+        "subject": "A train dining car hosts a lively new-year toast as the midnight countryside flashes past, with tiny window reflections, table settings, and garlands.",
+        "theme": "new_year",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "Repeating windows and tables give structure, while passengers, glassware, and passing lights reward close inspection."
+      },
+      {
+        "subject": "A village fire brigade rings in the new year with a friendly brass-band parade, hand-pulled fire cart, woolly hats, and confetti on a cobbled square.",
+        "theme": "new_year",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "Uniform details, brass instruments, cobbles, and scattered confetti offer a cheerful abundance of small puzzle-worthy shapes."
+      },
+      {
+        "subject": "A family of bakers prepares winter pastries in a snug shop, surrounded by sugared treats, floury tools, garlands, and fogged windowpanes.",
+        "theme": "winter",
+        "wow": 7,
+        "puzzle": 9,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Shelves, pastries, and warm reflections provide a dense mosaic of colors and shapes without a blank wall."
+      },
+      {
+        "subject": "A flock of waxwings feasts on bright berries in a snow-dusted rowan tree, with frosted seed heads and curled leaves filling the foreground.",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Bird markings, berry clusters, and crossing twigs create satisfying small-scale variety across the frame."
+      },
+      {
+        "subject": "A frost-covered conservatory is tended by a gardener watering winter citrus trees, with tiled paths, pots, tools, and leaves crowding the glasshouse.",
+        "theme": "winter",
+        "wow": 7,
+        "puzzle": 9,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Dense foliage, panes, pots, and patterned tiles keep every region interesting, with frost sparkling at the edges."
+      },
+      {
+        "subject": "A neighborhood courtyard hosts a new-year potluck beneath strings of tiny lights, with steaming dishes, folding chairs, potted trees, and children playing.",
+        "theme": "new_year",
+        "wow": 7,
+        "puzzle": 9,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Many small food, decoration, and people details create a welcoming scene that is fun to explore piece by piece."
+      },
+      {
+        "subject": "A red squirrel darts between snow-laden apple branches, gathering fallen fruit as tiny birds peck at seeds below.",
+        "theme": "winter",
+        "wow": 7,
+        "puzzle": 8,
+        "score": 7.5,
+        "chosen": false,
+        "note": "Interlocking branches, bright apples, animal faces, and patterned snow keep detail lively throughout."
+      },
+      {
+        "subject": "A fox curls beneath a root-covered stone wall while a nearby post carrier leaves a trail of footprints through a richly tangled snowy lane.",
+        "theme": "winter",
+        "wow": 7,
+        "puzzle": 8,
+        "score": 7.5,
+        "chosen": false,
+        "note": "The winding footprints lead the eye among roots, stones, parcels, and snow textures; the fox makes a charming discovery."
+      }
+    ]
+  },
+  "per_image": [
+    {
+      "id": "new_year_clockmakers_works_01",
+      "quality": "high",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Rich detail and recognizable objects are distributed across the entire frame.",
+        "Gears, clocks, people, ribbons, and confetti create varied shapes and colors for satisfying assembly.",
+        "A few broad clock-face and floor areas are textured and patterned enough to remain distinguishable.",
+        "The workshop celebration and wintry setting strongly suit the requested subject."
+      ],
+      "cost_usd": 0.0412,
+      "warmth": 0.251,
+      "style": "painterly",
+      "palette": "warm",
+      "season": "winter",
+      "puzzle": {
+        "sharpness": 193.1,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.521,
+        "dominant_tone": 0.453
+      }
+    },
+    {
+      "id": "new_year_neighbors_gather_01",
+      "quality": "high",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Rich, distinct details fill nearly the entire frame.",
+        "The decorated fir, buildings, skaters, crowd, and musicians provide varied shapes and colors.",
+        "Some blue sky is repetitive, but its brush marks keep it from being fully blank."
+      ],
+      "cost_usd": 0.0412,
+      "warmth": 0.1,
+      "style": "folk",
+      "palette": "warm",
+      "season": "winter",
+      "puzzle": {
+        "sharpness": 745.7,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.0,
+        "dominant_tone": 0.277
+      }
+    },
+    {
+      "id": "new_year_canal_side_01",
+      "quality": "high",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Dense, colorful detail and distinct shapes are distributed across nearly the entire frame.",
+        "Skaters, buildings, branches, musicians, boats, and lanterns provide varied puzzle landmarks.",
+        "The broad lower-center ice has repeated blue textures, though skate marks and reflections add useful variation."
+      ],
+      "cost_usd": 0.0412,
+      "warmth": 0.026,
+      "style": "folk",
+      "palette": "cold_blue",
+      "season": "winter",
+      "puzzle": {
+        "sharpness": 748.8,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.0,
+        "dominant_tone": 0.31
+      }
+    },
+    {
+      "id": "winter_snowbound_railway_01",
+      "quality": "high",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Rich detail and distinct colors span nearly the entire frame.",
+        "Travelers, train, architecture, luggage, and patterned snow make the puzzle engaging and feasible.",
+        "The broad steam cloud and snowy areas have enough contour and texture to remain identifiable."
+      ],
+      "cost_usd": 0.0412,
+      "warmth": 0.08,
+      "style": "vintage_book",
+      "palette": "cold_blue",
+      "season": "winter",
+      "puzzle": {
+        "sharpness": 892.3,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.0,
+        "dominant_tone": 0.404
+      }
+    }
+  ],
+  "rejected_items": [
+    {
+      "id": "new_year_midnight_lantern_01",
+      "puzzle": {
+        "sharpness": 273.4,
+        "flat_fraction": 0.0,
+        "flat_cells": 0,
+        "cells": 48,
+        "color_zones": 8,
+        "min_cell_detail": 70.4,
+        "twin_fraction": 0.188,
+        "dominant_tone": 0.393,
+        "ok": true,
+        "reasons": []
+      },
+      "qc": {
+        "score": 8,
+        "assemble_interest": 8,
+        "indistinct_zones": [
+          "upper-center and upper-right night sky",
+          "right-middle snowy slope",
+          "lower-right snow-covered path"
+        ],
+        "reasons": [
+          "Rich detail and color variation across most of the frame make it engaging to assemble.",
+          "The lantern procession, decorated village, and snowy hillside closely match the requested scene.",
+          "Some dark sky and snow areas have less distinctive piece cues than the rest."
+        ],
+        "flaws": {
+          "anatomy": false,
+          "text": false,
+          "collage": false,
+          "flat_zones": true
+        },
+        "style_match": 8,
+        "theme_match": 10,
+        "title_ru": "Фонарный путь",
+        "title_en": "Lantern Procession",
+        "tags": [
+          "winter",
+          "lanterns",
+          "village",
+          "procession",
+          "snow",
+          "night",
+          "storybook"
+        ],
+        "style": "vintage_book",
+        "palette": "warm",
+        "time_of_day": "night",
+        "season": "winter",
+        "season_expected": "winter",
+        "season_mismatch": false,
+        "qc_in": 2309,
+        "qc_out": 593
+      }
+    },
+    {
+      "id": "new_year_coastal_lighthous_01",
+      "puzzle": {
+        "sharpness": 251.9,
+        "flat_fraction": 0.0,
+        "flat_cells": 0,
+        "cells": 48,
+        "color_zones": 8,
+        "min_cell_detail": 62.4,
+        "twin_fraction": 0.833,
+        "dominant_tone": 0.376,
+        "ok": false,
+        "reasons": [
+          "pieces look alike (83% of cells have a near-twin > 78%)"
+        ]
+      },
+      "qc": {
+        "score": null,
+        "reasons": [
+          "puzzle pre-check: pieces look alike (83% of cells have a near-twin > 78%)"
+        ]
+      }
+    }
+  ]
+}
