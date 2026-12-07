@@ -2,7 +2,7 @@
 for the rest of the paid set), everything else is free. Run: `python -m pytest`."""
 from types import SimpleNamespace
 
-from pipeline.pricing import PAID_FRACTION, assign_prices, wow_score
+from pipeline.pricing import PAID_FRACTION, apply_prices, assign_prices, wow_score
 
 
 def test_fraction_and_tiers():
@@ -28,6 +28,29 @@ def test_deterministic_tiebreak():
     p2 = assign_prices(list(reversed(scored)))
     assert p1 == p2                       # order-independent
     assert p1["c"] == 150                 # clear top
+
+
+def test_apply_prices_never_marks_pro():
+    """Paid pictures are COIN purchases, not Pro-only: apply_prices sets a price
+    but must leave flags.isPro False for every entry (there is no Pro-only
+    content today, and the app treats a priced isPro item as a coin purchase)."""
+    entries = [{"id": f"id{i:02d}", "_qc": {"score": i}} for i in range(11)]
+    apply_prices(entries)
+    paid = [e for e in entries if e["price"] > 0]
+    assert len(paid) == 2                 # ~20% of 11 are paid
+    for e in entries:
+        assert e["flags"]["isPro"] is False
+
+
+def test_apply_prices_clears_a_stale_pro_flag():
+    """Even on a PAID entry that arrives with isPro already True, apply_prices
+    clears it (the old pipeline set isPro = price > 0; that must not come back)."""
+    entries = [{"id": f"id{i:02d}", "_qc": {"score": i},
+                "flags": {"isPro": True}} for i in range(11)]
+    apply_prices(entries)
+    assert entries[-1]["price"] > 0       # id10 is paid…
+    for e in entries:
+        assert e["flags"]["isPro"] is False  # …yet never Pro
 
 
 def test_wow_rewards_rich_varied_images():

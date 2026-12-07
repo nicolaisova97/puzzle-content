@@ -50,10 +50,11 @@ def assign_prices(scored: list[tuple[str, float]],
 
 
 def apply_prices(entries: list[dict]) -> None:
-    """In place: set price + flags.isPro on a batch of accepted entries using
-    their wow_score."""
+    """In place: set `price` on a batch of accepted entries using their
+    wow_score. A price means a COIN purchase, never Pro — so flags.isPro is
+    always False (there is no Pro-only content; the app treats a priced isPro
+    item as a coin purchase anyway, but the catalog shouldn't claim Pro)."""
     prices = assign_prices([(e["id"], wow_score(e)) for e in entries])
     for e in entries:
-        p = prices.get(e["id"], 0)
-        e["price"] = p
-        e.setdefault("flags", {})["isPro"] = p > 0
+        e["price"] = prices.get(e["id"], 0)
+        e.setdefault("flags", {})["isPro"] = False
