@@ -1,7 +1,7 @@
 {
   "schema": "snappuzzle.catalog/1",
   "base_url": "https://nicolaisova97.github.io/puzzle-content/",
-  "count": 9,
+  "count": 11,
   "items": [
     {
       "id": "winter_snowy_forest_01",
@@ -371,6 +371,87 @@
       "theme": "new_year",
       "availableFrom": "2026-12-15",
       "availableTo": "2027-01-10",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      }
+    },
+    {
+      "id": "autumn_family_paddles_01",
+      "category": "seasonal",
+      "title": {
+        "ru": "Осенний канал",
+        "en": "Autumn Canal Ride"
+      },
+      "tags": [
+        "family",
+        "canal",
+        "boat",
+        "autumn",
+        "leaves",
+        "rowhouses",
+        "reflections",
+        "lanterns"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/autumn_family_paddles_01.webp",
+        "thumb": "previews/autumn_family_paddles_01.webp"
+      },
+      "style": "painterly",
+      "palette": "warm",
+      "time_of_day": "night",
+      "quality": "medium",
+      "warmth": 0.321,
+      "theme": "autumn",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      }
+    },
+    {
+      "id": "autumn_child_grandparent_01",
+      "category": "seasonal",
+      "title": {
+        "ru": "Осенний сидр",
+        "en": "Autumn Cider"
+      },
+      "tags": [
+        "woodblock",
+        "cider",
+        "apples",
+        "grandparent",
+        "child",
+        "autumn",
+        "press"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/autumn_child_grandparent_01.webp",
+        "thumb": "previews/autumn_child_grandparent_01.webp"
+      },
+      "style": "ukiyoe",
+      "palette": "warm",
+      "time_of_day": "morning",
+      "quality": "medium",
+      "warmth": 0.359,
+      "theme": "autumn",
       "category_label": {
         "ru": "Сезонное",
         "en": "Seasonal"
