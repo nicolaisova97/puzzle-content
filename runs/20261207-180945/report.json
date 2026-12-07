@@ -1,0 +1,568 @@
+{
+  "generated_at": "2026-12-07T18:09:45",
+  "provider": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "quality": "high",
+  "size": "1024x1536",
+  "qc_model": "gpt-6-luna",
+  "cost_usd": 0.5001,
+  "image_cost_usd": 0.4939,
+  "qc_cost_usd": 0.0062,
+  "qc_tokens": {
+    "in": 27680,
+    "out": 6832
+  },
+  "cost_cap": 1.5,
+  "images": 12,
+  "image_cap": 12,
+  "stopped": "image cap reached (12/12)",
+  "accepted": 4,
+  "rejected": 6,
+  "diversity": {
+    "count": 4,
+    "warm": 3,
+    "warm_fraction": 0.75,
+    "warm_cap": 0.333,
+    "warm_ok": false,
+    "by_style": {
+      "photo": 1,
+      "vintage_book": 2,
+      "painterly": 1
+    },
+    "by_palette": {
+      "cold_blue": 1,
+      "warm": 3
+    },
+    "by_time": {
+      "day": 3,
+      "night": 1
+    },
+    "mean_warmth": 0.218
+  },
+  "creative_director": {
+    "model": "gpt-6-luna",
+    "brainstormed": 41,
+    "chosen": 12,
+    "ideas": [
+      {
+        "subject": "Night-blooming cereus flowers unfurl among sculptural cactus stems and lantern-lit glasshouse shelves.",
+        "theme": "flowers",
+        "wow": 9,
+        "puzzle": 9,
+        "score": 9.0,
+        "chosen": true,
+        "note": "Unusual blossoms and intricate greenhouse structures fill the frame with contrasting forms."
+      },
+      {
+        "subject": "A glasshouse bench displays jewel-toned orchids, hanging roots, tiny pots and a watering can beaded with mist.",
+        "theme": "flowers",
+        "wow": 9,
+        "puzzle": 9,
+        "score": 9.0,
+        "chosen": true,
+        "note": "Distinct orchid shapes and layered greenhouse objects make a visually rich assembly."
+      },
+      {
+        "subject": "A conservatory’s tiled fountain is ringed with water lilies, potted ferns and a frog perched on a leaf.",
+        "theme": "flowers",
+        "wow": 9,
+        "puzzle": 9,
+        "score": 9.0,
+        "chosen": true,
+        "note": "Water patterns, tilework and abundant plants create a cohesive, richly textured scene."
+      },
+      {
+        "subject": "A baker pulls braided loaves from a brick oven while flour sacks, cooling racks and seed bowls crowd the kitchen.",
+        "theme": "food",
+        "wow": 9,
+        "puzzle": 9,
+        "score": 9.0,
+        "chosen": true,
+        "note": "Glowing oven bricks and varied loaves create strong shapes and richly textured surroundings."
+      },
+      {
+        "subject": "A pastry chef pipes tiny cream rosettes onto fruit tarts amid piping bags, berries and sugared crumbs.",
+        "theme": "food",
+        "wow": 9,
+        "puzzle": 9,
+        "score": 9.0,
+        "chosen": true,
+        "note": "The chef’s careful action and miniature pastry decorations offer an abundance of fine detail."
+      },
+      {
+        "subject": "A street-food cook flips stuffed flatbreads beside sizzling pans, spice bowls and baskets of fresh herbs.",
+        "theme": "food",
+        "wow": 9,
+        "puzzle": 9,
+        "score": 9.0,
+        "chosen": true,
+        "note": "A dramatic cooking moment combines intricate utensils, ingredients and expressive motion."
+      },
+      {
+        "subject": "A colorful candy-maker’s cooling table is covered with striped boiled sweets, molds, paper twists and sugar crystals.",
+        "theme": "food",
+        "wow": 9,
+        "puzzle": 9,
+        "score": 9.0,
+        "chosen": true,
+        "note": "Bright candy patterns and intricate tools create a playful feast of small shapes."
+      },
+      {
+        "subject": "A sushi chef arranges tiny nigiri among rice bowls, bamboo mats, radish flowers and polished fish slices.",
+        "theme": "food",
+        "wow": 9,
+        "puzzle": 9,
+        "score": 9.0,
+        "chosen": true,
+        "note": "Careful handwork and precise food shapes give the image intricate, well-defined details."
+      },
+      {
+        "subject": "A cozy hot-pot supper bubbles at the center of a table surrounded by mushrooms, greens, tofu and dipping sauces.",
+        "theme": "food",
+        "wow": 9,
+        "puzzle": 9,
+        "score": 9.0,
+        "chosen": true,
+        "note": "The central pot and neatly arranged ingredients make a detailed, cohesive composition."
+      },
+      {
+        "subject": "A botanist’s crowded worktable holds labeled seed envelopes, magnifying lenses, pressed blooms and freshly gathered flowers.",
+        "theme": "flowers",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": true,
+        "note": "Tiny tools, petals and paper details make every corner rewarding to explore."
+      },
+      {
+        "subject": "A hatbox overflows with garden roses, ranunculus, trailing ribbons and a tiny tucked-away ladybug.",
+        "theme": "flowers",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": true,
+        "note": "The circular box, dense blooms and hidden ladybug offer satisfying shapes and a sweet discovery."
+      },
+      {
+        "subject": "A flower-covered handcart carries buckets of dahlias, snapdragons and leafy stems through a cobbled lane.",
+        "theme": "flowers",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": true,
+        "note": "Buckets, cobbles and tightly packed blooms create varied textures across the whole scene."
+      },
+      {
+        "subject": "A florist trims lilies and stocks at a backroom bench crowded with twine, shears and leafy offcuts.",
+        "theme": "flowers",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "The active florist and busy workbench provide a lively mix of tools, stems and blossoms."
+      },
+      {
+        "subject": "Bright poppies and blue cornflowers weave through a stone stairway where a tiny snail climbs a leaf.",
+        "theme": "flowers",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "Flower clusters, old stonework and the miniature snail keep the entire frame engaging."
+      },
+      {
+        "subject": "A sculpted topiary arch is threaded with climbing clematis, tiny bells and a robin carrying nesting moss.",
+        "theme": "flowers",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "The patterned arch frames dense flowers and a small bird with plenty to discover."
+      },
+      {
+        "subject": "A rain-soaked window ledge is crowded with cyclamen pots, fallen blossoms and a curled sleeping kitten.",
+        "theme": "flowers",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "The blooms, rain trails and hidden kitten make a cozy, detail-rich scene."
+      },
+      {
+        "subject": "A wreath-maker’s lap is surrounded by a half-finished wreath of seed pods, strawflowers and tiny bells.",
+        "theme": "flowers",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "The circular arrangement and scattered materials offer clear shapes and intricate textures."
+      },
+      {
+        "subject": "A vintage bicycle leans against a brick wall with its front basket spilling cosmos, asters and trailing ivy.",
+        "theme": "flowers",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "Floral abundance contrasts with bicycle spokes, brick and a little sparrow on the handlebar."
+      },
+      {
+        "subject": "A family folds dumplings around a crowded kitchen table scattered with flour, bamboo steamers and dipping bowls.",
+        "theme": "food",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "Hands, pleated dumplings and patterned bowls make a lively scene full of small details."
+      },
+      {
+        "subject": "A steaming pot of saffron fish stew sits among lemons, mussel shells, herbs and crusty bread on a tiled counter.",
+        "theme": "food",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "Colorful ingredients, steam and tile patterns make the whole composition inviting to assemble."
+      },
+      {
+        "subject": "A midnight noodle supper fills a small kitchen table with broth bowls, scallions, chopsticks and a curious cat.",
+        "theme": "food",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "Steaming bowls and scattered garnishes form a lively composition with a playful hidden cat."
+      },
+      {
+        "subject": "A family rolls fresh pasta together around a long board dusted with flour and surrounded by ravioli trays.",
+        "theme": "food",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "Different hand motions, pasta shapes and floury tools make the shared activity engaging throughout."
+      },
+      {
+        "subject": "A fruit preserver stirs plum jam in a copper pan as clean jars, cloth covers and cinnamon sticks fill the counter.",
+        "theme": "food",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "The stirring action, glossy fruit and canning details create a warm, satisfying puzzle scene."
+      },
+      {
+        "subject": "A baker decorates gingerbread animals with icing at a flour-dusted table scattered with cutters and candied peel.",
+        "theme": "food",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "Whimsical biscuits, fine icing and baking tools offer delightful details in every corner."
+      },
+      {
+        "subject": "A harvest kitchen counter is crowded with roasted squash, sliced apples, walnuts, thyme and a tray of golden galette.",
+        "theme": "food",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "Seasonal produce and pastry layers create an appealing mix of colors and textures."
+      },
+      {
+        "subject": "A cheese-maker checks fresh rounds on wooden shelves while baskets of herbs, cloths and milk pails fill the dairy room.",
+        "theme": "food",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "Repeating cheese rounds and varied dairy tools create a richly detailed, harmonious scene."
+      },
+      {
+        "subject": "A tabletop fondue supper features a bubbling cheese pot, skewered vegetables, crusty bread and tiny dipping bowls.",
+        "theme": "food",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "The bubbling centerpiece and many colorful accompaniments make the table fun to assemble."
+      },
+      {
+        "subject": "Rain pearls cling to layered magnolia blossoms as a small green beetle explores the branching stems.",
+        "theme": "flowers",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Overlapping petals, droplets and lively insect details create a richly varied image."
+      },
+      {
+        "subject": "A child gathers marigolds into a woven basket among fallen petals, seed heads and curious butterflies.",
+        "theme": "flowers",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "A gentle moment in action is surrounded by varied blossoms, basket weave and fluttering details."
+      },
+      {
+        "subject": "A potter’s shelf displays hand-painted ceramic vases filled with anemones, sweet peas and trailing greenery.",
+        "theme": "flowers",
+        "wow": 7,
+        "puzzle": 9,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Different vase patterns and flower silhouettes create appealing piece-to-piece variety."
+      },
+      {
+        "subject": "Golden evening primroses open along a rocky path as moths hover among grasses and tiny white flowers.",
+        "theme": "flowers",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Layered grasses, blossoms and moths keep the natural scene detailed from edge to edge."
+      },
+      {
+        "subject": "A gardener ties sweet peas to a trellis crowded with tendrils, blossoms, copper tags and tiny harvest baskets.",
+        "theme": "flowers",
+        "wow": 7,
+        "puzzle": 9,
+        "score": 8.0,
+        "chosen": false,
+        "note": "The gardener’s hands and intricate climbing stems give the composition lots of small, satisfying details."
+      },
+      {
+        "subject": "A mountain meadow’s dense cushion of alpine gentians, edelweiss and miniature grasses shelters a tiny marmot.",
+        "theme": "flowers",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "The small-scale flowers and hidden marmot reward close looking without leaving empty ground."
+      },
+      {
+        "subject": "A flower crown rests on a lace-covered sewing basket beside loose violets, ribbons, pins and a sleeping moth.",
+        "theme": "flowers",
+        "wow": 7,
+        "puzzle": 9,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Fine lace, colorful petals and sewing notions create many distinct puzzle-piece zones."
+      },
+      {
+        "subject": "A close-packed pantry shelf holds jars of pickled vegetables, folded cloths, spice tins and stacked crockery.",
+        "theme": "food",
+        "wow": 7,
+        "puzzle": 9,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Labels are absent, but jar contents, lids and patterned dishes still provide abundant visual variety."
+      },
+      {
+        "subject": "A cheese board is arranged with honeycomb, pears, walnuts, tiny pickles and crumbly wedges on a checked cloth.",
+        "theme": "food",
+        "wow": 7,
+        "puzzle": 9,
+        "score": 8.0,
+        "chosen": false,
+        "note": "The varied shapes and textures of fruit, cheese and cloth make every area distinct."
+      },
+      {
+        "subject": "A picnic basket spills pastries, apples, cheese and folded napkins across a richly patterned blanket under leafy branches.",
+        "theme": "food",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "The packed basket, food shapes and blanket motifs fill the frame with varied patterns."
+      },
+      {
+        "subject": "Two friends weave daisy chains beneath a canopy of clover, loose petals and busy bumblebees.",
+        "theme": "flowers",
+        "wow": 7,
+        "puzzle": 8,
+        "score": 7.5,
+        "chosen": false,
+        "note": "Hands in motion, tiny flowers and bees give the scene plenty of charming puzzle detail."
+      },
+      {
+        "subject": "A shallow porcelain bowl holds floating camellias, fern fronds and scattered petals beside a carved comb.",
+        "theme": "flowers",
+        "wow": 7,
+        "puzzle": 8,
+        "score": 7.5,
+        "chosen": false,
+        "note": "Petal patterns and delicate reflections make a calm composition with many small distinctions."
+      },
+      {
+        "subject": "A breakfast tray holds soft-boiled eggs, toast soldiers, radishes and a tiny pot of tea beside a rumpled quilt.",
+        "theme": "food",
+        "wow": 7,
+        "puzzle": 8,
+        "score": 7.5,
+        "chosen": false,
+        "note": "Small breakfast details and quilt stitching make this cozy scene easy to explore piece by piece."
+      },
+      {
+        "subject": "A bowl of steaming lentil soup rests on a crowded supper table with flatbread, olives, herbs and mismatched spoons.",
+        "theme": "food",
+        "wow": 7,
+        "puzzle": 8,
+        "score": 7.5,
+        "chosen": false,
+        "note": "The hearty meal is framed by varied bowls, woven bread and finely scattered garnishes."
+      }
+    ]
+  },
+  "per_image": [
+    {
+      "id": "flowers_night_blooming_01",
+      "quality": "high",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Intricate cactus forms, flowers, lanterns, pots, and greenhouse framing provide detail across the image.",
+        "Strong color and texture variation makes pieces easy to distinguish.",
+        "The scene reads as a bright glasshouse rather than a night setting."
+      ],
+      "cost_usd": 0.0412,
+      "warmth": -0.1,
+      "style": "photo",
+      "palette": "cold_blue",
+      "season": "none",
+      "puzzle": {
+        "sharpness": 374.3,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.312,
+        "dominant_tone": 0.331
+      }
+    },
+    {
+      "id": "flowers_conservatorys_tile_01",
+      "quality": "high",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Rich, distinct detail fills nearly the entire frame.",
+        "Tiled fountain, patterned floor, leaves, flowers, and window framework offer varied puzzle cues.",
+        "The conservatory-at-night scene closely matches the requested subject."
+      ],
+      "cost_usd": 0.0412,
+      "warmth": 0.244,
+      "style": "vintage_book",
+      "palette": "warm",
+      "season": "none",
+      "puzzle": {
+        "sharpness": 797.0,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.208,
+        "dominant_tone": 0.35
+      }
+    },
+    {
+      "id": "food_street_cook_01",
+      "quality": "high",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Rich detail and distinct shapes are spread across the entire frame.",
+        "Food, cookware, herbs, baskets, and market architecture offer varied puzzle cues.",
+        "The blue sky is limited and textured, with no large featureless area."
+      ],
+      "cost_usd": 0.0412,
+      "warmth": 0.389,
+      "style": "vintage_book",
+      "palette": "warm",
+      "season": "none",
+      "puzzle": {
+        "sharpness": 394.5,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.083,
+        "dominant_tone": 0.485
+      }
+    },
+    {
+      "id": "food_cozy_supper_01",
+      "quality": "high",
+      "score": 10,
+      "assemble_interest": 10,
+      "reasons": [
+        "Rich, distinct details and textures fill the entire frame.",
+        "The hot pot and surrounding ingredients create clear, varied shapes across the grid.",
+        "Snowy scenery outside the window adds a winter setting without large blank areas."
+      ],
+      "cost_usd": 0.0412,
+      "warmth": 0.338,
+      "style": "painterly",
+      "palette": "warm",
+      "season": "winter",
+      "puzzle": {
+        "sharpness": 330.1,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.042,
+        "dominant_tone": 0.681
+      }
+    }
+  ],
+  "rejected_items": [
+    {
+      "id": "food_colorful_candy_01",
+      "qc": {
+        "score": 9,
+        "reasons": [
+          "batch too warm — diversity backstop"
+        ]
+      }
+    },
+    {
+      "id": "flowers_glasshouse_bench_01",
+      "qc": {
+        "score": 9,
+        "reasons": [
+          "batch too warm — diversity backstop"
+        ]
+      }
+    },
+    {
+      "id": "food_sushi_chef_01",
+      "qc": {
+        "score": 9,
+        "reasons": [
+          "batch too warm — diversity backstop"
+        ]
+      }
+    },
+    {
+      "id": "food_pastry_chef_01",
+      "qc": {
+        "score": 9,
+        "reasons": [
+          "batch too warm — diversity backstop"
+        ]
+      }
+    },
+    {
+      "id": "food_baker_pulls_01",
+      "qc": {
+        "score": 9,
+        "reasons": [
+          "batch too warm — diversity backstop"
+        ]
+      }
+    },
+    {
+      "id": "flowers_botanists_crowded_01",
+      "qc": {
+        "score": 9,
+        "reasons": [
+          "batch too warm — diversity backstop"
+        ]
+      }
+    }
+  ]
+}
