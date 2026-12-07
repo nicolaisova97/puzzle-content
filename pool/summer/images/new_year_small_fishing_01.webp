@@ -1,0 +1,1971 @@
+commit 8b986d142c982f003a39ae498610fe77bcda2d93
+Author: content-bot <content-bot@users.noreply.github.com>
+Date:   Sun Nov 29 15:28:53 2026 +0000
+
+    content: new batch (2026-11-29)
+
+diff --git a/GALLERY.md b/GALLERY.md
+index 6db208c..05b9e87 100644
+--- a/GALLERY.md
++++ b/GALLERY.md
+@@ -1,10 +1,10 @@
+ # Batch review
+ 
+-- Images: **10** accepted, 2 auto-rejected.
+-- Run cost: **$0.531** (cap $4.00), provider `openai`, model `gpt-image-2.6-sunburst`.
+-- Warm palettes: **3/10** (cap 33%) — ✅ balanced.
+-- Styles: {'painterly': 2, 'watercolor': 2, 'photo': 1, 'vintage_book': 2, 'stained_glass': 1, 'ukiyoe': 2}
+-- Palettes: {'cold_blue': 2, 'green': 2, 'warm': 3, 'night': 2, 'snow_white': 1} · Times: {'morning': 4, 'day': 2, 'night': 1, 'fog': 2, 'snow': 1}
++- Images: **17** accepted, 3 auto-rejected.
++- Run cost: **$0.872** (cap $3.00), provider `openai`, model `gpt-image-2.6-sunburst`.
++- Warm palettes: **6/17** (cap 33%) — ⚠️ too warm.
++- Styles: {'photo': 4, 'painterly': 3, 'watercolor': 3, 'vintage_book': 2, 'ukiyoe': 2, 'stained_glass': 2, 'folk': 1}
++- Palettes: {'cold_blue': 3, 'warm': 6, 'night': 3, 'snow_white': 3, 'pastel': 2} · Times: {'morning': 4, 'night': 4, 'fog': 4, 'snow': 4, 'day': 1}
+ 
+ ## Reject from your phone
+ 
+@@ -12,18 +12,100 @@ Comment on this PR with, e.g. `reject: id1, id2` to drop those pictures. **Merge
+ 
+ | preview | id (copy to reject) | title | style · palette · time | quality | AI | warmth |
+ |---|---|---|---|---|---|---|
+-| ❌ rejected —  <img src="site/previews/seasonal_snowy_forest_at_dusk_deep_blue_shadows__medium.webp" width="150"> | `seasonal_snowy_forest_at_dusk_deep_blue_shadows__medium` | Зимний лес в сумерках / Twilight Snowy Forest | painterly · cold_blue · morning | **medium** | 9/10 | -0.236 
+-| <img src="site/previews/seasonal_snowy_forest_at_dusk_deep_blue_shadows__high.webp" width="150"> | `seasonal_snowy_forest_at_dusk_deep_blue_shadows__high` | Сумерки в снежном лесу / Snowy Forest Dusk | painterly · cold_blue · morning | **high** | 9/10 | -0.211 |
+-| ❌ rejected —  <img src="site/previews/seasonal_snowy_town_square_with_a_lit_fir_tree_a__medium.webp" width="150"> | `seasonal_snowy_town_square_with_a_lit_fir_tree_a__medium` | Зимняя площадь / Winter Town Square | watercolor · green · day | **medium** | 10/10 | 0.009 
+-| <img src="site/previews/seasonal_snowy_town_square_with_a_lit_fir_tree_a__high.webp" width="150"> | `seasonal_snowy_town_square_with_a_lit_fir_tree_a__high` | Зимняя площадь / Winter Town Square | watercolor · green · day | **high** | 9/10 | 0.014 |
+-| <img src="site/previews/seasonal_frozen_lake_with_skaters_pale_winter_da__medium.webp" width="150"> | `seasonal_frozen_lake_with_skaters_pale_winter_da__medium` | Каток в старом городе / Old Town Ice Rink | photo · warm · night | **medium** | 9/10 | 0.257 |
+-| <img src="site/previews/seasonal_cosy_room_with_a_decorated_tree_seen_fr__medium.webp" width="150"> | `seasonal_cosy_room_with_a_decorated_tree_seen_fr__medium` | Уют у ёлки / Cozy Christmas Room | vintage_book · night · fog | **medium** | 10/10 | 0.004 |
+-| ❌ rejected —  <img src="site/previews/seasonal_cosy_room_with_a_decorated_tree_seen_fr__high.webp" width="150"> | `seasonal_cosy_room_with_a_decorated_tree_seen_fr__high` | Рождество у камина / Christmas by the Fire | vintage_book · night · fog | **high** | 9/10 | 0.066 
+-| ❌ rejected —  <img src="site/previews/seasonal_mountain_village_under_fresh_snow_cool__medium.webp" width="150"> | `seasonal_mountain_village_under_fresh_snow_cool__medium` | Снежная деревня / Snowbound Village | stained_glass · snow_white · snow | **medium** | 9/10 | -0.181 
+-| <img src="site/previews/seasonal_fireworks_over_a_snowy_river_deep_night__medium.webp" width="150"> | `seasonal_fireworks_over_a_snowy_river_deep_night__medium` | Фейерверк над рекой / Winter Fireworks | ukiyoe · warm · morning | **medium** | 9/10 | 0.302 |
+-| ❌ rejected —  <img src="site/previews/seasonal_fireworks_over_a_snowy_river_deep_night__high.webp" width="150"> | `seasonal_fireworks_over_a_snowy_river_deep_night__high` | Зимний фейерверк / Winter Fireworks | ukiyoe · warm · morning | **high** | 9/10 | 0.269 
++| <img src="site/previews/new_year_families_watch_01.webp" width="150"> | `new_year_families_watch_01` | Зимний фейерверк / Winter Fireworks | photo · cold_blue · morning | **high** | 9/10 | -0.155 |
++| <img src="site/previews/christmas_artisan_blows_01.webp" width="150"> | `christmas_artisan_blows_01` | Мастер стеклодув / Glassblower's Shop | painterly · warm · night | **high** | 10/10 | 0.345 |
++| <img src="site/previews/winter_travellers_board_01.webp" width="150"> | `winter_travellers_board_01` | Зимняя посадка / Snowbound Boarding | watercolor · night · fog | **high** | 9/10 | -0.117 |
++| <img src="site/previews/winter_hikers_study_01.webp" width="150"> | `winter_hikers_study_01` | Ледяной водопад / Frozen Falls | vintage_book · snow_white · snow | **high** | 9/10 | -0.02 |
++| <img src="site/previews/winter_harbor_seals_01.webp" width="150"> | `winter_harbor_seals_01` | Тюлени у причала / Seals by the Harbor | ukiyoe · warm · morning | **high** | 9/10 | 0.23 |
++| <img src="site/previews/winter_climbers_pick_01.webp" width="150"> | `winter_climbers_pick_01` | Ледяной грот / Grotto Climbers | stained_glass · pastel · night | **high** | 9/10 | -0.145 |
++| <img src="site/previews/new_year_residents_gather_01.webp" width="150"> | `new_year_residents_gather_01` | Зимняя площадь / Winter Square | photo · warm · fog | **high** | 8/10 | 0.222 |
++| <img src="site/previews/new_year_bell_keeper_01.webp" width="150"> | `new_year_bell_keeper_01` | Хранитель часов / Winter Clockkeeper | photo · snow_white · snow | **high** | 9/10 | -0.007 |
++| <img src="site/previews/new_year_procession_carrie_01.webp" width="150"> | `new_year_procession_carrie_01` | Фонарный путь / Lantern Procession | painterly · cold_blue · morning | **high** | 9/10 | -0.083 |
++| <img src="site/previews/new_year_small_fishing_01.webp" width="150"> | `new_year_small_fishing_01` | Праздник в гавани / Harbor Festival | watercolor · warm · day | **high** | 9/10 | 0.239 |
++| <img src="site/previews/new_year_midnight_train_01.webp" width="150"> | `new_year_midnight_train_01` | Полночный поезд / Midnight Train | vintage_book · pastel · night | **high** | 9/10 | 0.077 |
++| <img src="site/previews/new_year_guests_dance_01.webp" width="150"> | `new_year_guests_dance_01` | Танец в оранжерее / Midnight Greenhouse | ukiyoe · night · fog | **high** | 9/10 | -0.087 |
++| <img src="site/previews/new_year_river_ferry_01.webp" width="150"> | `new_year_river_ferry_01` | Праздник на реке / Midnight River Ferry | folk · warm · snow | **high** | 9/10 | 0.312 |
++| <img src="site/previews/new_year_children_arrange_01.webp" width="150"> | `new_year_children_arrange_01` | Снежные фонари / Snow Lantern Path | stained_glass · cold_blue · morning | **high** | 9/10 | -0.131 |
++| <img src="site/previews/christmas_toymakers_paint_01.webp" width="150"> | `christmas_toymakers_paint_01` | Мастерская игрушек / Toymakers' Workshop | photo · warm · night | **high** | 9/10 | 0.255 |
++| <img src="site/previews/christmas_decorated_street_01.webp" width="150"> | `christmas_decorated_street_01` | Рождественский трамвай / Christmas Tram | painterly · night · fog | **high** | 9/10 | -0.027 |
++| <img src="site/previews/christmas_choir_sings_01.webp" width="150"> | `christmas_choir_sings_01` | Хор в снежной обители / Cloister Carolers | watercolor · snow_white · snow | **high** | 9/10 | 0.004 |
+ 
+ ## Auto-rejected (below quality threshold)
+ 
+-- `seasonal_mountain_village_under_fresh_snow_cool__high` — score 8/10: Dense stained-glass-like lines and varied textures make it excellent for puzzling.; Snowy mountain village and cool blue tones match the requested theme.; Large underwater cutaway with fish distracts from the village subject.; Snow-covered scenery is richly detailed with no large plain areas.
+-- `seasonal_frozen_lake_with_skaters_pale_winter_da__high` — score 9/10: batch too warm — diversity backstop
++- `winter_city_tram_01` — score 9/10: batch too warm — diversity backstop
++- `new_year_clockwork_toys_01` — score 9/10: batch too warm — diversity backstop
++- `christmas_baker_arranges_01` — score 9/10: batch too warm — diversity backstop
++
++## Creative director — 20/69 ideas chosen (`gpt-6-luna`)
++
++| ✓ | idea | theme | wow | puzzle | note |
++|---|---|---|---|---|---|
++| ✅ | Families watch fireworks above a snowy riverbank where skiffs, reeds and lantern-lit steps reflect the bursts of colour. | new_year | 9 | 9 | Reflections, fireworks and foreground gatherings make the whole frame sparkle with detail. |
++| ✅ | Clockwork toys and tiny brass gears cover a watchmaker’s bench as the maker sets a miniature midnight display in motion. | new_year | 9 | 9 | Fine mechanisms and small tools reward patient assembling and close looking. |
++| ✅ | An artisan blows a glass ornament beside a furnace while shelves display delicate baubles, tools and curling ribbons. | christmas | 9 | 9 | Reflective ornaments and specialized tools make a visually intricate workshop. |
++| ✅ | Travellers board a small steam train at a snowbound station as swirling steam mingles with falling flakes. | winter | 8 | 9 | Carriage windows, luggage, steam and snow-covered platform details keep the scene varied. |
++| ✅ | Hikers study a frozen waterfall where blue ice curtains hang above a jumble of snowy boulders. | winter | 9 | 8 | Layered ice, rock shapes and tiny hikers give the dramatic scene strong puzzle variety. |
++| ✅ | Harbor seals lounge on broken ice near a working fishing boat, coiled nets and a row of snow-dusted buoys. | winter | 8 | 9 | Animals, boat gear and broken ice provide varied shapes and appealing focal points. |
++| ✅ | A bright red city tram rounds a snowy bend past bundled passengers, shop windows and decorated streetlamps. | winter | 8 | 9 | The tram anchors a busy composition of rails, passengers and detailed façades. |
++| ✅ | Ice climbers pick their way through a blue ice grotto where icicles frame ropes, packs and crystalline ledges. | winter | 9 | 8 | Shimmering ice formations and small climbing details make a striking close puzzle. |
++| ✅ | Residents gather around a glowing fir tree in a snowy town square decorated with lanterns, benches and ice sculptures. | new_year | 8 | 9 | The tree is surrounded by lively people, ornate ice and small festive details. |
++| ✅ | A bell keeper winds the gears of an ornate town clock while bundled onlookers gather in the decorated courtyard below. | new_year | 8 | 9 | Intricate gears, stone carvings and clustered figures make a rewarding assembly. |
++| ✅ | A procession carries glowing paper lanterns through a narrow snowy lane lined with balconies, baskets and evergreen garlands. | new_year | 8 | 9 | Lantern shapes and richly dressed façades create detail throughout the winding view. |
++| ✅ | Small fishing boats drift through a harbour decorated with festive lights as crews wave from their brightly painted decks. | new_year | 8 | 9 | Rigging, reflections and boat details create a colourful, tightly packed puzzle. |
++| ✅ | A midnight train eases through a snowy station as passengers wave from its glowing windows and porters carry parcels. | new_year | 8 | 9 | The long train, window vignettes and busy platform make plenty of distinct puzzle zones. |
++| ✅ | Guests dance among citrus trees and potted herbs inside a glass greenhouse strung with tiny lights for midnight. | new_year | 8 | 9 | Glass panes, foliage, lights and moving figures offer intricate details everywhere. |
++| ✅ | A river ferry carries bundled celebrants past decorated piers, moored boats and reflections from the town’s midnight lights. | new_year | 8 | 9 | The ferry deck and layered harbour reflections make the water scene richly detailed. |
++| ✅ | Children arrange snow lanterns along a winding garden path while parents refill them and a curious rabbit watches nearby. | new_year | 8 | 9 | Glowing lanterns, footprints, garden details and the hidden rabbit invite exploration. |
++| ✅ | A baker arranges tiny gingerbread cottages on a frost-edged windowsill beside icing bowls, sugared fruit and evergreen sprigs. | christmas | 8 | 9 | Each cottage has different icing details, with plenty of little baking props to find. |
++| ✅ | Toymakers paint wooden animals and wind miniature trains at a crowded workshop bench under warm pendant lamps. | christmas | 8 | 9 | Tools, toys, paint pots and wood shavings make every area a discovery. |
++| ✅ | A decorated street tram carries carolers past shopfronts with wreaths, glowing windows and snow-laden awnings. | christmas | 8 | 9 | The tram’s passengers and detailed façades make a colourful, tightly composed scene. |
++| ✅ | A choir sings in a candlelit stone cloister where evergreen garlands wind around pillars and a cat naps near a music stand. | christmas | 8 | 9 | Repeating arches, garlands and a tucked-away cat offer detail across the frame. |
++|  | Skaters follow a lantern-lit trail across a small frozen pond as musicians play beside a decorated evergreen on the bank. | christmas | 8 | 9 | Skaters, lanterns, branches and looping skate marks make a lively composition. |
++|  | A fishing village prepares its boats for a snowy Christmas Eve with braided rope, evergreen bows and lanterns on every deck. | christmas | 8 | 9 | Ropes, rigging, boat decorations and harbour details make a dense puzzle scene. |
++|  | Gardeners arrange poinsettias and miniature firs inside a conservatory dressed with paper stars and tiny lanterns. | christmas | 8 | 9 | Dense foliage, glass framing and handmade decorations fill the whole view. |
++|  | A family reunites at a snowy station as a train arrives, with porters, scarves, parcels and wreaths brightening the platform. | christmas | 8 | 9 | The reunion sits within a busy scene of train details and winter travel objects. |
++|  | Gardeners tend winter greens inside a glass conservatory beaded with frost, among citrus pots and hanging tools. | winter | 7 | 9 | Frosted panes, leafy plants and gardening details create a rich patchwork. |
++|  | Skiers pause at a winding mountain pass marked by snow poles, wind-bent pines and a tiny trail shelter. | winter | 8 | 8 | S-curving tracks and clustered mountain details guide the eye across the frame. |
++|  | Canal keepers work a snow-lined lock while ducks weave between moored narrowboats and frosty ropes. | winter | 7 | 9 | Boats, lock mechanisms, ripples and duck trails break up the snowy scene. |
++|  | A bookseller clears snow from a tiny shopfront while a cat watches from a window crowded with plants and lamps. | winter | 7 | 9 | The inviting window, snowy steps and shopfront objects reward close inspection. |
++|  | Skiers glide beneath a chairlift crossing a densely forested slope dotted with trail markers and snow-laden branches. | winter | 8 | 8 | Lift cables, skiers and layered trees create movement without a blank expanse. |
++|  | An old watermill’s wooden wheel turns beside an icy raceway as a miller clears snow from the stone wall. | winter | 8 | 8 | The wheel’s spokes and the mill’s stone, timber and ice make crisp piece-rich patterns. |
++|  | Astronomers adjust a telescope on a snowy ridge beside instrument cases, wind screens and tiny red marker lights. | winter | 8 | 8 | Detailed equipment and textured snow keep the wintry night scene visually full. |
++|  | Children race sleds around a snow-covered playground filled with swings, ladders, mittened parents and tire tracks. | winter | 7 | 9 | Playground structures and overlapping tracks create lively, intricate patterns. |
++|  | A cosy sitting room prepares for midnight with a decorated fir, a tray of oranges and nuts, and slippers by the hearth. | new_year | 7 | 9 | Furniture, ornaments, hearth objects and patterned textiles fill the intimate scene. |
++|  | Neighbours on a crowded rooftop toast the new year among chimney pots, potted evergreens and strings of tiny lights. | new_year | 7 | 9 | Expressive figures and rooftop clutter keep the scene busy from edge to edge. |
++|  | Skaters circle an outdoor rink while a fiddler plays beside a warming brazier and spectators lace skates on benches. | new_year | 7 | 9 | Curving skate trails weave through a lively mix of people, props and winter gear. |
++|  | Friends celebrate in a late-night laundromat where spinning machines, hanging scarves and paper lanterns brighten the room. | new_year | 7 | 9 | Circular machine doors, laundry and party details make an unusual, texture-rich scene. |
++|  | A winter canal-side courtyard fills with neighbours, musicians and scattered confetti beneath balconies draped in evergreen garlands. | new_year | 7 | 9 | The architecture, decorations and small interactions make the scene dense and engaging. |
++|  | A village bell ringer pulls the ropes in a timber belfry while below, neighbours gather among snow-covered rooftops. | new_year | 8 | 8 | Timber beams, bells, ropes and the glimpse of rooftops create varied zones. |
++|  | Friends tend a rooftop garden at midnight, arranging winter herbs and lanterns beside birdhouses and snow-dusted planters. | new_year | 7 | 9 | Planters, tools, plants and rooftops ensure there is no empty patch. |
++|  | A baker pulls trays of braided pastries from the oven while early customers queue outside in the snowy dawn. | new_year | 7 | 9 | Warm baking details contrast with a lively, finely rendered snowy street beyond. |
++|  | A New Year choir rehearses in a tiled bathhouse courtyard, surrounded by folded towels, potted bamboo and steaming basins. | new_year | 7 | 9 | Tiles, basins, plants and the choir create an unusual, richly patterned gathering. |
++|  | A snowy chapel tucked among dark pines glows with candlelight as villagers approach along a path marked by lanterns. | christmas | 8 | 8 | The chapel, layered trees and lantern-lined path give the scene depth and texture. |
++|  | Reindeer nose through the snow in a dawn clearing scattered with pinecones, red berries and fallen branches. | christmas | 8 | 8 | Antlers, winter coats and small woodland details fill the clearing beyond the animals. |
++|  | A family prepares a festive supper in a tiled kitchen filled with steaming pots, herb bundles and a sleepy dog beneath the table. | christmas | 7 | 9 | Kitchen activity, patterned tiles and the hidden dog give the scene abundant detail. |
++|  | A horse-drawn sleigh carries wrapped parcels along a snowy woodland track as a robin perches on the driver’s lantern. | christmas | 8 | 8 | The sleigh, harness, parcels and woodland textures provide varied areas to assemble. |
++|  | A cook stirs a steaming Christmas pudding in a cosy kitchen crowded with copper pans, spice jars and holly sprigs. | christmas | 7 | 9 | Kitchen equipment, ingredients and festive greenery make a rich close-up. |
++|  | Apartment neighbours sing carols in a shared courtyard where balconies are decorated with wreaths, stockings and potted firs. | christmas | 7 | 9 | Each balcony offers different decorations, while the carolers animate the centre. |
++|  | A candlelit library reading corner is dressed for Christmas with a small fir, stacked books, knitted stockings and a curious cat. | christmas | 7 | 9 | Books, ornaments, furniture and the hidden cat make the cosy corner rewarding to assemble. |
++|  | A stable hand brushes a reindeer beside tack hooks, hay bales and a row of small sleigh bells ready for the evening journey. | christmas | 8 | 8 | The reindeer’s details pair well with textured hay, leather tack and bright bells. |
++|  | A village bakery opens on Christmas morning with braided loaves cooling inside and bundled neighbours gathering outside its frosted window. | christmas | 7 | 9 | The warm window display, frosted glass and bustling neighbours create a detailed contrast. |
++|  | Bundled walkers cross a snow-dusted stone bridge above a bubbling stream, beneath fir branches heavy with snow. | winter | 7 | 8 | Bridge stones, ripples, footprints and evergreen boughs offer varied textures throughout. |
++|  | Skaters circle a frozen pond where a child tends a tiny ice-fishing hole and ducks shelter among reeds. | winter | 6 | 9 | Interlaced skate marks, clothing and reed patterns make the ice lively. |
++|  | A caretaker sweeps fresh snow from a quiet monastery courtyard lined with lanterns, archways and potted evergreens. | winter | 7 | 8 | Repeating arches and lanterns contrast pleasingly with uneven snow and foliage. |
++|  | Beavers gather branches beside an icy creek while water slips around dark stones and snow-covered roots. | winter | 7 | 8 | Fur, sticks, water and ice provide satisfying changes in shape and texture. |
++|  | Neighbours build a crooked snowman on a busy apartment stoop crowded with boots, shovels and snow-dusted bicycles. | winter | 6 | 9 | The stoop is packed with small everyday objects, footprints and expressive details. |
++|  | Workers pick the last russet apples in a snow-covered orchard, stacking baskets beside carefully pruned trees. | winter | 7 | 8 | Basket patterns, branches, apples and snow create a balanced mix of detail. |
++|  | A snowshoe hare nibbles red berries beneath a dense arch of frost-coated shrubs. | winter | 7 | 8 | Fine twigs, berries and the hare’s patterned fur spread detail across the view. |
++|  | Visitors explore a snow-covered botanical garden gate decorated with winter berries, clipped hedges and icy ironwork. | winter | 7 | 8 | Ornamental metalwork, garden shapes and berry clusters provide all-over detail. |
++|  | A hillside inn hosts a midnight gathering on its terraced steps, with musicians, steaming mugs and snow-dusted pines. | new_year | 7 | 8 | Layered steps, guests and woodland details make the gathering easy to explore. |
++|  | Friends share a New Year breakfast of citrus, pastries and steaming tea at a crowded kitchen table as snow falls outside. | new_year | 6 | 9 | Food, crockery, hands and patterned linens create an inviting all-over arrangement. |
++|  | Friends gather around a small bonfire on a snowy shore, tending driftwood and sharing hot drinks among tide pools and fishing nets. | new_year | 7 | 8 | The shoreline’s nets, stones, people and firelight keep the composition varied. |
++|  | Workers bundle fresh fir trees at a snowy forest edge while a small handcart carries wreaths and pinecones toward the road. | christmas | 7 | 8 | Branches, tied bundles and forest-floor details create an engaging natural texture. |
++|  | Friends wrap gifts around a low table crowded with ribbons, dried orange slices, pine sprigs and half-finished bows. | christmas | 6 | 9 | Patterns of paper and ribbon mix with tiny decorations and hands at work. |
++|  | Woodland birds gather at a festive seed garland while a squirrel tries to carry off a pinecone beneath snowy branches. | christmas | 7 | 8 | Feathers, seed shapes and frosted twigs offer fine details in every corner. |
++|  | A small stable glows with lantern light as visitors bring straw, apples and blankets to the animals on Christmas Eve. | christmas | 7 | 8 | Beams, hay, animals and visitors give the warm scene plenty of tactile detail. |
++|  | A dog pulls a little sled of gifts through a snowy courtyard as children hurry after it past stacked logs and lanterns. | christmas | 7 | 8 | The action, scattered footprints and courtyard objects keep the scene lively. |
++|  | Chickadees, finches and a squirrel crowd several seed feeders strung between snowy pines. | winter | 6 | 8 | Bird plumage, feeder shapes and layered pine needles fill every corner. |
++|  | A flock of woolly sheep noses through snow in a stone-walled field as a shepherd opens a wooden gate. | winter | 6 | 8 | Curly fleece, stonework and scattered grasses make the frame pleasantly intricate. |
++|  | Pigeons flutter around a rooftop loft as its keeper scatters grain among snow-covered vents and weather vanes. | winter | 6 | 8 | Feathers, roof tiles and rooftop fixtures create a dense, satisfying composition. |
+diff --git a/runs/20261129-152853/report.json b/runs/20261129-152853/report.json
+new file mode 100644
+index 0000000..1af0017
+--- /dev/null
++++ b/runs/20261129-152853/report.json
+@@ -0,0 +1,963 @@
++{
++  "generated_at": "2026-11-29T15:28:53",
++  "provider": "openai",
++  "model": "gpt-image-2.6-sunburst",
++  "quality": "high",
++  "size": "1024x1536",
++  "qc_model": "gpt-6-luna",
++  "cost_usd": 0.8719,
++  "image_cost_usd": 0.8644,
++  "qc_cost_usd": 0.0076,
++  "qc_tokens": {
++    "in": 43338,
++    "out": 6512
++  },
++  "cost_cap": 3.0,
++  "images": 21,
++  "image_cap": 35,
++  "stopped": null,
++  "accepted": 17,
++  "rejected": 3,
++  "diversity": {
++    "count": 17,
++    "warm": 6,
++    "warm_fraction": 0.353,
++    "warm_cap": 0.333,
++    "warm_ok": false,
++    "by_style": {
++      "photo": 4,
++      "painterly": 3,
++      "watercolor": 3,
++      "vintage_book": 2,
++      "ukiyoe": 2,
++      "stained_glass": 2,
++      "folk": 1
++    },
++    "by_palette": {
++      "cold_blue": 3,
++      "warm": 6,
++      "night": 3,
++      "snow_white": 3,
++      "pastel": 2
++    },
++    "by_time": {
++      "morning": 4,
++      "night": 4,
++      "fog": 4,
++      "snow": 4,
++      "day": 1
++    },
++    "mean_warmth": 0.054
++  },
++  "creative_director": {
++    "model": "gpt-6-luna",
++    "brainstormed": 69,
++    "chosen": 20,
++    "ideas": [
++      {
++        "subject": "Families watch fireworks above a snowy riverbank where skiffs, reeds and lantern-lit steps reflect the bursts of colour.",
++        "theme": "new_year",
++        "wow": 9,
++        "puzzle": 9,
++        "score": 9.0,
++        "chosen": true,
++        "note": "Reflections, fireworks and foreground gatherings make the whole frame sparkle with detail."
++      },
++      {
++        "subject": "Clockwork toys and tiny brass gears cover a watchmaker’s bench as the maker sets a miniature midnight display in motion.",
++        "theme": "new_year",
++        "wow": 9,
++        "puzzle": 9,
++        "score": 9.0,
++        "chosen": true,
++        "note": "Fine mechanisms and small tools reward patient assembling and close looking."
++      },
++      {
++        "subject": "An artisan blows a glass ornament beside a furnace while shelves display delicate baubles, tools and curling ribbons.",
++        "theme": "christmas",
++        "wow": 9,
++        "puzzle": 9,
++        "score": 9.0,
++        "chosen": true,
++        "note": "Reflective ornaments and specialized tools make a visually intricate workshop."
++      },
++      {
++        "subject": "Travellers board a small steam train at a snowbound station as swirling steam mingles with falling flakes.",
++        "theme": "winter",
++        "wow": 8,
++        "puzzle": 9,
++        "score": 8.5,
++        "chosen": true,
++        "note": "Carriage windows, luggage, steam and snow-covered platform details keep the scene varied."
++      },
++      {
++        "subject": "Hikers study a frozen waterfall where blue ice curtains hang above a jumble of snowy boulders.",
++        "theme": "winter",
++        "wow": 9,
++        "puzzle": 8,
++        "score": 8.5,
++        "chosen": true,
++        "note": "Layered ice, rock shapes and tiny hikers give the dramatic scene strong puzzle variety."
++      },
++      {
++        "subject": "Harbor seals lounge on broken ice near a working fishing boat, coiled nets and a row of snow-dusted buoys.",
++        "theme": "winter",
++        "wow": 8,
++        "puzzle": 9,
++        "score": 8.5,
++        "chosen": true,
++        "note": "Animals, boat gear and broken ice provide varied shapes and appealing focal points."
++      },
++      {
++        "subject": "A bright red city tram rounds a snowy bend past bundled passengers, shop windows and decorated streetlamps.",
++        "theme": "winter",
++        "wow": 8,
++        "puzzle": 9,
++        "score": 8.5,
++        "chosen": true,
++        "note": "The tram anchors a busy composition of rails, passengers and detailed façades."
++      },
++      {
++        "subject": "Ice climbers pick their way through a blue ice grotto where icicles frame ropes, packs and crystalline ledges.",
++        "theme": "winter",
++        "wow": 9,
++        "puzzle": 8,
++        "score": 8.5,
++        "chosen": true,
++        "note": "Shimmering ice formations and small climbing details make a striking close puzzle."
++      },
++      {
++        "subject": "Residents gather around a glowing fir tree in a snowy town square decorated with lanterns, benches and ice sculptures.",
++        "theme": "new_year",
++        "wow": 8,
++        "puzzle": 9,
++        "score": 8.5,
++        "chosen": true,
++        "note": "The tree is surrounded by lively people, ornate ice and small festive details."
++      },
++      {
++        "subject": "A bell keeper winds the gears of an ornate town clock while bundled onlookers gather in the decorated courtyard below.",
++        "theme": "new_year",
++        "wow": 8,
++        "puzzle": 9,
++        "score": 8.5,
++        "chosen": true,
++        "note": "Intricate gears, stone carvings and clustered figures make a rewarding assembly."
++      },
++      {
++        "subject": "A procession carries glowing paper lanterns through a narrow snowy lane lined with balconies, baskets and evergreen garlands.",
++        "theme": "new_year",
++        "wow": 8,
++        "puzzle": 9,
++        "score": 8.5,
++        "chosen": true,
++        "note": "Lantern shapes and richly dressed façades create detail throughout the winding view."
++      },
++      {
++        "subject": "Small fishing boats drift through a harbour decorated with festive lights as crews wave from their brightly painted decks.",
++        "theme": "new_year",
++        "wow": 8,
++        "puzzle": 9,
++        "score": 8.5,
++        "chosen": true,
++        "note": "Rigging, reflections and boat details create a colourful, tightly packed puzzle."
++      },
++      {
++        "subject": "A midnight train eases through a snowy station as passengers wave from its glowing windows and porters carry parcels.",
++        "theme": "new_year",
++        "wow": 8,
++        "puzzle": 9,
++        "score": 8.5,
++        "chosen": true,
++        "note": "The long train, window vignettes and busy platform make plenty of distinct puzzle zones."
++      },
++      {
++        "subject": "Guests dance among citrus trees and potted herbs inside a glass greenhouse strung with tiny lights for midnight.",
++        "theme": "new_year",
++        "wow": 8,
++        "puzzle": 9,
++        "score": 8.5,
++        "chosen": true,
++        "note": "Glass panes, foliage, lights and moving figures offer intricate details everywhere."
++      },
++      {
++        "subject": "A river ferry carries bundled celebrants past decorated piers, moored boats and reflections from the town’s midnight lights.",
++        "theme": "new_year",
++        "wow": 8,
++        "puzzle": 9,
++        "score": 8.5,
++        "chosen": true,
++        "note": "The ferry deck and layered harbour reflections make the water scene richly detailed."
++      },
++      {
++        "subject": "Children arrange snow lanterns along a winding garden path while parents refill them and a curious rabbit watches nearby.",
++        "theme": "new_year",
++        "wow": 8,
++        "puzzle": 9,
++        "score": 8.5,
++        "chosen": true,
++        "note": "Glowing lanterns, footprints, garden details and the hidden rabbit invite exploration."
++      },
++      {
++        "subject": "A baker arranges tiny gingerbread cottages on a frost-edged windowsill beside icing bowls, sugared fruit and evergreen sprigs.",
++        "theme": "christmas",
++        "wow": 8,
++        "puzzle": 9,
++        "score": 8.5,
++        "chosen": true,
++        "note": "Each cottage has different icing details, with plenty of little baking props to find."
++      },
++      {
++        "subject": "Toymakers paint wooden animals and wind miniature trains at a crowded workshop bench under warm pendant lamps.",
++        "theme": "christmas",
++        "wow": 8,
++        "puzzle": 9,
++        "score": 8.5,
++        "chosen": true,
++        "note": "Tools, toys, paint pots and wood shavings make every area a discovery."
++      },
++      {
++        "subject": "A decorated street tram carries carolers past shopfronts with wreaths, glowing windows and snow-laden awnings.",
++        "theme": "christmas",
++        "wow": 8,
++        "puzzle": 9,
++        "score": 8.5,
++        "chosen": true,
++        "note": "The tram’s passengers and detailed façades make a colourful, tightly composed scene."
++      },
++      {
++        "subject": "A choir sings in a candlelit stone cloister where evergreen garlands wind around pillars and a cat naps near a music stand.",
++        "theme": "christmas",
++        "wow": 8,
++        "puzzle": 9,
++        "score": 8.5,
++        "chosen": true,
++        "note": "Repeating arches, garlands and a tucked-away cat offer detail across the frame."
++      },
++      {
++        "subject": "Skaters follow a lantern-lit trail across a small frozen pond as musicians play beside a decorated evergreen on the bank.",
++        "theme": "christmas",
++        "wow": 8,
++        "puzzle": 9,
++        "score": 8.5,
++        "chosen": false,
++        "note": "Skaters, lanterns, branches and looping skate marks make a lively composition."
++      },
++      {
++        "subject": "A fishing village prepares its boats for a snowy Christmas Eve with braided rope, evergreen bows and lanterns on every deck.",
++        "theme": "christmas",
++        "wow": 8,
++        "puzzle": 9,
++        "score": 8.5,
++        "chosen": false,
++        "note": "Ropes, rigging, boat decorations and harbour details make a dense puzzle scene."
++      },
++      {
++        "subject": "Gardeners arrange poinsettias and miniature firs inside a conservatory dressed with paper stars and tiny lanterns.",
++        "theme": "christmas",
++        "wow": 8,
++        "puzzle": 9,
++        "score": 8.5,
++        "chosen": false,
++        "note": "Dense foliage, glass framing and handmade decorations fill the whole view."
++      },
++      {
++        "subject": "A family reunites at a snowy station as a train arrives, with porters, scarves, parcels and wreaths brightening the platform.",
++        "theme": "christmas",
++        "wow": 8,
++        "puzzle": 9,
++        "score": 8.5,
++        "chosen": false,
++        "note": "The reunion sits within a busy scene of train details and winter travel objects."
++      },
++      {
++        "subject": "Gardeners tend winter greens inside a glass conservatory beaded with frost, among citrus pots and hanging tools.",
++        "theme": "winter",
++        "wow": 7,
++        "puzzle": 9,
++        "score": 8.0,
++        "chosen": false,
++        "note": "Frosted panes, leafy plants and gardening details create a rich patchwork."
++      },
++      {
++        "subject": "Skiers pause at a winding mountain pass marked by snow poles, wind-bent pines and a tiny trail shelter.",
++        "theme": "winter",
++        "wow": 8,
++        "puzzle": 8,
++        "score": 8.0,
++        "chosen": false,
++        "note": "S-curving tracks and clustered mountain details guide the eye across the frame."
++      },
++      {
++        "subject": "Canal keepers work a snow-lined lock while ducks weave between moored narrowboats and frosty ropes.",
++        "theme": "winter",
++        "wow": 7,
++        "puzzle": 9,
++        "score": 8.0,
++        "chosen": false,
++        "note": "Boats, lock mechanisms, ripples and duck trails break up the snowy scene."
++      },
++      {
++        "subject": "A bookseller clears snow from a tiny shopfront while a cat watches from a window crowded with plants and lamps.",
++        "theme": "winter",
++        "wow": 7,
++        "puzzle": 9,
++        "score": 8.0,
++        "chosen": false,
++        "note": "The inviting window, snowy steps and shopfront objects reward close inspection."
++      },
++      {
++        "subject": "Skiers glide beneath a chairlift crossing a densely forested slope dotted with trail markers and snow-laden branches.",
++        "theme": "winter",
++        "wow": 8,
++        "puzzle": 8,
++        "score": 8.0,
++        "chosen": false,
++        "note": "Lift cables, skiers and layered trees create movement without a blank expanse."
++      },
++      {
++        "subject": "An old watermill’s wooden wheel turns beside an icy raceway as a miller clears snow from the stone wall.",
++        "theme": "winter",
++        "wow": 8,
++        "puzzle": 8,
++        "score": 8.0,
++        "chosen": false,
++        "note": "The wheel’s spokes and the mill’s stone, timber and ice make crisp piece-rich patterns."
++      },
++      {
++        "subject": "Astronomers adjust a telescope on a snowy ridge beside instrument cases, wind screens and tiny red marker lights.",
++        "theme": "winter",
++        "wow": 8,
++        "puzzle": 8,
++        "score": 8.0,
++        "chosen": false,
++        "note": "Detailed equipment and textured snow keep the wintry night scene visually full."
++      },
++      {
++        "subject": "Children race sleds around a snow-covered playground filled with swings, ladders, mittened parents and tire tracks.",
++        "theme": "winter",
++        "wow": 7,
++        "puzzle": 9,
++        "score": 8.0,
++        "chosen": false,
++        "note": "Playground structures and overlapping tracks create lively, intricate patterns."
++      },
++      {
++        "subject": "A cosy sitting room prepares for midnight with a decorated fir, a tray of oranges and nuts, and slippers by the hearth.",
++        "theme": "new_year",
++        "wow": 7,
++        "puzzle": 9,
++        "score": 8.0,
++        "chosen": false,
++        "note": "Furniture, ornaments, hearth objects and patterned textiles fill the intimate scene."
++      },
++      {
++        "subject": "Neighbours on a crowded rooftop toast the new year among chimney pots, potted evergreens and strings of tiny lights.",
++        "theme": "new_year",
++        "wow": 7,
++        "puzzle": 9,
++        "score": 8.0,
++        "chosen": false,
++        "note": "Expressive figures and rooftop clutter keep the scene busy from edge to edge."
++      },
++      {
++        "subject": "Skaters circle an outdoor rink while a fiddler plays beside a warming brazier and spectators lace skates on benches.",
++        "theme": "new_year",
++        "wow": 7,
++        "puzzle": 9,
++        "score": 8.0,
++        "chosen": false,
++        "note": "Curving skate trails weave through a lively mix of people, props and winter gear."
++      },
++      {
++        "subject": "Friends celebrate in a late-night laundromat where spinning machines, hanging scarves and paper lanterns brighten the room.",
++        "theme": "new_year",
++        "wow": 7,
++        "puzzle": 9,
++        "score": 8.0,
++        "chosen": false,
++        "note": "Circular machine doors, laundry and party details make an unusual, texture-rich scene."
++      },
++      {
++        "subject": "A winter canal-side courtyard fills with neighbours, musicians and scattered confetti beneath balconies draped in evergreen garlands.",
++        "theme": "new_year",
++        "wow": 7,
++        "puzzle": 9,
++        "score": 8.0,
++        "chosen": false,
++        "note": "The architecture, decorations and small interactions make the scene dense and engaging."
++      },
++      {
++        "subject": "A village bell ringer pulls the ropes in a timber belfry while below, neighbours gather among snow-covered rooftops.",
++        "theme": "new_year",
++        "wow": 8,
++        "puzzle": 8,
++        "score": 8.0,
++        "chosen": false,
++        "note": "Timber beams, bells, ropes and the glimpse of rooftops create varied zones."
++      },
++      {
++        "subject": "Friends tend a rooftop garden at midnight, arranging winter herbs and lanterns beside birdhouses and snow-dusted planters.",
++        "theme": "new_year",
++        "wow": 7,
++        "puzzle": 9,
++        "score": 8.0,
++        "chosen": false,
++        "note": "Planters, tools, plants and rooftops ensure there is no empty patch."
++      },
++      {
++        "subject": "A baker pulls trays of braided pastries from the oven while early customers queue outside in the snowy dawn.",
++        "theme": "new_year",
++        "wow": 7,
++        "puzzle": 9,
++        "score": 8.0,
++        "chosen": false,
++        "note": "Warm baking details contrast with a lively, finely rendered snowy street beyond."
++      },
++      {
++        "subject": "A New Year choir rehearses in a tiled bathhouse courtyard, surrounded by folded towels, potted bamboo and steaming basins.",
++        "theme": "new_year",
++        "wow": 7,
++        "puzzle": 9,
++        "score": 8.0,
++        "chosen": false,
++        "note": "Tiles, basins, plants and the choir create an unusual, richly patterned gathering."
++      },
++      {
++        "subject": "A snowy chapel tucked among dark pines glows with candlelight as villagers approach along a path marked by lanterns.",
++        "theme": "christmas",
++        "wow": 8,
++        "puzzle": 8,
++        "score": 8.0,
++        "chosen": false,
++        "note": "The chapel, layered trees and lantern-lined path give the scene depth and texture."
++      },
++      {
++        "subject": "Reindeer nose through the snow in a dawn clearing scattered with pinecones, red berries and fallen branches.",
++        "theme": "christmas",
++        "wow": 8,
++        "puzzle": 8,
++        "score": 8.0,
++        "chosen": false,
++        "note": "Antlers, winter coats and small woodland details fill the clearing beyond the animals."
++      },
++      {
++        "subject": "A family prepares a festive supper in a tiled kitchen filled with steaming pots, herb bundles and a sleepy dog beneath the table.",
++        "theme": "christmas",
++        "wow": 7,
++        "puzzle": 9,
++        "score": 8.0,
++        "chosen": false,
++        "note": "Kitchen activity, patterned tiles and the hidden dog give the scene abundant detail."
++      },
++      {
++        "subject": "A horse-drawn sleigh carries wrapped parcels along a snowy woodland track as a robin perches on the driver’s lantern.",
++        "theme": "christmas",
++        "wow": 8,
++        "puzzle": 8,
++        "score": 8.0,
++        "chosen": false,
++        "note": "The sleigh, harness, parcels and woodland textures provide varied areas to assemble."
++      },
++      {
++        "subject": "A cook stirs a steaming Christmas pudding in a cosy kitchen crowded with copper pans, spice jars and holly sprigs.",
++        "theme": "christmas",
++        "wow": 7,
++        "puzzle": 9,
++        "score": 8.0,
++        "chosen": false,
++        "note": "Kitchen equipment, ingredients and festive greenery make a rich close-up."
++      },
++      {
++        "subject": "Apartment neighbours sing carols in a shared courtyard where balconies are decorated with wreaths, stockings and potted firs.",
++        "theme": "christmas",
++        "wow": 7,
++        "puzzle": 9,
++        "score": 8.0,
++        "chosen": false,
++        "note": "Each balcony offers different decorations, while the carolers animate the centre."
++      },
++      {
++        "subject": "A candlelit library reading corner is dressed for Christmas with a small fir, stacked books, knitted stockings and a curious cat.",
++        "theme": "christmas",
++        "wow": 7,
++        "puzzle": 9,
++        "score": 8.0,
++        "chosen": false,
++        "note": "Books, ornaments, furniture and the hidden cat make the cosy corner rewarding to assemble."
++      },
++      {
++        "subject": "A stable hand brushes a reindeer beside tack hooks, hay bales and a row of small sleigh bells ready for the evening journey.",
++        "theme": "christmas",
++        "wow": 8,
++        "puzzle": 8,
++        "score": 8.0,
++        "chosen": false,
++        "note": "The reindeer’s details pair well with textured hay, leather tack and bright bells."
++      },
++      {
++        "subject": "A village bakery opens on Christmas morning with braided loaves cooling inside and bundled neighbours gathering outside its frosted window.",
++        "theme": "christmas",
++        "wow": 7,
++        "puzzle": 9,
++        "score": 8.0,
++        "chosen": false,
++        "note": "The warm window display, frosted glass and bustling neighbours create a detailed contrast."
++      },
++      {
++        "subject": "Bundled walkers cross a snow-dusted stone bridge above a bubbling stream, beneath fir branches heavy with snow.",
++        "theme": "winter",
++        "wow": 7,
++        "puzzle": 8,
++        "score": 7.5,
++        "chosen": false,
++        "note": "Bridge stones, ripples, footprints and evergreen boughs offer varied textures throughout."
++      },
++      {
++        "subject": "Skaters circle a frozen pond where a child tends a tiny ice-fishing hole and ducks shelter among reeds.",
++        "theme": "winter",
++        "wow": 6,
++        "puzzle": 9,
++        "score": 7.5,
++        "chosen": false,
++        "note": "Interlaced skate marks, clothing and reed patterns make the ice lively."
++      },
++      {
++        "subject": "A caretaker sweeps fresh snow from a quiet monastery courtyard lined with lanterns, archways and potted evergreens.",
++        "theme": "winter",
++        "wow": 7,
++        "puzzle": 8,
++        "score": 7.5,
++        "chosen": false,
++        "note": "Repeating arches and lanterns contrast pleasingly with uneven snow and foliage."
++      },
++      {
++        "subject": "Beavers gather branches beside an icy creek while water slips around dark stones and snow-covered roots.",
++        "theme": "winter",
++        "wow": 7,
++        "puzzle": 8,
++        "score": 7.5,
++        "chosen": false,
++        "note": "Fur, sticks, water and ice provide satisfying changes in shape and texture."
++      },
++      {
++        "subject": "Neighbours build a crooked snowman on a busy apartment stoop crowded with boots, shovels and snow-dusted bicycles.",
++        "theme": "winter",
++        "wow": 6,
++        "puzzle": 9,
++        "score": 7.5,
++        "chosen": false,
++        "note": "The stoop is packed with small everyday objects, footprints and expressive details."
++      },
++      {
++        "subject": "Workers pick the last russet apples in a snow-covered orchard, stacking baskets beside carefully pruned trees.",
++        "theme": "winter",
++        "wow": 7,
++        "puzzle": 8,
++        "score": 7.5,
++        "chosen": false,
++        "note": "Basket patterns, branches, apples and snow create a balanced mix of detail."
++      },
++      {
++        "subject": "A snowshoe hare nibbles red berries beneath a dense arch of frost-coated shrubs.",
++        "theme": "winter",
++        "wow": 7,
++        "puzzle": 8,
++        "score": 7.5,
++        "chosen": false,
++        "note": "Fine twigs, berries and the hare’s patterned fur spread detail across the view."
++      },
++      {
++        "subject": "Visitors explore a snow-covered botanical garden gate decorated with winter berries, clipped hedges and icy ironwork.",
++        "theme": "winter",
++        "wow": 7,
++        "puzzle": 8,
++        "score": 7.5,
++        "chosen": false,
++        "note": "Ornamental metalwork, garden shapes and berry clusters provide all-over detail."
++      },
++      {
++        "subject": "A hillside inn hosts a midnight gathering on its terraced steps, with musicians, steaming mugs and snow-dusted pines.",
++        "theme": "new_year",
++        "wow": 7,
++        "puzzle": 8,
++        "score": 7.5,
++        "chosen": false,
++        "note": "Layered steps, guests and woodland details make the gathering easy to explore."
++      },
++      {
++        "subject": "Friends share a New Year breakfast of citrus, pastries and steaming tea at a crowded kitchen table as snow falls outside.",
++        "theme": "new_year",
++        "wow": 6,
++        "puzzle": 9,
++        "score": 7.5,
++        "chosen": false,
++        "note": "Food, crockery, hands and patterned linens create an inviting all-over arrangement."
++      },
++      {
++        "subject": "Friends gather around a small bonfire on a snowy shore, tending driftwood and sharing hot drinks among tide pools and fishing nets.",
++        "theme": "new_year",
++        "wow": 7,
++        "puzzle": 8,
++        "score": 7.5,
++        "chosen": false,
++        "note": "The shoreline’s nets, stones, people and firelight keep the composition varied."
++      },
++      {
++        "subject": "Workers bundle fresh fir trees at a snowy forest edge while a small handcart carries wreaths and pinecones toward the road.",
++        "theme": "christmas",
++        "wow": 7,
++        "puzzle": 8,
++        "score": 7.5,
++        "chosen": false,
++        "note": "Branches, tied bundles and forest-floor details create an engaging natural texture."
++      },
++      {
++        "subject": "Friends wrap gifts around a low table crowded with ribbons, dried orange slices, pine sprigs and half-finished bows.",
++        "theme": "christmas",
++        "wow": 6,
++        "puzzle": 9,
++        "score": 7.5,
++        "chosen": false,
++        "note": "Patterns of paper and ribbon mix with tiny decorations and hands at work."
++      },
++      {
++        "subject": "Woodland birds gather at a festive seed garland while a squirrel tries to carry off a pinecone beneath snowy branches.",
++        "theme": "christmas",
++        "wow": 7,
++        "puzzle": 8,
++        "score": 7.5,
++        "chosen": false,
++        "note": "Feathers, seed shapes and frosted twigs offer fine details in every corner."
++      },
++      {
++        "subject": "A small stable glows with lantern light as visitors bring straw, apples and blankets to the animals on Christmas Eve.",
++        "theme": "christmas",
++        "wow": 7,
++        "puzzle": 8,
++        "score": 7.5,
++        "chosen": false,
++        "note": "Beams, hay, animals and visitors give the warm scene plenty of tactile detail."
++      },
++      {
++        "subject": "A dog pulls a little sled of gifts through a snowy courtyard as children hurry after it past stacked logs and lanterns.",
++        "theme": "christmas",
++        "wow": 7,
++        "puzzle": 8,
++        "score": 7.5,
++        "chosen": false,
++        "note": "The action, scattered footprints and courtyard objects keep the scene lively."
++      },
++      {
++        "subject": "Chickadees, finches and a squirrel crowd several seed feeders strung between snowy pines.",
++        "theme": "winter",
++        "wow": 6,
++        "puzzle": 8,
++        "score": 7.0,
++        "chosen": false,
++        "note": "Bird plumage, feeder shapes and layered pine needles fill every corner."
++      },
++      {
++        "subject": "A flock of woolly sheep noses through snow in a stone-walled field as a shepherd opens a wooden gate.",
++        "theme": "winter",
++        "wow": 6,
++        "puzzle": 8,
++        "score": 7.0,
++        "chosen": false,
++        "note": "Curly fleece, stonework and scattered grasses make the frame pleasantly intricate."
++      },
++      {
++        "subject": "Pigeons flutter around a rooftop loft as its keeper scatters grain among snow-covered vents and weather vanes.",
++        "theme": "winter",
++        "wow": 6,
++        "puzzle": 8,
++        "score": 7.0,
++        "chosen": false,
++        "note": "Feathers, roof tiles and rooftop fixtures create a dense, satisfying composition."
++      }
++    ]
++  },
++  "per_image": [
++    {
++      "id": "new_year_families_watch_01",
++      "quality": "high",
++      "score": 9,
++      "reasons": [
++        "Rich detail throughout the snowy village, riverbank, boats, reeds, lanterns, and fireworks",
++        "Strong cold-blue palette with vivid reflected color",
++        "Families and winter river celebration clearly match the requested subject",
++        "Portrait composition works well for a puzzle"
++      ],
++      "cost_usd": 0.0412,
++      "warmth": -0.155,
++      "style": "photo",
++      "palette": "cold_blue"
++    },
++    {
++      "id": "christmas_artisan_blows_01",
++      "quality": "high",
++      "score": 10,
++      "reasons": [
++        "Rich fine detail throughout the workshop",
++        "Clear glassblowing action beside a glowing furnace",
++        "Shelves, tools, baubles, and curling ribbons match the subject",
++        "Warm palette and painterly rendering are strong"
++      ],
++      "cost_usd": 0.0412,
++      "warmth": 0.345,
++      "style": "painterly",
++      "palette": "warm"
++    },
++    {
++      "id": "winter_travellers_board_01",
++      "quality": "high",
++      "score": 9,
++      "reasons": [
++        "Dense detail across the station, passengers, train, and snowy scenery",
++        "Clear depiction of travellers boarding a steam train in a snowstorm",
++        "Moody night palette with warm lantern and window lights",
++        "Painterly watercolor-like texture throughout"
++      ],
++      "cost_usd": 0.0412,
++      "warmth": -0.117,
++      "style": "watercolor",
++      "palette": "night"
++    },
++    {
++      "id": "winter_hikers_study_01",
++      "quality": "high",
++      "score": 9,
++      "reasons": [
++        "Rich detail across ice, snow, hikers, and woodland",
++        "Strong vintage book illustration style",
++        "Subject and snowy palette match the request"
++      ],
++      "cost_usd": 0.0412,
++      "warmth": -0.02,
++      "style": "vintage_book",
++      "palette": "snow_white"
++    },
++    {
++      "id": "winter_harbor_seals_01",
++      "quality": "high",
++      "score": 9,
++      "reasons": [
++        "Rich detail throughout the harbor, boat, nets, buoys, ice, and seals",
++        "Warm palette and woodblock-like linework suit the requested style",
++        "Portrait composition is well suited to a jigsaw puzzle"
++      ],
++      "cost_usd": 0.0412,
++      "warmth": 0.23,
++      "style": "ukiyoe",
++      "palette": "warm"
++    },
++    {
++      "id": "winter_climbers_pick_01",
++      "quality": "high",
++      "score": 9,
++      "reasons": [
++        "Dense crystalline detail throughout the scene",
++        "Strong stained-glass outlines and pane-like facets",
++        "Pastel ice palette with clear climbers, ropes, and gear",
++        "Portrait composition suits a puzzle"
++      ],
++      "cost_usd": 0.0412,
++      "warmth": -0.145,
++      "style": "stained_glass",
++      "palette": "pastel"
++    },
++    {
++      "id": "new_year_residents_gather_01",
++      "quality": "high",
++      "score": 8,
++      "reasons": [
++        "Richly detailed festive square with a glowing tree, lanterns, benches, and ice sculptures",
++        "Warm lights contrast beautifully with the snowy scene",
++        "Some detail is softened by heavy fog in the upper background"
++      ],
++      "cost_usd": 0.0412,
++      "warmth": 0.222,
++      "style": "photo",
++      "palette": "warm"
++    },
++    {
++      "id": "new_year_bell_keeper_01",
++      "quality": "high",
++      "score": 9,
++      "reasons": [
++        "Rich detail in clockwork, bells, architecture, and bundled crowd",
++        "Strong match to the snowy courtyard scene",
++        "Photorealistic appearance and portrait composition",
++        "Snowy areas are broad but retain visible texture"
++      ],
++      "cost_usd": 0.0412,
++      "warmth": -0.007,
++      "style": "photo",
++      "palette": "snow_white"
++    },
++    {
++      "id": "new_year_procession_carrie_01",
++      "quality": "high",
++      "score": 9,
++      "reasons": [
++        "Rich detail across the procession, buildings, garlands, baskets, and snow",
++        "Glowing lanterns create strong focal points and color contrast",
++        "Portrait composition closely matches the requested scene",
++        "Painterly treatment and cold blue palette are prominent"
++      ],
++      "cost_usd": 0.0412,
++      "warmth": -0.083,
++      "style": "painterly",
++      "palette": "cold_blue"
++    },
++    {
++      "id": "new_year_small_fishing_01",
++      "quality": "high",
++      "score": 9,
++      "reasons": [
++        "Rich detail throughout boats, harbor, crowds, and flowers",
++        "Festive scene closely matches the requested subject",
++        "Warm colors and watercolor-like texture suit the brief",
++        "Some sky and water areas are open but remain textured"
++      ],
++      "cost_usd": 0.0412,
++      "warmth": 0.239,
++      "style": "watercolor",
++      "palette": "warm"
++    },
++    {
++      "id": "new_year_midnight_train_01",
++      "quality": "high",
++      "score": 9,
++      "reasons": [
++        "Rich detail throughout the train, station, passengers, parcels, and snowy village",
++        "Clearly depicts passengers waving from glowing windows and porters carrying luggage",
++        "Pastel colors and nostalgic vintage book illustration style",
++        "Snow and night sky are textured rather than empty"
++      ],
++      "cost_usd": 0.0412,
++      "warmth": 0.077,
++      "style": "vintage_book",
++      "palette": "pastel"
++    },
++    {
++      "id": "new_year_guests_dance_01",
++      "quality": "high",
++      "score": 9,
++      "reasons": [
++        "Rich detail across foliage, patterned garments, lanterns, and greenhouse structure",
++        "Clear midnight atmosphere with a cohesive blue-violet palette",
++        "Guests dance among citrus trees and abundant potted plants",
++        "Woodblock-inspired linework and print texture suit the requested style"
++      ],
++      "cost_usd": 0.0412,
++      "warmth": -0.087,
++      "style": "ukiyoe",
++      "palette": "night"
++    },
++    {
++      "id": "new_year_river_ferry_01",
++      "quality": "high",
++      "score": 9,
++      "reasons": [
++        "Dense folk-art ornament and fine detail throughout",
++        "Bundled celebrants ride a decorated river ferry past boats and piers",
++        "Warm lights shimmer in richly textured river reflections",
++        "Broad snowy sky is less detailed than the rest"
++      ],
++      "cost_usd": 0.0412,
++      "warmth": 0.312,
++      "style": "folk",
++      "palette": "warm"
++    },
++    {
++      "id": "new_year_children_arrange_01",
++      "quality": "high",
++      "score": 9,
++      "reasons": [
++        "Rich stained-glass-like details throughout",
++        "Winding lantern-lined path makes a strong puzzle composition",
++        "Cold blue palette with warm lantern accents",
++        "Children, parents, and rabbit closely match the requested scene"
++      ],
++      "cost_usd": 0.0412,
++      "warmth": -0.131,
++      "style": "stained_glass",
++      "palette": "cold_blue"
++    },
++    {
++      "id": "christmas_toymakers_paint_01",
++      "quality": "high",
++      "score": 9,
++      "reasons": [
++        "Crowded workshop packed with finely detailed toys, tools, and miniature trains",
++        "Warm pendant lighting creates a rich, inviting palette",
++        "Portrait composition is filled with varied textures and small details",
++        "Photorealistic look strongly suits the requested style"
++      ],
++      "cost_usd": 0.0412,
++      "warmth": 0.255,
++      "style": "photo",
++      "palette": "warm"
++    },
++    {
++      "id": "christmas_decorated_street_01",
++      "quality": "high",
++      "score": 9,
++      "reasons": [
++        "Rich detail across the scene with snow, garlands, shop windows, cobblestones, and tram decorations.",
++        "Strong painterly treatment and atmospheric nighttime palette.",
++        "Carolers ride a decorated street tram past festive shopfronts.",
++        "Clouds and reflections keep the open areas visually textured."
++      ],
++      "cost_usd": 0.0412,
++      "warmth": -0.027,
++      "style": "painterly",
++      "palette": "night"
++    },
++    {
++      "id": "christmas_choir_sings_01",
++      "quality": "high",
++      "score": 9,
++      "reasons": [
++        "Rich detail across the stone arches, snowy greenery, robes, and choir",
++        "Candlelit winter cloister scene closely matches the requested subject",
++        "Watercolor textures and snow-white palette are well represented",
++        "Some pale robes and snowy areas are visually broad but still textured"
++      ],
++      "cost_usd": 0.0412,
++      "warmth": 0.004,
++      "style": "watercolor",
++      "palette": "snow_white"
++    }
++  ],
++  "rejected_items": [
++    {
++      "id": "winter_city_tram_01",
++      "qc": {
++        "score": 9,
++        "reasons": [
++          "batch too warm — diversity backstop"
++        ]
++      }
++    },
++    {
++      "id": "new_year_clockwork_toys_01",
++      "qc": {
++        "score": 9,
++        "reasons": [
++          "batch too warm — diversity backstop"
++        ]
++      }
++    },
++    {
++      "id": "christmas_baker_arranges_01",
++      "qc": {
++        "score": 9,
++        "reasons": [
++          "batch too warm — diversity backstop"
++        ]
++      }
++    }
++  ]
++}
+\ No newline at end of file
+diff --git a/site/catalog.json b/site/catalog.json
+index 993ff66..3920bef 100644
+--- a/site/catalog.json
++++ b/site/catalog.json
+@@ -1,7 +1,7 @@
+ {
+   "schema": "snappuzzle.catalog/1",
+   "base_url": "https://nicolaisova97.github.io/puzzle-content/",
+-  "count": 5,
++  "count": 22,
+   "items": [
+     {
+       "id": "seasonal_snowy_forest_at_dusk_deep_blue_shadows__high",
+@@ -188,6 +188,645 @@
+       "theme": "new_year",
+       "availableFrom": "2026-12-15",
+       "availableTo": "2027-01-10"
++    },
++    {
++      "id": "new_year_families_watch_01",
++      "category": "Сезонное",
++      "title": {
++        "ru": "Зимний фейерверк",
++        "en": "Winter Fireworks"
++      },
++      "tags": [
++        "winter",
++        "fireworks",
++        "river",
++        "family",
++        "snow",
++        "lanterns",
++        "boats",
++        "reflections"
++      ],
++      "difficulty": "medium",
++      "price": 0,
++      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
++      "license": "AI-generated (OpenAI)",
++      "flags": {
++        "isNew": true,
++        "isRare": false,
++        "isPro": false
++      },
++      "files": {
++        "full": "images/new_year_families_watch_01.webp",
++        "thumb": "previews/new_year_families_watch_01.webp"
++      },
++      "style": "photo",
++      "palette": "cold_blue",
++      "time_of_day": "morning",
++      "quality": "high",
++      "warmth": -0.155,
++      "theme": "new_year",
++      "availableFrom": "2026-12-15",
++      "availableTo": "2027-01-10"
++    },
++    {
++      "id": "christmas_artisan_blows_01",
++      "category": "Сезонное",
++      "title": {
++        "ru": "Мастер стеклодув",
++        "en": "Glassblower's Shop"
++      },
++      "tags": [
++        "glassblowing",
++        "artisan",
++        "ornaments",
++        "furnace",
++        "workshop",
++        "ribbons",
++        "warm"
++      ],
++      "difficulty": "medium",
++      "price": 0,
++      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
++      "license": "AI-generated (OpenAI)",
++      "flags": {
++        "isNew": true,
++        "isRare": false,
++        "isPro": false
++      },
++      "files": {
++        "full": "images/christmas_artisan_blows_01.webp",
++        "thumb": "previews/christmas_artisan_blows_01.webp"
++      },
++      "style": "painterly",
++      "palette": "warm",
++      "time_of_day": "night",
++      "quality": "high",
++      "warmth": 0.345,
++      "theme": "christmas",
++      "availableFrom": "2026-12-10",
++      "availableTo": "2026-12-31"
++    },
++    {
++      "id": "winter_travellers_board_01",
++      "category": "Сезонное",
++      "title": {
++        "ru": "Зимняя посадка",
++        "en": "Snowbound Boarding"
++      },
++      "tags": [
++        "steam train",
++        "snowfall",
++        "station",
++        "travellers",
++        "winter",
++        "night",
++        "watercolor"
++      ],
++      "difficulty": "medium",
++      "price": 0,
++      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
++      "license": "AI-generated (OpenAI)",
++      "flags": {
++        "isNew": true,
++        "isRare": false,
++        "isPro": false
++      },
++      "files": {
++        "full": "images/winter_travellers_board_01.webp",
++        "thumb": "previews/winter_travellers_board_01.webp"
++      },
++      "style": "watercolor",
++      "palette": "night",
++      "time_of_day": "fog",
++      "quality": "high",
++      "warmth": -0.117,
++      "theme": "winter"
++    },
++    {
++      "id": "winter_hikers_study_01",
++      "category": "Сезонное",
++      "title": {
++        "ru": "Ледяной водопад",
++        "en": "Frozen Falls"
++      },
++      "tags": [
++        "winter",
++        "waterfall",
++        "ice",
++        "hikers",
++        "snow",
++        "forest",
++        "boulders"
++      ],
++      "difficulty": "medium",
++      "price": 0,
++      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
++      "license": "AI-generated (OpenAI)",
++      "flags": {
++        "isNew": true,
++        "isRare": false,
++        "isPro": false
++      },
++      "files": {
++        "full": "images/winter_hikers_study_01.webp",
++        "thumb": "previews/winter_hikers_study_01.webp"
++      },
++      "style": "vintage_book",
++      "palette": "snow_white",
++      "time_of_day": "snow",
++      "quality": "high",
++      "warmth": -0.02,
++      "theme": "winter"
++    },
++    {
++      "id": "winter_harbor_seals_01",
++      "category": "Сезонное",
++      "title": {
++        "ru": "Тюлени у причала",
++        "en": "Seals by the Harbor"
++      },
++      "tags": [
++        "harbor",
++        "seals",
++        "fishing boat",
++        "broken ice",
++        "nets",
++        "buoys",
++        "woodblock"
++      ],
++      "difficulty": "medium",
++      "price": 0,
++      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
++      "license": "AI-generated (OpenAI)",
++      "flags": {
++        "isNew": true,
++        "isRare": false,
++        "isPro": false
++      },
++      "files": {
++        "full": "images/winter_harbor_seals_01.webp",
++        "thumb": "previews/winter_harbor_seals_01.webp"
++      },
++      "style": "ukiyoe",
++      "palette": "warm",
++      "time_of_day": "morning",
++      "quality": "high",
++      "warmth": 0.23,
++      "theme": "winter"
++    },
++    {
++      "id": "winter_climbers_pick_01",
++      "category": "Сезонное",
++      "title": {
++        "ru": "Ледяной грот",
++        "en": "Grotto Climbers"
++      },
++      "tags": [
++        "ice",
++        "climbers",
++        "grotto",
++        "stained-glass",
++        "pastel",
++        "mountaineering",
++        "crystals"
++      ],
++      "difficulty": "medium",
++      "price": 0,
++      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
++      "license": "AI-generated (OpenAI)",
++      "flags": {
++        "isNew": true,
++        "isRare": false,
++        "isPro": false
++      },
++      "files": {
++        "full": "images/winter_climbers_pick_01.webp",
++        "thumb": "previews/winter_climbers_pick_01.webp"
++      },
++      "style": "stained_glass",
++      "palette": "pastel",
++      "time_of_day": "night",
++      "quality": "high",
++      "warmth": -0.145,
++      "theme": "winter"
++    },
++    {
++      "id": "new_year_residents_gather_01",
++      "category": "Сезонное",
++      "title": {
++        "ru": "Зимняя площадь",
++        "en": "Winter Square"
++      },
++      "tags": [
++        "winter",
++        "christmas",
++        "town square",
++        "fir tree",
++        "lanterns",
++        "snow",
++        "ice sculptures"
++      ],
++      "difficulty": "medium",
++      "price": 0,
++      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
++      "license": "AI-generated (OpenAI)",
++      "flags": {
++        "isNew": true,
++        "isRare": false,
++        "isPro": false
++      },
++      "files": {
++        "full": "images/new_year_residents_gather_01.webp",
++        "thumb": "previews/new_year_residents_gather_01.webp"
++      },
++      "style": "photo",
++      "palette": "warm",
++      "time_of_day": "fog",
++      "quality": "high",
++      "warmth": 0.222,
++      "theme": "new_year",
++      "availableFrom": "2026-12-15",
++      "availableTo": "2027-01-10"
++    },
++    {
++      "id": "new_year_bell_keeper_01",
++      "category": "Сезонное",
++      "title": {
++        "ru": "Хранитель часов",
++        "en": "Winter Clockkeeper"
++      },
++      "tags": [
++        "clockkeeper",
++        "clockwork",
++        "bells",
++        "snow",
++        "courtyard",
++        "winter",
++        "crowd"
++      ],
++      "difficulty": "medium",
++      "price": 0,
++      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
++      "license": "AI-generated (OpenAI)",
++      "flags": {
++        "isNew": true,
++        "isRare": false,
++        "isPro": false
++      },
++      "files": {
++        "full": "images/new_year_bell_keeper_01.webp",
++        "thumb": "previews/new_year_bell_keeper_01.webp"
++      },
++      "style": "photo",
++      "palette": "snow_white",
++      "time_of_day": "snow",
++      "quality": "high",
++      "warmth": -0.007,
++      "theme": "new_year",
++      "availableFrom": "2026-12-15",
++      "availableTo": "2027-01-10"
++    },
++    {
++      "id": "new_year_procession_carrie_01",
++      "category": "Сезонное",
++      "title": {
++        "ru": "Фонарный путь",
++        "en": "Lantern Procession"
++      },
++      "tags": [
++        "winter",
++        "lanterns",
++        "snow",
++        "procession",
++        "village",
++        "evergreen",
++        "painterly"
++      ],
++      "difficulty": "medium",
++      "price": 0,
++      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
++      "license": "AI-generated (OpenAI)",
++      "flags": {
++        "isNew": true,
++        "isRare": false,
++        "isPro": false
++      },
++      "files": {
++        "full": "images/new_year_procession_carrie_01.webp",
++        "thumb": "previews/new_year_procession_carrie_01.webp"
++      },
++      "style": "painterly",
++      "palette": "cold_blue",
++      "time_of_day": "morning",
++      "quality": "high",
++      "warmth": -0.083,
++      "theme": "new_year",
++      "availableFrom": "2026-12-15",
++      "availableTo": "2027-01-10"
++    },
++    {
++      "id": "new_year_small_fishing_01",
++      "category": "Сезонное",
++      "title": {
++        "ru": "Праздник в гавани",
++        "en": "Harbor Festival"
++      },
++      "tags": [
++        "harbor",
++        "fishing boats",
++        "festive lights",
++        "watercolor",
++        "coastal village",
++        "celebration",
++        "warm colors"
++      ],
++      "difficulty": "medium",
++      "price": 0,
++      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
++      "license": "AI-generated (OpenAI)",
++      "flags": {
++        "isNew": true,
++        "isRare": false,
++        "isPro": false
++      },
++      "files": {
++        "full": "images/new_year_small_fishing_01.webp",
++        "thumb": "previews/new_year_small_fishing_01.webp"
++      },
++      "style": "watercolor",
++      "palette": "warm",
++      "time_of_day": "day",
++      "quality": "high",
++      "warmth": 0.239,
++      "theme": "new_year",
++      "availableFrom": "2026-12-15",
++      "availableTo": "2027-01-10"
++    },
++    {
++      "id": "new_year_midnight_train_01",
++      "category": "Сезонное",
++      "title": {
++        "ru": "Полночный поезд",
++        "en": "Midnight Train"
++      },
++      "tags": [
++        "train",
++        "snow",
++        "station",
++        "passengers",
++        "porters",
++        "winter",
++        "vintage"
++      ],
++      "difficulty": "medium",
++      "price": 0,
++      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
++      "license": "AI-generated (OpenAI)",
++      "flags": {
++        "isNew": true,
++        "isRare": false,
++        "isPro": false
++      },
++      "files": {
++        "full": "images/new_year_midnight_train_01.webp",
++        "thumb": "previews/new_year_midnight_train_01.webp"
++      },
++      "style": "vintage_book",
++      "palette": "pastel",
++      "time_of_day": "night",
++      "quality": "high",
++      "warmth": 0.077,
++      "theme": "new_year",
++      "availableFrom": "2026-12-15",
++      "availableTo": "2027-01-10"
++    },
++    {
++      "id": "new_year_guests_dance_01",
++      "category": "Сезонное",
++      "title": {
++        "ru": "Танец в оранжерее",
++        "en": "Midnight Greenhouse"
++      },
++      "tags": [
++        "greenhouse",
++        "midnight",
++        "dancing",
++        "citrus",
++        "lanterns",
++        "woodblock",
++        "flowers"
++      ],
++      "difficulty": "medium",
++      "price": 0,
++      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
++      "license": "AI-generated (OpenAI)",
++      "flags": {
++        "isNew": true,
++        "isRare": false,
++        "isPro": false
++      },
++      "files": {
++        "full": "images/new_year_guests_dance_01.webp",
++        "thumb": "previews/new_year_guests_dance_01.webp"
++      },
++      "style": "ukiyoe",
++      "palette": "night",
++      "time_of_day": "fog",
++      "quality": "high",
++      "warmth": -0.087,
++      "theme": "new_year",
++      "availableFrom": "2026-12-15",
++      "availableTo": "2027-01-10"
++    },
++    {
++      "id": "new_year_river_ferry_01",
++      "category": "Сезонное",
++      "title": {
++        "ru": "Праздник на реке",
++        "en": "Midnight River Ferry"
++      },
++      "tags": [
++        "folkart",
++        "ferry",
++        "river",
++        "celebration",
++        "winter",
++        "lanterns",
++        "reflections"
++      ],
++      "difficulty": "medium",
++      "price": 0,
++      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
++      "license": "AI-generated (OpenAI)",
++      "flags": {
++        "isNew": true,
++        "isRare": false,
++        "isPro": false
++      },
++      "files": {
++        "full": "images/new_year_river_ferry_01.webp",
++        "thumb": "previews/new_year_river_ferry_01.webp"
++      },
++      "style": "folk",
++      "palette": "warm",
++      "time_of_day": "snow",
++      "quality": "high",
++      "warmth": 0.312,
++      "theme": "new_year",
++      "availableFrom": "2026-12-15",
++      "availableTo": "2027-01-10"
++    },
++    {
++      "id": "new_year_children_arrange_01",
++      "category": "Сезонное",
++      "title": {
++        "ru": "Снежные фонари",
++        "en": "Snow Lantern Path"
++      },
++      "tags": [
++        "winter",
++        "lanterns",
++        "children",
++        "rabbit",
++        "garden",
++        "snow",
++        "stainedglass"
++      ],
++      "difficulty": "medium",
++      "price": 0,
++      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
++      "license": "AI-generated (OpenAI)",
++      "flags": {
++        "isNew": true,
++        "isRare": false,
++        "isPro": false
++      },
++      "files": {
++        "full": "images/new_year_children_arrange_01.webp",
++        "thumb": "previews/new_year_children_arrange_01.webp"
++      },
++      "style": "stained_glass",
++      "palette": "cold_blue",
++      "time_of_day": "morning",
++      "quality": "high",
++      "warmth": -0.131,
++      "theme": "new_year",
++      "availableFrom": "2026-12-15",
++      "availableTo": "2027-01-10"
++    },
++    {
++      "id": "christmas_toymakers_paint_01",
++      "category": "Сезонное",
++      "title": {
++        "ru": "Мастерская игрушек",
++        "en": "Toymakers' Workshop"
++      },
++      "tags": [
++        "toymakers",
++        "wooden-toys",
++        "miniature-train",
++        "workshop",
++        "craftsmanship",
++        "warm-light",
++        "hand-painted"
++      ],
++      "difficulty": "medium",
++      "price": 0,
++      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
++      "license": "AI-generated (OpenAI)",
++      "flags": {
++        "isNew": true,
++        "isRare": false,
++        "isPro": false
++      },
++      "files": {
++        "full": "images/christmas_toymakers_paint_01.webp",
++        "thumb": "previews/christmas_toymakers_paint_01.webp"
++      },
++      "style": "photo",
++      "palette": "warm",
++      "time_of_day": "night",
++      "quality": "high",
++      "warmth": 0.255,
++      "theme": "christmas",
++      "availableFrom": "2026-12-10",
++      "availableTo": "2026-12-31"
++    },
++    {
++      "id": "christmas_decorated_street_01",
++      "category": "Сезонное",
++      "title": {
++        "ru": "Рождественский трамвай",
++        "en": "Christmas Tram"
++      },
++      "tags": [
++        "tram",
++        "carolers",
++        "winter",
++        "christmas",
++        "snow",
++        "shopfronts",
++        "night"
++      ],
++      "difficulty": "medium",
++      "price": 0,
++      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
++      "license": "AI-generated (OpenAI)",
++      "flags": {
++        "isNew": true,
++        "isRare": false,
++        "isPro": false
++      },
++      "files": {
++        "full": "images/christmas_decorated_street_01.webp",
++        "thumb": "previews/christmas_decorated_street_01.webp"
++      },
++      "style": "painterly",
++      "palette": "night",
++      "time_of_day": "fog",
++      "quality": "high",
++      "warmth": -0.027,
++      "theme": "christmas",
++      "availableFrom": "2026-12-10",
++      "availableTo": "2026-12-31"
++    },
++    {
++      "id": "christmas_choir_sings_01",
++      "category": "Сезонное",
++      "title": {
++        "ru": "Хор в снежной обители",
++        "en": "Cloister Carolers"
++      },
++      "tags": [
++        "choir",
++        "cloister",
++        "watercolor",
++        "snow",
++        "candlelight",
++        "evergreen",
++        "cat"
++      ],
++      "difficulty": "medium",
++      "price": 0,
++      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
++      "license": "AI-generated (OpenAI)",
++      "flags": {
++        "isNew": true,
++        "isRare": false,
++        "isPro": false
++      },
++      "files": {
++        "full": "images/christmas_choir_sings_01.webp",
++        "thumb": "previews/christmas_choir_sings_01.webp"
++      },
++      "style": "watercolor",
++      "palette": "snow_white",
++      "time_of_day": "snow",
++      "quality": "high",
++      "warmth": 0.004,
++      "theme": "christmas",
++      "availableFrom": "2026-12-10",
++      "availableTo": "2026-12-31"
+     }
+   ]
+ }
+\ No newline at end of file
+diff --git a/site/images/christmas_artisan_blows_01.webp b/site/images/christmas_artisan_blows_01.webp
+new file mode 100644
+index 0000000..3bd6626
+Binary files /dev/null and b/site/images/christmas_artisan_blows_01.webp differ
+diff --git a/site/images/christmas_baker_arranges_01.webp b/site/images/christmas_baker_arranges_01.webp
+new file mode 100644
+index 0000000..a0298b9
+Binary files /dev/null and b/site/images/christmas_baker_arranges_01.webp differ
+diff --git a/site/images/christmas_choir_sings_01.webp b/site/images/christmas_choir_sings_01.webp
+new file mode 100644
+index 0000000..4d6cec5
+Binary files /dev/null and b/site/images/christmas_choir_sings_01.webp differ
+diff --git a/site/images/christmas_decorated_street_01.webp b/site/images/christmas_decorated_street_01.webp
+new file mode 100644
+index 0000000..c675f6b
+Binary files /dev/null and b/site/images/christmas_decorated_street_01.webp differ
+diff --git a/site/images/christmas_toymakers_paint_01.webp b/site/images/christmas_toymakers_paint_01.webp
+new file mode 100644
+index 0000000..f4f85a1
+Binary files /dev/null and b/site/images/christmas_toymakers_paint_01.webp differ
+diff --git a/site/images/new_year_bell_keeper_01.webp b/site/images/new_year_bell_keeper_01.webp
+new file mode 100644
+index 0000000..ce38a0e
+Binary files /dev/null and b/site/images/new_year_bell_keeper_01.webp differ
+diff --git a/site/images/new_year_children_arrange_01.webp b/site/images/new_year_children_arrange_01.webp
+new file mode 100644
+index 0000000..58d1bc2
+Binary files /dev/null and b/site/images/new_year_children_arrange_01.webp differ
+diff --git a/site/images/new_year_clockwork_toys_01.webp b/site/images/new_year_clockwork_toys_01.webp
+new file mode 100644
+index 0000000..edc6c42
+Binary files /dev/null and b/site/images/new_year_clockwork_toys_01.webp differ
+diff --git a/site/images/new_year_families_watch_01.webp b/site/images/new_year_families_watch_01.webp
+new file mode 100644
+index 0000000..638ae7d
+Binary files /dev/null and b/site/images/new_year_families_watch_01.webp differ
+diff --git a/site/images/new_year_guests_dance_01.webp b/site/images/new_year_guests_dance_01.webp
+new file mode 100644
+index 0000000..4ef3b12
+Binary files /dev/null and b/site/images/new_year_guests_dance_01.webp differ
+diff --git a/site/images/new_year_midnight_train_01.webp b/site/images/new_year_midnight_train_01.webp
+new file mode 100644
+index 0000000..400e0a7
+Binary files /dev/null and b/site/images/new_year_midnight_train_01.webp differ
+diff --git a/site/images/new_year_procession_carrie_01.webp b/site/images/new_year_procession_carrie_01.webp
+new file mode 100644
+index 0000000..c925399
+Binary files /dev/null and b/site/images/new_year_procession_carrie_01.webp differ
+diff --git a/site/images/new_year_residents_gather_01.webp b/site/images/new_year_residents_gather_01.webp
+new file mode 100644
+index 0000000..77d8ba7
+Binary files /dev/null and b/site/images/new_year_residents_gather_01.webp differ
+diff --git a/site/images/new_year_river_ferry_01.webp b/site/images/new_year_river_ferry_01.webp
+new file mode 100644
+index 0000000..44d6802
+Binary files /dev/null and b/site/images/new_year_river_ferry_01.webp differ
+diff --git a/site/images/new_year_small_fishing_01.webp b/site/images/new_year_small_fishing_01.webp
+new file mode 100644
+index 0000000..f709218
+Binary files /dev/null and b/site/images/new_year_small_fishing_01.webp differ
+diff --git a/site/images/winter_city_tram_01.webp b/site/images/winter_city_tram_01.webp
+new file mode 100644
+index 0000000..d50a55e
+Binary files /dev/null and b/site/images/winter_city_tram_01.webp differ
+diff --git a/site/images/winter_climbers_pick_01.webp b/site/images/winter_climbers_pick_01.webp
+new file mode 100644
+index 0000000..5157300
+Binary files /dev/null and b/site/images/winter_climbers_pick_01.webp differ
+diff --git a/site/images/winter_harbor_seals_01.webp b/site/images/winter_harbor_seals_01.webp
+new file mode 100644
+index 0000000..93657cb
+Binary files /dev/null and b/site/images/winter_harbor_seals_01.webp differ
+diff --git a/site/images/winter_hikers_study_01.webp b/site/images/winter_hikers_study_01.webp
+new file mode 100644
+index 0000000..b18a0ff
+Binary files /dev/null and b/site/images/winter_hikers_study_01.webp differ
+diff --git a/site/images/winter_travellers_board_01.webp b/site/images/winter_travellers_board_01.webp
+new file mode 100644
+index 0000000..f14b029
+Binary files /dev/null and b/site/images/winter_travellers_board_01.webp differ
+diff --git a/site/index.html b/site/index.html
+index 5c46744..324686d 100644
+--- a/site/index.html
++++ b/site/index.html
+@@ -4,16 +4,28 @@
+ <style>body{font-family:system-ui;margin:16px;background:#14121f;color:#eee}
+ a{color:#9cf} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+ figure{margin:0} img{width:100%;border-radius:10px} figcaption{font-size:12px;opacity:.8}</style>
+-<h1>SnapPuzzle content (10)</h1>
++<h1>SnapPuzzle content (22)</h1>
+ <p>Machine-readable catalogue: <a href="catalog.json">catalog.json</a> ·
+ schema <code>snappuzzle.catalog/1</code></p>
+-<div class="grid"><figure><img src="previews/seasonal_snowy_forest_at_dusk_deep_blue_shadows__medium.webp" loading="lazy"><figcaption>Зимний лес в сумерках · painterly/cold_blue</figcaption></figure>
+-<figure><img src="previews/seasonal_snowy_forest_at_dusk_deep_blue_shadows__high.webp" loading="lazy"><figcaption>Сумерки в снежном лесу · painterly/cold_blue</figcaption></figure>
+-<figure><img src="previews/seasonal_snowy_town_square_with_a_lit_fir_tree_a__medium.webp" loading="lazy"><figcaption>Зимняя площадь · watercolor/green</figcaption></figure>
++<div class="grid"><figure><img src="previews/seasonal_snowy_forest_at_dusk_deep_blue_shadows__high.webp" loading="lazy"><figcaption>Сумерки в снежном лесу · painterly/cold_blue</figcaption></figure>
+ <figure><img src="previews/seasonal_snowy_town_square_with_a_lit_fir_tree_a__high.webp" loading="lazy"><figcaption>Зимняя площадь · watercolor/green</figcaption></figure>
+ <figure><img src="previews/seasonal_frozen_lake_with_skaters_pale_winter_da__medium.webp" loading="lazy"><figcaption>Каток в старом городе · photo/warm</figcaption></figure>
+ <figure><img src="previews/seasonal_cosy_room_with_a_decorated_tree_seen_fr__medium.webp" loading="lazy"><figcaption>Уют у ёлки · vintage_book/night</figcaption></figure>
+-<figure><img src="previews/seasonal_cosy_room_with_a_decorated_tree_seen_fr__high.webp" loading="lazy"><figcaption>Рождество у камина · vintage_book/night</figcaption></figure>
+-<figure><img src="previews/seasonal_mountain_village_under_fresh_snow_cool__medium.webp" loading="lazy"><figcaption>Снежная деревня · stained_glass/snow_white</figcaption></figure>
+ <figure><img src="previews/seasonal_fireworks_over_a_snowy_river_deep_night__medium.webp" loading="lazy"><figcaption>Фейерверк над рекой · ukiyoe/warm</figcaption></figure>
+-<figure><img src="previews/seasonal_fireworks_over_a_snowy_river_deep_night__high.webp" loading="lazy"><figcaption>Зимний фейерверк · ukiyoe/warm</figcaption></figure></div></html>
+\ No newline at end of file
++<figure><img src="previews/new_year_families_watch_01.webp" loading="lazy"><figcaption>Зимний фейерверк · photo/cold_blue</figcaption></figure>
++<figure><img src="previews/christmas_artisan_blows_01.webp" loading="lazy"><figcaption>Мастер стеклодув · painterly/warm</figcaption></figure>
++<figure><img src="previews/winter_travellers_board_01.webp" loading="lazy"><figcaption>Зимняя посадка · watercolor/night</figcaption></figure>
++<figure><img src="previews/winter_hikers_study_01.webp" loading="lazy"><figcaption>Ледяной водопад · vintage_book/snow_white</figcaption></figure>
++<figure><img src="previews/winter_harbor_seals_01.webp" loading="lazy"><figcaption>Тюлени у причала · ukiyoe/warm</figcaption></figure>
++<figure><img src="previews/winter_climbers_pick_01.webp" loading="lazy"><figcaption>Ледяной грот · stained_glass/pastel</figcaption></figure>
++<figure><img src="previews/new_year_residents_gather_01.webp" loading="lazy"><figcaption>Зимняя площадь · photo/warm</figcaption></figure>
++<figure><img src="previews/new_year_bell_keeper_01.webp" loading="lazy"><figcaption>Хранитель часов · photo/snow_white</figcaption></figure>
++<figure><img src="previews/new_year_procession_carrie_01.webp" loading="lazy"><figcaption>Фонарный путь · painterly/cold_blue</figcaption></figure>
++<figure><img src="previews/new_year_small_fishing_01.webp" loading="lazy"><figcaption>Праздник в гавани · watercolor/warm</figcaption></figure>
++<figure><img src="previews/new_year_midnight_train_01.webp" loading="lazy"><figcaption>Полночный поезд · vintage_book/pastel</figcaption></figure>
++<figure><img src="previews/new_year_guests_dance_01.webp" loading="lazy"><figcaption>Танец в оранжерее · ukiyoe/night</figcaption></figure>
++<figure><img src="previews/new_year_river_ferry_01.webp" loading="lazy"><figcaption>Праздник на реке · folk/warm</figcaption></figure>
++<figure><img src="previews/new_year_children_arrange_01.webp" loading="lazy"><figcaption>Снежные фонари · stained_glass/cold_blue</figcaption></figure>
++<figure><img src="previews/christmas_toymakers_paint_01.webp" loading="lazy"><figcaption>Мастерская игрушек · photo/warm</figcaption></figure>
++<figure><img src="previews/christmas_decorated_street_01.webp" loading="lazy"><figcaption>Рождественский трамвай · painterly/night</figcaption></figure>
++<figure><img src="previews/christmas_choir_sings_01.webp" loading="lazy"><figcaption>Хор в снежной обители · watercolor/snow_white</figcaption></figure></div></html>
+\ No newline at end of file
+diff --git a/site/previews/christmas_artisan_blows_01.webp b/site/previews/christmas_artisan_blows_01.webp
+new file mode 100644
+index 0000000..da16d07
+Binary files /dev/null and b/site/previews/christmas_artisan_blows_01.webp differ
+diff --git a/site/previews/christmas_baker_arranges_01.webp b/site/previews/christmas_baker_arranges_01.webp
+new file mode 100644
+index 0000000..ed8e453
+Binary files /dev/null and b/site/previews/christmas_baker_arranges_01.webp differ
+diff --git a/site/previews/christmas_choir_sings_01.webp b/site/previews/christmas_choir_sings_01.webp
+new file mode 100644
+index 0000000..bb6e87a
+Binary files /dev/null and b/site/previews/christmas_choir_sings_01.webp differ
+diff --git a/site/previews/christmas_decorated_street_01.webp b/site/previews/christmas_decorated_street_01.webp
+new file mode 100644
+index 0000000..3f723d8
+Binary files /dev/null and b/site/previews/christmas_decorated_street_01.webp differ
+diff --git a/site/previews/christmas_toymakers_paint_01.webp b/site/previews/christmas_toymakers_paint_01.webp
+new file mode 100644
+index 0000000..8a1d2e4
+Binary files /dev/null and b/site/previews/christmas_toymakers_paint_01.webp differ
+diff --git a/site/previews/new_year_bell_keeper_01.webp b/site/previews/new_year_bell_keeper_01.webp
+new file mode 100644
+index 0000000..595c0a7
+Binary files /dev/null and b/site/previews/new_year_bell_keeper_01.webp differ
+diff --git a/site/previews/new_year_children_arrange_01.webp b/site/previews/new_year_children_arrange_01.webp
+new file mode 100644
+index 0000000..0015ed5
+Binary files /dev/null and b/site/previews/new_year_children_arrange_01.webp differ
+diff --git a/site/previews/new_year_clockwork_toys_01.webp b/site/previews/new_year_clockwork_toys_01.webp
+new file mode 100644
+index 0000000..28f78dd
+Binary files /dev/null and b/site/previews/new_year_clockwork_toys_01.webp differ
+diff --git a/site/previews/new_year_families_watch_01.webp b/site/previews/new_year_families_watch_01.webp
+new file mode 100644
+index 0000000..cef3e91
+Binary files /dev/null and b/site/previews/new_year_families_watch_01.webp differ
+diff --git a/site/previews/new_year_guests_dance_01.webp b/site/previews/new_year_guests_dance_01.webp
+new file mode 100644
+index 0000000..431a3ca
+Binary files /dev/null and b/site/previews/new_year_guests_dance_01.webp differ
+diff --git a/site/previews/new_year_midnight_train_01.webp b/site/previews/new_year_midnight_train_01.webp
+new file mode 100644
+index 0000000..7ac49d5
+Binary files /dev/null and b/site/previews/new_year_midnight_train_01.webp differ
+diff --git a/site/previews/new_year_procession_carrie_01.webp b/site/previews/new_year_procession_carrie_01.webp
+new file mode 100644
+index 0000000..92ad497
+Binary files /dev/null and b/site/previews/new_year_procession_carrie_01.webp differ
+diff --git a/site/previews/new_year_residents_gather_01.webp b/site/previews/new_year_residents_gather_01.webp
+new file mode 100644
+index 0000000..31b4179
+Binary files /dev/null and b/site/previews/new_year_residents_gather_01.webp differ
+diff --git a/site/previews/new_year_river_ferry_01.webp b/site/previews/new_year_river_ferry_01.webp
+new file mode 100644
+index 0000000..003d742
+Binary files /dev/null and b/site/previews/new_year_river_ferry_01.webp differ
+diff --git a/site/previews/new_year_small_fishing_01.webp b/site/previews/new_year_small_fishing_01.webp
+new file mode 100644
+index 0000000..fc0f55b
+Binary files /dev/null and b/site/previews/new_year_small_fishing_01.webp differ
+diff --git a/site/previews/winter_city_tram_01.webp b/site/previews/winter_city_tram_01.webp
+new file mode 100644
+index 0000000..217bb4b
+Binary files /dev/null and b/site/previews/winter_city_tram_01.webp differ
+diff --git a/site/previews/winter_climbers_pick_01.webp b/site/previews/winter_climbers_pick_01.webp
+new file mode 100644
+index 0000000..6ed4684
+Binary files /dev/null and b/site/previews/winter_climbers_pick_01.webp differ
+diff --git a/site/previews/winter_harbor_seals_01.webp b/site/previews/winter_harbor_seals_01.webp
+new file mode 100644
+index 0000000..4aa0e9c
+Binary files /dev/null and b/site/previews/winter_harbor_seals_01.webp differ
+diff --git a/site/previews/winter_hikers_study_01.webp b/site/previews/winter_hikers_study_01.webp
+new file mode 100644
+index 0000000..92c9ac8
+Binary files /dev/null and b/site/previews/winter_hikers_study_01.webp differ
+diff --git a/site/previews/winter_travellers_board_01.webp b/site/previews/winter_travellers_board_01.webp
+new file mode 100644
+index 0000000..82059ee
+Binary files /dev/null and b/site/previews/winter_travellers_board_01.webp differ

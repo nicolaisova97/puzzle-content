@@ -1,0 +1,46 @@
+{
+  "schema": "snappuzzle.catalog/1",
+  "note": "Summer pool — held, NOT published until a summer batch.",
+  "count": 1,
+  "items": [
+    {
+      "id": "new_year_small_fishing_01",
+      "category": "Сезонное",
+      "title": {
+        "ru": "Праздник в гавани",
+        "en": "Harbor Festival"
+      },
+      "tags": [
+        "harbor",
+        "fishing boats",
+        "festive lights",
+        "watercolor",
+        "coastal village",
+        "celebration",
+        "warm colors"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/new_year_small_fishing_01.webp",
+        "thumb": "previews/new_year_small_fishing_01.webp"
+      },
+      "style": "watercolor",
+      "palette": "warm",
+      "time_of_day": "day",
+      "quality": "high",
+      "warmth": 0.239,
+      "theme": "new_year",
+      "availableFrom": "2026-12-15",
+      "availableTo": "2027-01-10",
+      "season": "summer"
+    }
+  ]
+}
