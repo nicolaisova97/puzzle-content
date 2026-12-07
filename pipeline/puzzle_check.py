@@ -52,6 +52,51 @@ def color_zones(img: Image.Image, colors: int = 8, min_frac: float = 0.06) -> in
     return sum(1 for c in hist if c / total >= min_frac)
 
 
+def dominant_tone_fraction(img: Image.Image, s_floor: int = 60,
+                           v_black: int = 45, bins: int = 12) -> float:
+    """Share of pixels in the single largest colour family. Families: black (dark),
+    white/grey (unsaturated), else one of `bins` hue wedges. High = monochrome
+    (one blue sky, one lilac wash, one white snowfield) → poor puzzle contrast."""
+    hsv = img.resize((128, 192)).convert("HSV")
+    fam: dict = {}
+    for h, s, v in hsv.getdata():
+        k = "black" if v < v_black else "gray" if s < s_floor else h * bins // 256
+        fam[k] = fam.get(k, 0) + 1
+    return max(fam.values()) / (sum(fam.values()) or 1)
+
+
+def _cell_thumbs(img: Image.Image, rows: int, cols: int):
+    """A small RGB thumbnail (feature vector) per grid cell, for twin detection."""
+    w, h = img.size
+    out = []
+    for r in range(rows):
+        for c in range(cols):
+            box = (c * w // cols, r * h // rows,
+                   (c + 1) * w // cols, (r + 1) * h // rows)
+            thumb = img.crop(box).resize((8, 8))
+            out.append([v / 255 for px in thumb.getdata() for v in px])
+    return out
+
+
+def twin_fraction(img: Image.Image, rows: int, cols: int) -> float:
+    """Fraction of grid cells that have a near-TWIN elsewhere in the frame — i.e.
+    pieces that would be hard to tell apart. For each cell, the distance to its
+    most similar OTHER cell; a near-twin is one within PUZZLE_TWIN_DIST."""
+    d = _cell_thumbs(img, rows, cols)
+    n, dim = len(d), len(d[0])
+    twins = 0
+    for i in range(n):
+        best = 1e9
+        for j in range(n):
+            if i == j:
+                continue
+            s = sum((a - b) * (a - b) for a, b in zip(d[i], d[j]))
+            best = min(best, (s / dim) ** 0.5)
+        if best < config.PUZZLE_TWIN_DIST:
+            twins += 1
+    return twins / n
+
+
 def metrics(image_bytes: bytes) -> dict:
     img = _norm(Image.open(io.BytesIO(image_bytes)).convert("RGB"))
     gray = img.convert("L")
@@ -77,6 +122,8 @@ def metrics(image_bytes: bytes) -> dict:
         "cells": n,
         "color_zones": color_zones(img),
         "min_cell_detail": round(min(cell_vars), 1),
+        "twin_fraction": round(twin_fraction(img, rows, cols), 3),
+        "dominant_tone": round(dominant_tone_fraction(img), 3),
     }
 
 
@@ -89,6 +136,7 @@ def assess_puzzle(image_bytes: bytes, *, dry_run: bool = False) -> dict:
                 "flat_fraction": 0.0, "flat_cells": 0,
                 "cells": config.PUZZLE_GRID_ROWS * config.PUZZLE_GRID_COLS,
                 "color_zones": 8, "min_cell_detail": 0.0,
+                "twin_fraction": 0.0, "dominant_tone": 0.0,
                 "ok": True, "reasons": ["dry-run: puzzle check skipped"]}
     m = metrics(image_bytes)
     reasons = []
@@ -104,6 +152,14 @@ def assess_puzzle(image_bytes: bytes, *, dry_run: bool = False) -> dict:
         reasons.append(
             f"near-monochrome ({m['color_zones']} colour zones < "
             f"{config.PUZZLE_MIN_COLOR_ZONES})")
+    if m["twin_fraction"] > config.PUZZLE_MAX_TWIN_FRACTION:
+        reasons.append(
+            f"pieces look alike ({m['twin_fraction']:.0%} of cells have a "
+            f"near-twin > {config.PUZZLE_MAX_TWIN_FRACTION:.0%})")
+    if m["dominant_tone"] > config.PUZZLE_MAX_DOMINANT_TONE:
+        reasons.append(
+            f"one tone dominates ({m['dominant_tone']:.0%} of the frame > "
+            f"{config.PUZZLE_MAX_DOMINANT_TONE:.0%})")
     m["ok"] = not reasons
     m["reasons"] = reasons
     return m

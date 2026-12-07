@@ -84,6 +84,13 @@ PUZZLE_MIN_SHARPNESS = float(os.environ.get("PUZZLE_MIN_SHARPNESS", "60"))
 PUZZLE_CELL_FLAT_DETAIL = float(os.environ.get("PUZZLE_CELL_FLAT_DETAIL", "40"))
 PUZZLE_MAX_FLAT_FRACTION = float(os.environ.get("PUZZLE_MAX_FLAT_FRACTION", "0.25"))
 PUZZLE_MIN_COLOR_ZONES = int(os.environ.get("PUZZLE_MIN_COLOR_ZONES", "3"))
+# "Pieces look alike" check (the real failure mode: detailed but repetitive —
+# a lilac pattern next to a lilac pattern). Two cells are near-twins if their
+# 8x8 thumbnails are within TWIN_DIST (RMS per-channel, 0..1); reject if too many
+# cells have a near-twin, OR one colour family dominates the frame.
+PUZZLE_TWIN_DIST = float(os.environ.get("PUZZLE_TWIN_DIST", "0.14"))
+PUZZLE_MAX_TWIN_FRACTION = float(os.environ.get("PUZZLE_MAX_TWIN_FRACTION", "0.78"))
+PUZZLE_MAX_DOMINANT_TONE = float(os.environ.get("PUZZLE_MAX_DOMINANT_TONE", "0.80"))
 # The vision judge is shown the image with this grid overlaid so it can point at
 # cells whose pieces would be indistinguishable.
 JUDGE_GRID_ROWS = int(os.environ.get("JUDGE_GRID_ROWS", "6"))

@@ -188,7 +188,8 @@ def run(args) -> dict:
                        "style": e["style"], "palette": e["palette"],
                        "season": e["_qc"].get("season"),
                        "puzzle": {k: e["_puzzle"].get(k) for k in
-                                  ("sharpness", "flat_fraction", "color_zones")}}
+                                  ("sharpness", "flat_fraction", "color_zones",
+                                   "twin_fraction", "dominant_tone")}}
                       for e in accepted],
         "rejected_items": rejected,
     }

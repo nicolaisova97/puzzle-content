@@ -41,7 +41,7 @@ def render_gallery(accepted: list[dict], rejected: list[dict], summary: dict,
          "## Reject from your phone\n",
          "Comment on this PR with, e.g. `reject: id1, id2` to drop those pictures. "
          "**Merge = approve the rest.**\n",
-         "| preview | id (copy to reject) | title | style · palette · time | quality | AI | assemble | puzzle (sharp·flat·zones) | warmth |",
+         "| preview | id (copy to reject) | title | style · palette · time | quality | AI | assemble | puzzle (sharp·flat·zones·twin·tone) | warmth |",
          "|---|---|---|---|---|---|---|---|---|"]
     for it in accepted:
         # GALLERY.md lives at the repo root; previews live under site/, so the
@@ -56,7 +56,8 @@ def render_gallery(accepted: list[dict], rejected: list[dict], summary: dict,
             f"**{it.get('quality')}** | {qc.get('score','?')}/10 | "
             f"{qc.get('assemble_interest','?')}/10 | "
             f"{pz.get('sharpness','?')}·{pz.get('flat_fraction','?')}·"
-            f"{pz.get('color_zones','?')} | "
+            f"{pz.get('color_zones','?')}·{pz.get('twin_fraction','?')}·"
+            f"{pz.get('dominant_tone','?')} | "
             f"{it.get('warmth')} |")
     if rejected:
         L.append("\n## Auto-rejected (puzzle pre-check or vision judge)\n")
