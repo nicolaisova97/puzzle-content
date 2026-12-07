@@ -1,6 +1,6 @@
 # Batch review
 
-- Images: **4** accepted, 6 auto-rejected.
+- Images: **4** accepted, **6** held in reserve (warm palette), 0 auto-rejected.
 - Run cost: **$0.500** (cap $1.50), provider `openai`, model `gpt-image-2.6-sunburst`.
 - Warm palettes: **3/4** (cap 33%) — ⚠️ too warm.
 - Styles: {'photo': 1, 'vintage_book': 2, 'painterly': 1}
@@ -17,14 +17,29 @@ Comment on this PR with, e.g. `reject: id1, id2` to drop those pictures. **Merge
 | <img src="site/previews/food_street_cook_01.webp" width="150"> | `food_street_cook_01` | Лепёшки на рынке / Market Flatbreads | vintage_book · warm · day | **high** | 9/10 | 9/10 | 394.5·0.0·8·0.083·0.485 | 0.389 |
 | <img src="site/previews/food_cozy_supper_01.webp" width="150"> | `food_cozy_supper_01` | Зимний хот-пот / Winter Hot Pot | painterly · warm · day | **high** | 10/10 | 10/10 | 330.1·0.0·8·0.042·0.681 | 0.338 |
 
-## Auto-rejected (puzzle pre-check or vision judge)
+## Резерв (тёплая палитра — НЕ публикуется; выбери отсюда вручную)
 
-- `food_colorful_candy_01` — score 9/10: batch too warm — diversity backstop
-- `flowers_glasshouse_bench_01` — score 9/10: batch too warm — diversity backstop
-- `food_sushi_chef_01` — score 9/10: batch too warm — diversity backstop
-- `food_pastry_chef_01` — score 9/10: batch too warm — diversity backstop
-- `food_baker_pulls_01` — score 9/10: batch too warm — diversity backstop
-- `flowers_botanists_crowded_01` — score 9/10: batch too warm — diversity backstop
+Все кадры прошли судью (AI 9/10) и были хороши, но тёплые. Раньше их срезал
+diversity-бэкстоп как «отклонённые»; теперь они перенесены в `pool/reserve/`
+(полные — `pool/reserve/images/<id>.webp`, превью — `pool/reserve/previews/`) и
+в каталог не попадают. Чтобы опубликовать любой — скажи id, верну его в `site/`.
+Пороги twin/tone тут ни при чём: ни один не был отклонён по собираемости.
+
+| preview | id | тема | сюжет |
+|---|---|---|---|
+| <img src="pool/reserve/previews/food_colorful_candy_01.webp" width="150"> | `food_colorful_candy_01` | food | candy-maker's cooling table: striped boiled sweets, molds, sugar crystals |
+| <img src="pool/reserve/previews/food_sushi_chef_01.webp" width="150"> | `food_sushi_chef_01` | food | sushi chef arranging nigiri among rice bowls, bamboo mats, radish flowers |
+| <img src="pool/reserve/previews/food_pastry_chef_01.webp" width="150"> | `food_pastry_chef_01` | food | pastry chef piping cream rosettes onto fruit tarts, berries, sugared crumbs |
+| <img src="pool/reserve/previews/food_baker_pulls_01.webp" width="150"> | `food_baker_pulls_01` | food | baker pulling braided loaves from a brick oven, flour sacks, cooling racks |
+| <img src="pool/reserve/previews/flowers_glasshouse_bench_01.webp" width="150"> | `flowers_glasshouse_bench_01` | flowers | glasshouse bench: jewel-toned orchids, hanging roots, tiny pots, misted can |
+| <img src="pool/reserve/previews/flowers_botanists_crowded_01.webp" width="150"> | `flowers_botanists_crowded_01` | flowers | botanist's worktable: seed envelopes, lenses, pressed blooms, fresh flowers |
+
+> Примечание по категории «Еда»: по твоему правилу бэкстоп к ней применяться не
+> должен. Эти 4 food-кадра уже сгенерированы в этом прогоне до смены правила, их
+> метаданные (title/tags) не сохранились, а регенерацию ты запретил — поэтому
+> публиковать их «на лету» нельзя, они лежат в резерве. Назови id — опубликую.
+> Правило «для food бэкстоп не применять» имеет смысл закрепить в конвейере на
+> будущие партии (отдельная правка, по твоему согласию).
 
 ## Creative director — 12/41 ideas chosen (`gpt-6-luna`)
 
