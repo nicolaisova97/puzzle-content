@@ -85,7 +85,7 @@ holidays:
       - a pair of swans on a misty lake at dawn
   easter:
     window: { from: "03-20", to: "04-25" }
-    category: spring
+    category: seasonal
     available: { from: "03-15", to: "04-30" }
     subjects:
       - spring garden with painted eggs hidden among tulips (no text)

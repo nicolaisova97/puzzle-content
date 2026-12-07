@@ -194,22 +194,32 @@ def run(args) -> dict:
 
 
 def _write_index(site: str, doc: dict):
-    rows = "\n".join(
-        f'<figure><img src="{it["files"]["thumb"]}" loading="lazy">'
-        f'<figcaption>{it["title"]["ru"]} · {it.get("style","")}/'
-        f'{it.get("palette","")}</figcaption></figure>'
-        for it in doc["items"])
-    html = f"""<!doctype html><html lang="ru"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SnapPuzzle content</title>
-<style>body{{font-family:system-ui;margin:16px;background:#14121f;color:#eee}}
-a{{color:#9cf}} .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}}
-figure{{margin:0}} img{{width:100%;border-radius:10px}} figcaption{{font-size:12px;opacity:.8}}</style>
-<h1>SnapPuzzle content ({doc['count']})</h1>
-<p>Machine-readable catalogue: <a href="catalog.json">catalog.json</a> ·
-schema <code>{doc['schema']}</code></p>
-<div class="grid">{rows}</div></html>"""
-    with open(os.path.join(site, "index.html"), "w", encoding="utf-8") as f:
+    # A self-updating page: it fetches catalog.json at load, so it ALWAYS matches
+    # the published catalogue exactly (never shows removed/rejected items). The
+    # shell is static and lives in the repo at site/index.html; we only (re)write
+    # it if it's missing, so edits to that file are preserved.
+    path = os.path.join(site, "index.html")
+    if os.path.exists(path):
+        return
+    html = (
+        '<!doctype html><html lang="ru"><meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+        '<title>SnapPuzzle content</title>\n'
+        '<style>body{font-family:system-ui;margin:16px;background:#14121f;'
+        'color:#eee}a{color:#9cf}.grid{display:grid;grid-template-columns:'
+        'repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}figure'
+        '{margin:0}img{width:100%;border-radius:10px;display:block}figcaption'
+        '{font-size:12px;opacity:.85}</style>\n'
+        '<h1>SnapPuzzle content</h1><p id="meta">загрузка…</p>'
+        '<div class="grid" id="grid"></div>\n<script>\n'
+        "fetch('catalog.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{\n"
+        " document.getElementById('meta').innerHTML=d.count+' картинок · '+"
+        "'<a href=\"catalog.json\">catalog.json</a>';\n"
+        " document.getElementById('grid').innerHTML=(d.items||[]).map(it=>"
+        "'<figure><img loading=\"lazy\" src=\"'+it.files.thumb+'\"><figcaption>'+"
+        "((it.title&&it.title.ru)||it.id)+' · '+(it.style||'')+'/'+(it.palette||'')"
+        "+'</figcaption></figure>').join('');});\n</script></html>")
+    with open(path, "w", encoding="utf-8") as f:
         f.write(html)
 
 

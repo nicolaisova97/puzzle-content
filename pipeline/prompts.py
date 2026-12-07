@@ -33,6 +33,7 @@ class PromptSpec:
     theme: str
     category: str          # key, e.g. "seasonal"
     category_ru: str
+    category_en: str
     subject: str
     style: dict
     palette: dict
@@ -233,6 +234,7 @@ def build_batch(count: int, *, forced_themes=None, when=None, seed=0,
 
         specs.append(PromptSpec(
             pid=pid, theme=theme_key, category=cat_key, category_ru=cat["ru"],
+            category_en=cat.get("en", cat_key.capitalize()),
             subject=subject, style=style, palette=palette, time=time,
             viewpoint=viewpoint, positive=positive, negative=negative,
             available_from=af, available_to=at,

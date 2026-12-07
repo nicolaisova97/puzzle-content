@@ -73,6 +73,9 @@ jobs:
             --max-cost "${{ inputs.max_cost || '3' }}" \
             --max-images "${{ inputs.max_images || '12' }}"
 
+      - name: Validate catalog format (fail the run if malformed)
+        run: python -m pipeline.validate_catalog site/catalog.json
+
       - name: Open pull request
         env:
           GH_TOKEN: ${{ github.token }}

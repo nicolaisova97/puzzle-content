@@ -32,10 +32,20 @@ def _instruction(spec) -> str:
         "(large plain areas bad for a puzzle)}, "
         "style_match (0-10 vs requested style), theme_match (0-10 vs subject), "
         "title_ru (<=22 chars, no quotes), title_en (<=22 chars), "
-        "tags (array of 5-8 lowercase english keywords). "
-        f"Requested subject: {spec.subject!r}. Requested style: "
-        f"{spec.style['label_en']}. Palette: {spec.palette['label_en']}."
+        "tags (array of 5-8 lowercase english keywords), "
+        # Detect these FROM THE IMAGE as it actually looks (not from the request):
+        "style (one of: painterly, watercolor, photo, vintage_book, "
+        "stained_glass, ukiyoe, folk), "
+        "palette (one of: cold_blue, green, pastel, night, snow_white, warm), "
+        "time_of_day (one of: morning, day, evening, night, fog, snow). "
+        f"Requested subject (for context only): {spec.subject!r}."
     )
+
+
+VALID_STYLE = {"painterly", "watercolor", "photo", "vintage_book",
+               "stained_glass", "ukiyoe", "folk"}
+VALID_PALETTE = {"cold_blue", "green", "pastel", "night", "snow_white", "warm"}
+VALID_TIME = {"morning", "day", "evening", "night", "fog", "snow"}
 
 
 def assess(image_bytes: bytes, spec, *, dry_run: bool = False) -> dict:
@@ -102,8 +112,17 @@ def _normalise(d: dict, spec) -> dict:
         "title_ru": str(d.get("title_ru", ""))[:22].strip(),
         "title_en": str(d.get("title_en", ""))[:22].strip(),
         "tags": [str(t).lower() for t in d.get("tags", [])][:8],
+        # Detected-from-image metadata (fall back to the plan if unrecognised).
+        "style": _pick(d.get("style"), VALID_STYLE, spec.style["key"]),
+        "palette": _pick(d.get("palette"), VALID_PALETTE, spec.palette["key"]),
+        "time_of_day": _pick(d.get("time_of_day"), VALID_TIME, spec.time["key"]),
         "qc_in": 0, "qc_out": 0,
     }
+
+
+def _pick(value, valid: set, fallback: str) -> str:
+    v = str(value or "").strip().lower()
+    return v if v in valid else fallback
 
 
 def _soft_pass(spec, err: str) -> dict:

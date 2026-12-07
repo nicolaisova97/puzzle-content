@@ -21,7 +21,10 @@ def entry(spec, qc: dict, *, full_rel: str, thumb_rel: str, entry_id: str = None
     tags = qc.get("tags") or []
     e = {
         "id": entry_id or spec.pid,
-        "category": spec.category_ru,
+        # category is the English KEY (seasonal, nature, …) matching the id
+        # prefix; the display names live in category_label.
+        "category": spec.category,
+        "category_label": {"ru": spec.category_ru, "en": spec.category_en},
         "title": {"ru": title_ru, "en": title_en},
         "tags": tags,
         "difficulty": difficulty,
@@ -30,10 +33,11 @@ def entry(spec, qc: dict, *, full_rel: str, thumb_rel: str, entry_id: str = None
         "license": config.CATALOG_LICENSE,
         "flags": {"isNew": True, "isRare": False, "isPro": False},
         "files": {"full": full_rel, "thumb": thumb_rel},
-        # Diversity metadata (for future app filters; unknown keys are ignored).
-        "style": spec.style["key"],
-        "palette": spec.palette["key"],
-        "time_of_day": spec.time["key"],
+        # Metadata DETECTED from the finished image by the QC model (style,
+        # palette, time of day); for future app filters. Unknown keys are ignored.
+        "style": qc.get("style") or spec.style["key"],
+        "palette": qc.get("palette") or spec.palette["key"],
+        "time_of_day": qc.get("time_of_day") or spec.time["key"],
         "quality": quality,
         "warmth": round(warmth, 3),
         "theme": spec.theme,
