@@ -1,7 +1,7 @@
 {
   "schema": "snappuzzle.catalog/1",
   "base_url": "https://nicolaisova97.github.io/puzzle-content/",
-  "count": 15,
+  "count": 22,
   "items": [
     {
       "id": "winter_snowy_forest_01",
@@ -605,6 +605,287 @@
       "quality": "high",
       "warmth": 0.338,
       "theme": "food"
+    },
+    {
+      "id": "winter_climbers_scale_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Ледяной маршрут",
+        "en": "Frozen Ascent"
+      },
+      "tags": [
+        "ice climbing",
+        "waterfall",
+        "mountains",
+        "winter",
+        "ropes",
+        "adventure",
+        "snow"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/winter_climbers_scale_01.webp",
+        "thumb": "previews/winter_climbers_scale_01.webp"
+      },
+      "style": "photo",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "quality": "high",
+      "warmth": -0.181,
+      "theme": "winter"
+    },
+    {
+      "id": "new_year_neighbors_gather_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Звёздная площадь",
+        "en": "Winter Star Square"
+      },
+      "tags": [
+        "winter",
+        "christmas",
+        "fir tree",
+        "star lanterns",
+        "village",
+        "crowd",
+        "snow"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/new_year_neighbors_gather_01.webp",
+        "thumb": "previews/new_year_neighbors_gather_01.webp"
+      },
+      "style": "photo",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "quality": "high",
+      "warmth": 0.018,
+      "theme": "new_year"
+    },
+    {
+      "id": "new_year_fireworks_bloom_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Зимний фейерверк",
+        "en": "Winter Fireworks"
+      },
+      "tags": [
+        "fireworks",
+        "snow",
+        "river",
+        "boats",
+        "ukiyoe",
+        "bridge",
+        "night"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/new_year_fireworks_bloom_01.webp",
+        "thumb": "previews/new_year_fireworks_bloom_01.webp"
+      },
+      "style": "ukiyoe",
+      "palette": "cold_blue",
+      "time_of_day": "night",
+      "quality": "high",
+      "warmth": 0.198,
+      "theme": "new_year"
+    },
+    {
+      "id": "new_year_clockmaker_appren_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Часовщик перед полуноч",
+        "en": "Clockmaker at Midnight"
+      },
+      "tags": [
+        "clockmaker",
+        "clockwork",
+        "apprentices",
+        "winter",
+        "snow",
+        "moonlight",
+        "japan",
+        "ukiyoe"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/new_year_clockmaker_appren_01.webp",
+        "thumb": "previews/new_year_clockmaker_appren_01.webp"
+      },
+      "style": "ukiyoe",
+      "palette": "cold_blue",
+      "time_of_day": "night",
+      "quality": "high",
+      "warmth": 0.035,
+      "theme": "new_year"
+    },
+    {
+      "id": "new_year_lantern_processio_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Фонарный праздник",
+        "en": "Lantern Procession"
+      },
+      "tags": [
+        "winter",
+        "lanterns",
+        "procession",
+        "musicians",
+        "snow",
+        "riverside",
+        "storybook"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/new_year_lantern_processio_01.webp",
+        "thumb": "previews/new_year_lantern_processio_01.webp"
+      },
+      "style": "vintage_book",
+      "palette": "warm",
+      "time_of_day": "day",
+      "quality": "high",
+      "warmth": 0.209,
+      "theme": "new_year"
+    },
+    {
+      "id": "new_year_harbor_leads_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Праздник в гавани",
+        "en": "Harbor of Lights"
+      },
+      "tags": [
+        "harbor",
+        "tugboat",
+        "fireworks",
+        "winter",
+        "lobster pots",
+        "festive",
+        "boats"
+      ],
+      "difficulty": "medium",
+      "price": 150,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/new_year_harbor_leads_01.webp",
+        "thumb": "previews/new_year_harbor_leads_01.webp"
+      },
+      "style": "folk",
+      "palette": "cold_blue",
+      "time_of_day": "night",
+      "quality": "high",
+      "warmth": 0.031,
+      "theme": "new_year"
+    },
+    {
+      "id": "winter_passenger_train_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Снежная станция",
+        "en": "Snowbound Station"
+      },
+      "tags": [
+        "train",
+        "station",
+        "winter",
+        "snow",
+        "parcels",
+        "passengers",
+        "village"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/winter_passenger_train_01.webp",
+        "thumb": "previews/winter_passenger_train_01.webp"
+      },
+      "style": "vintage_book",
+      "palette": "warm",
+      "time_of_day": "day",
+      "quality": "high",
+      "warmth": 0.201,
+      "theme": "winter"
     }
   ]
 }
