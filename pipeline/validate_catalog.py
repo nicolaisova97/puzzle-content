@@ -7,6 +7,7 @@ malformed catalogue fails CI and cannot be merged.
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 
@@ -37,6 +38,7 @@ def validate(doc: dict) -> list[str]:
     if doc.get("count") != len(items):
         errs.append(f"count {doc.get('count')} != len(items) {len(items)}")
     seen = set()
+    file_owner: dict[str, str] = {}  # served path -> first id using it
     for it in items:
         i = it.get("id", "?")
         p = f"item {i!r}"
@@ -63,6 +65,11 @@ def validate(doc: dict) -> list[str]:
         for k in ("full", "thumb"):
             if not isinstance(f.get(k), str) or not f[k]:
                 errs.append(f"{p}: files.{k} missing")
+            elif f[k] in file_owner and file_owner[f[k]] != i:
+                errs.append(f"{p}: files.{k} {f[k]!r} already used by "
+                            f"{file_owner[f[k]]!r} (two entries share one image)")
+            elif isinstance(f.get(k), str) and f[k]:
+                file_owner[f[k]] = i
         if not isinstance(it.get("price"), int):
             errs.append(f"{p}: price must be an int")
         for k in ("source", "license"):
@@ -75,11 +82,39 @@ def validate(doc: dict) -> list[str]:
     return errs
 
 
+def check_against_live(doc: dict, live: dict) -> list[str]:
+    """Uniqueness vs the LIVE catalogue: the new catalogue must only ADD ids, never
+    reuse a live id for a different picture. Every live id must still be present
+    with the SAME files — otherwise a fresh image has silently overwritten a
+    published one (the collision this guard exists to catch)."""
+    errs: list[str] = []
+    new = {it.get("id"): it for it in doc.get("items", [])}
+    for it in live.get("items", []):
+        i = it.get("id")
+        if i not in new:
+            errs.append(f"live id {i!r} is missing from the new catalogue "
+                        f"(published pictures must not disappear)")
+        elif (new[i].get("files") or {}) != (it.get("files") or {}):
+            errs.append(f"live id {i!r} points at different files than published "
+                        f"— a new picture has reused a live id (rename it)")
+    return errs
+
+
 def main():
     path = sys.argv[1] if len(sys.argv) > 1 else f"{config.SITE_DIR}/catalog.json"
     with open(path, encoding="utf-8") as f:
         doc = json.load(f)
     errs = validate(doc)
+    # Optional second arg: the live/baseline catalogue to check id-uniqueness
+    # against. Missing/empty path is ignored (e.g. the very first batch).
+    live_path = sys.argv[2] if len(sys.argv) > 2 else None
+    if live_path and os.path.exists(live_path) and os.path.getsize(live_path):
+        try:
+            with open(live_path, encoding="utf-8") as f:
+                live = json.load(f)
+            errs += check_against_live(doc, live)
+        except ValueError as e:
+            errs.append(f"baseline {live_path!r} is not valid JSON: {e}")
     if errs:
         print(f"❌ catalog format invalid ({len(errs)} problem(s)) in {path}:")
         for e in errs:

@@ -83,6 +83,19 @@ def _existing_tag_index():
     return ids, tagsets
 
 
+def published_ids() -> set[str]:
+    """Ids already LIVE in the published catalogue (site/catalog.json). A new
+    batch must never reuse one of these — reusing an id makes merge_into drop the
+    new entry while its image silently overwrites the published file. Fed into the
+    id-uniqueness guard in build_batch so a fresh picture always gets a new id."""
+    path = os.path.join(config.SITE_DIR, "catalog.json")
+    try:
+        data = json.load(open(path, encoding="utf-8"))
+        return {it["id"] for it in data.get("items", [])}
+    except (FileNotFoundError, ValueError, KeyError):
+        return set()
+
+
 def _too_similar(subject: str, tagsets) -> bool:
     """A subject duplicates the catalogue if its keywords heavily overlap an
     existing item's tags (Jaccard over shared words)."""
@@ -195,6 +208,9 @@ def build_batch(count: int, *, forced_themes=None, when=None, seed=0,
 
     max_warm = int(math.floor(count * config.MAX_WARM_FRACTION))
     existing_ids, tagsets = _existing_tag_index()
+    # Also avoid ids already LIVE in the published catalogue, so a fresh picture
+    # never collides with (and silently overwrites) a published one.
+    existing_ids = existing_ids | published_ids()
     used_ids: set[str] = set()
 
     specs: list[PromptSpec] = []
