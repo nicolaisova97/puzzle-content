@@ -86,7 +86,7 @@ def run(args) -> dict:
         ideas = cd.chosen(cd_ideas)
 
     specs = build_batch(n_subjects, forced_themes=args.themes, when=when,
-                        seed=args.seed, ideas=ideas)
+                        seed=args.seed, ideas=ideas, forced_styles=args.styles)
     # (spec, quality, entry_id). --compare pairs each subject at each quality
     # with a short _m/_h suffix (ids stay <=32); pairs share one title.
     if compare:
@@ -158,7 +158,8 @@ def run(args) -> dict:
         entry["_cost"] = round(res.cost_usd, 4)
         accepted.append(entry)
 
-    accepted = _enforce_diversity(accepted, rejected)
+    if not args.no_warm_cap:
+        accepted = _enforce_diversity(accepted, rejected)
     # Deterministic pricing: ~20% of the batch is paid (150/120 by wow), rest free.
     pricing.apply_prices(accepted)
     summary = gallery.diversity_summary(accepted)
@@ -255,6 +256,11 @@ def main():
     p.add_argument("--count", type=int, default=6)
     p.add_argument("--themes", nargs="*", default=None,
                    help="force theme keys (e.g. winter new_year); default = by date")
+    p.add_argument("--styles", nargs="*", default=None,
+                   help="force style keys (e.g. classic_animation naive_poster), "
+                        "cycled evenly; default = weighted rotation")
+    p.add_argument("--no-warm-cap", action="store_true",
+                   help="skip the ≤1/3 warm-palette diversity backstop (style pilots)")
     p.add_argument("--provider", default=config.IMAGE_PROVIDER)
     p.add_argument("--quality", default=config.IMAGE_QUALITY)
     p.add_argument("--size", default=config.IMAGE_SIZE,

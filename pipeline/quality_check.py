@@ -79,7 +79,7 @@ def _instruction(spec) -> str:
         "tags (array of 5-8 lowercase english keywords), "
         # Detect these FROM THE IMAGE as it actually looks (not from the request):
         "style (one of: painterly, watercolor, photo, vintage_book, "
-        "stained_glass, ukiyoe, folk), "
+        "stained_glass, ukiyoe, folk, classic_animation, naive_poster), "
         "palette (one of: cold_blue, green, pastel, night, snow_white, warm), "
         "time_of_day (one of: morning, day, evening, night, fog, snow), "
         + season_line +
@@ -88,7 +88,8 @@ def _instruction(spec) -> str:
 
 
 VALID_STYLE = {"painterly", "watercolor", "photo", "vintage_book",
-               "stained_glass", "ukiyoe", "folk"}
+               "stained_glass", "ukiyoe", "folk",
+               "classic_animation", "naive_poster"}
 VALID_PALETTE = {"cold_blue", "green", "pastel", "night", "snow_white", "warm"}
 VALID_TIME = {"morning", "day", "evening", "night", "fog", "snow"}
 VALID_SEASON = {"winter", "spring", "summer", "autumn", "none"}

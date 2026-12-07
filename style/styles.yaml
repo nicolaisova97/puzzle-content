@@ -68,6 +68,45 @@ styles:
       high-contrast stained-glass mosaic, saturated jewel-tone glass panes, clear
       well-defined leading, strong colour separation, crisp geometric segmentation
 
+  # ---- Pilot styles (weight 0 = NOT in normal rotation yet; used only when a
+  # run forces them via --styles). own_palette: true means the style carries its
+  # OWN palette + light and the batch builder never mixes in a rotation palette.
+  - key: classic_animation
+    label_ru: "Рисованная анимация"
+    label_en: "Hand-drawn animation"
+    weight: 0
+    own_palette: true
+    palette:
+      key: warm
+      warm: true
+      prompt: >-
+        deep, noble palette — rich terracotta, warm brown, pine and olive green,
+        bottle green, autumn yellow and autumn blue; warm golden-green light
+    prompt: >-
+      a frame from mid-20th-century HAND-DRAWN animation: genuine hand-painted
+      background art in gouache and watercolour, soft natural brushwork and
+      visible paint texture, cinematic staging with real depth, a romantic,
+      mysterious, warm fairy-tale mood full of wonder. Faces are naturally pretty
+      with normal-sized eyes — no caricature, no huge eyes. NOT 3D, NOT CGI, NOT
+      photorealistic, NOT typical digital art, not a flat vector/cel-shaded look
+  - key: naive_poster
+    label_ru: "Наивный постер"
+    label_en: "Naive poster"
+    weight: 0
+    own_palette: true
+    palette:
+      key: bold
+      warm: false
+      prompt: >-
+        flat, bold, high-contrast colour fields, no shadows, no gradients, no 3D
+    prompt: >-
+      contemporary hand-drawn naive illustration in the manner of an expensive
+      designer art poster: playful off proportions, wobbly uneven hand-drawn
+      outlines, flat contrasting colour fields, decorative pencil-grain texture
+      and visible hand marks; no shadows, no gradients, no 3D. IMPORTANT for a
+      jigsaw — NOT minimalist: a dense, busy composition with many small details,
+      patterns and ornaments spread across the WHOLE frame, no large plain areas
+
 # Palettes rotate so cold/green/pastel/night/snow dominate; warm is capped.
 palettes:
   - key: cold_blue

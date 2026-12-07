@@ -13,6 +13,14 @@ on:
         description: "How many pictures"
         required: false
         default: "6"
+      styles:
+        description: "Force style keys (space-separated), e.g. 'classic_animation naive_poster'. Blank = weighted rotation."
+        required: false
+        default: ""
+      warm_cap:
+        description: "Apply the ≤1/3 warm-palette cap (turn off for style pilots)."
+        type: boolean
+        default: true
       compare:
         description: "Pair each subject at these qualities, e.g. 'medium,high'. Blank = single quality."
         required: false
@@ -71,8 +79,12 @@ jobs:
           if [ -n "${{ inputs.themes }}" ]; then THEMES="--themes ${{ inputs.themes }}"; fi
           CMP=""
           if [ -n "${{ inputs.compare }}" ]; then CMP="--compare ${{ inputs.compare }}"; fi
+          STY=""
+          if [ -n "${{ inputs.styles }}" ]; then STY="--styles ${{ inputs.styles }}"; fi
+          WC=""
+          if [ "${{ inputs.warm_cap }}" = "false" ]; then WC="--no-warm-cap"; fi
           COUNT="${{ inputs.count }}"; COUNT="${COUNT:-6}"
-          python -m pipeline.run --count "$COUNT" $THEMES $CMP $DRY \
+          python -m pipeline.run --count "$COUNT" $THEMES $CMP $STY $WC $DRY \
             --quality "${{ inputs.quality || 'medium' }}" \
             --size "${{ inputs.size || '1024x1536' }}" \
             --max-cost "${{ inputs.max_cost || '3' }}" \

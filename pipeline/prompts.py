@@ -154,7 +154,7 @@ def _parse_viewpoints(raw):
 
 
 def build_batch(count: int, *, forced_themes=None, when=None, seed=0,
-                ideas=None) -> list[PromptSpec]:
+                ideas=None, forced_styles=None) -> list[PromptSpec]:
     cal = load_calendar()
     styles_doc = load_styles()
     cats = cal["categories"]
@@ -168,10 +168,20 @@ def build_batch(count: int, *, forced_themes=None, when=None, seed=0,
     theme_by_key = {k: (t, avail) for k, t, avail in themes}
 
     styles = styles_doc["styles"]
-    # Weighted style rotation: expand each style by its weight (photo ×2).
-    weighted_styles = []
-    for s in styles:
-        weighted_styles += [s] * int(s.get("weight", 1))
+    by_key = {s["key"]: s for s in styles}
+    if forced_styles:
+        # Pilot / forced run: use exactly these style keys (cycled), ignoring
+        # weights — so e.g. two keys over six pictures give three each.
+        missing = [k for k in forced_styles if k not in by_key]
+        if missing:
+            raise ValueError(f"unknown style keys: {missing}")
+        style_pool = [by_key[k] for k in forced_styles]
+    else:
+        # Weighted style rotation: expand each style by its weight (photo ×2).
+        style_pool = []
+        for s in styles:
+            style_pool += [s] * int(s.get("weight", 1))
+    weighted_styles = style_pool
     palettes = styles_doc["palettes"]
     warm_palettes = [p for p in palettes if p["warm"]]
     cool_palettes = [p for p in palettes if not p["warm"]]
@@ -212,10 +222,16 @@ def build_batch(count: int, *, forced_themes=None, when=None, seed=0,
         if _too_similar(subject, tagsets):
             subject = f"{subject}, {viewpoint}"
 
-        style = weighted_styles[(i + seed) % len(weighted_styles)]
+        # Forced styles cycle deterministically (0,1,0,1,…) so N keys over the
+        # batch give an even split; weighted rotation keeps the seed offset.
+        s_idx = i if forced_styles else (i + seed)
+        style = weighted_styles[s_idx % len(weighted_styles)]
         time = times[(i + seed // 2) % len(times)]
-        # Palette rotation with warm cap.
-        if warm_used < max_warm and (i % 3 == 2):
+        # Palette: a style with own_palette carries its own palette + light and is
+        # NEVER mixed with a rotation palette (and doesn't consume the warm slot).
+        if style.get("own_palette"):
+            palette = style["palette"]
+        elif warm_used < max_warm and (i % 3 == 2):
             palette = warm_palettes[warm_used % len(warm_palettes)]
             warm_used += 1
         else:
