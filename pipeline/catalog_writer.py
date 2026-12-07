@@ -42,10 +42,8 @@ def entry(spec, qc: dict, *, full_rel: str, thumb_rel: str, entry_id: str = None
         "warmth": round(warmth, 3),
         "theme": spec.theme,
     }
-    if spec.available_from:
-        e["availableFrom"] = spec.available_from
-    if spec.available_to:
-        e["availableTo"] = spec.available_to
+    # availableFrom/To are intentionally NOT written any more: holiday pictures go
+    # live immediately (the app no longer gates on an availability window).
     if daily_pool:
         e["daily_pool"] = True
     return e

@@ -14,7 +14,7 @@ import json
 import math
 import os
 
-from . import catalog_writer, config, gallery, puzzle_check
+from . import catalog_writer, config, gallery, pricing, puzzle_check
 from .generate import Budget, BudgetExceeded, generate_image
 from .prompts import build_batch
 from .providers import get_provider
@@ -159,6 +159,8 @@ def run(args) -> dict:
         accepted.append(entry)
 
     accepted = _enforce_diversity(accepted, rejected)
+    # Deterministic pricing: ~20% of the batch is paid (150/120 by wow), rest free.
+    pricing.apply_prices(accepted)
     summary = gallery.diversity_summary(accepted)
     qc_cost = qc_in * config.QC_IN_PRICE + qc_out * config.QC_OUT_PRICE
     report = {
