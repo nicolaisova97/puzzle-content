@@ -1,7 +1,7 @@
 {
   "schema": "snappuzzle.catalog/1",
   "base_url": "https://nicolaisova97.github.io/puzzle-content/",
-  "count": 30,
+  "count": 34,
   "items": [
     {
       "id": "winter_snowy_forest_01",
@@ -1174,6 +1174,166 @@
       "palette": "warm",
       "warmth": 0.082,
       "theme": "flowers"
+    },
+    {
+      "id": "winter_snowbound_railway_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Зимняя станция",
+        "en": "Winter Platform"
+      },
+      "tags": [
+        "winter",
+        "steam train",
+        "railway",
+        "snow",
+        "mountains",
+        "market",
+        "passengers"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/winter_snowbound_railway_01.webp",
+        "thumb": "previews/winter_snowbound_railway_01.webp"
+      },
+      "style": "photo",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "quality": "medium",
+      "warmth": -0.118,
+      "theme": "winter"
+    },
+    {
+      "id": "winter_team_huskies_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Лунная упряжка",
+        "en": "Moonlit Dog Team"
+      },
+      "tags": [
+        "husky",
+        "sled",
+        "musher",
+        "snow",
+        "forest",
+        "mountain",
+        "moon"
+      ],
+      "difficulty": "medium",
+      "price": 150,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/winter_team_huskies_01.webp",
+        "thumb": "previews/winter_team_huskies_01.webp"
+      },
+      "style": "ukiyoe",
+      "palette": "cold_blue",
+      "time_of_day": "night",
+      "quality": "medium",
+      "warmth": -0.031,
+      "theme": "winter"
+    },
+    {
+      "id": "winter_snow_covered_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Зимняя оранжерея",
+        "en": "Winter Greenhouse"
+      },
+      "tags": [
+        "greenhouse",
+        "gardener",
+        "herbs",
+        "winter",
+        "plants",
+        "watering",
+        "snow"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/winter_snow_covered_01.webp",
+        "thumb": "previews/winter_snow_covered_01.webp"
+      },
+      "style": "vintage_book",
+      "palette": "warm",
+      "time_of_day": "day",
+      "quality": "medium",
+      "warmth": 0.071,
+      "theme": "winter"
+    },
+    {
+      "id": "winter_village_cobbler_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Сапожник и коньки",
+        "en": "The Skate Cobbler"
+      },
+      "tags": [
+        "cobbler",
+        "skates",
+        "winter",
+        "village",
+        "stove",
+        "snow",
+        "vintage"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/winter_village_cobbler_01.webp",
+        "thumb": "previews/winter_village_cobbler_01.webp"
+      },
+      "style": "vintage_book",
+      "palette": "warm",
+      "time_of_day": "day",
+      "quality": "medium",
+      "warmth": 0.356,
+      "theme": "winter"
     }
   ]
 }

@@ -1,0 +1,408 @@
+{
+  "generated_at": "2026-12-07T20:41:18",
+  "provider": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "quality": "medium",
+  "size": "1024x1536",
+  "qc_model": "gpt-6-luna",
+  "cost_usd": 0.2414,
+  "image_cost_usd": 0.2377,
+  "qc_cost_usd": 0.0037,
+  "qc_tokens": {
+    "in": 16082,
+    "out": 4101
+  },
+  "cost_cap": 3.0,
+  "images": 7,
+  "image_cap": 12,
+  "stopped": null,
+  "accepted": 4,
+  "rejected": 1,
+  "reserved": 1,
+  "diversity": {
+    "count": 4,
+    "warm": 1,
+    "warm_fraction": 0.25,
+    "warm_cap": 0.333,
+    "warm_ok": true,
+    "by_style": {
+      "photo": 1,
+      "ukiyoe": 1,
+      "vintage_book": 2
+    },
+    "by_palette": {
+      "cold_blue": 2,
+      "warm": 2
+    },
+    "by_time": {
+      "day": 3,
+      "night": 1
+    },
+    "mean_warmth": 0.069
+  },
+  "creative_director": {
+    "model": "gpt-6-luna",
+    "brainstormed": 21,
+    "chosen": 6,
+    "ideas": [
+      {
+        "subject": "A snowbound railway platform bustles as a conductor helps passengers load baskets onto a tiny steam train.",
+        "theme": "winter",
+        "wow": 9,
+        "puzzle": 9,
+        "score": 9.0,
+        "chosen": true,
+        "note": "Train fittings, luggage, lamps, passengers, signage without legible text, and snow-covered rails make a dense scene."
+      },
+      {
+        "subject": "A red squirrel gathers pinecones among snow-laden roots while tiny birds peck at scattered seeds.",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": true,
+        "note": "Layered roots, frosted needles, tracks, cones, and busy birds make every corner rewarding to explore."
+      },
+      {
+        "subject": "A baker carries a tray of steaming rolls through a narrow snow-dusted alley lined with glowing shop windows.",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": true,
+        "note": "Window displays, brickwork, footprints, baskets, and drifting flakes create a rich patchwork."
+      },
+      {
+        "subject": "A team of huskies trots across a winding forest trail beside a musher adjusting a colorful sled.",
+        "theme": "winter",
+        "wow": 9,
+        "puzzle": 8,
+        "score": 8.5,
+        "chosen": true,
+        "note": "Distinct harnesses, paws, sled gear, branches, and tracks give the scene varied shapes and textures."
+      },
+      {
+        "subject": "A snow-covered greenhouse glows with leafy plants, hanging pots, and a gardener misting winter herbs.",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": true,
+        "note": "Condensation, glass panes, plant pots, tools, and snow outside fill the frame with contrasting detail."
+      },
+      {
+        "subject": "A village cobbler repairs bright skates beside a stove while customers queue in the snowy doorway.",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": true,
+        "note": "Tools, boots, skate blades, warm furnishings, and bundled figures create detail from foreground to background."
+      },
+      {
+        "subject": "A post rider on a small pony delivers parcels along a steep lane crowded with frosted signs and door wreaths.",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "Parcel shapes, pony tack, stone steps, wreaths, and tiny doorstep scenes make a satisfying visual maze."
+      },
+      {
+        "subject": "A pair of otters slides down a snowy riverbank toward a stream edged with reeds and floating ice.",
+        "theme": "winter",
+        "wow": 9,
+        "puzzle": 8,
+        "score": 8.5,
+        "chosen": false,
+        "note": "Their motion contrasts with detailed reeds, ice shards, paw trails, and rippling water."
+      },
+      {
+        "subject": "A pair of cranes dances in a snowy marsh among cattails, seed heads, and stepping stones glazed with ice.",
+        "theme": "winter",
+        "wow": 9,
+        "puzzle": 8,
+        "score": 8.5,
+        "chosen": false,
+        "note": "Elegant movement, intricate feathers, marsh plants, and patterned ice keep detail distributed throughout."
+      },
+      {
+        "subject": "A lantern-maker tests a row of handmade paper lanterns in a snow-covered workshop courtyard.",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "Lantern shapes, painted motifs, tools, drying racks, and snow-topped tiles create a colorful, detailed puzzle."
+      },
+      {
+        "subject": "Children build a lopsided snow fort in a crowded courtyard as a dog tugs a mitten from a snowbank.",
+        "theme": "winter",
+        "wow": 7,
+        "puzzle": 9,
+        "score": 8.0,
+        "chosen": false,
+        "note": "The playful action is surrounded by detailed balconies, toys, boot prints, and snow sculptures."
+      },
+      {
+        "subject": "A pair of foxes leaps through a snow-buried orchard where dried apples and curled leaves cling to the branches.",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Leaping poses, patterned bark, fruit, tracks, and delicate snow clumps keep the whole scene active."
+      },
+      {
+        "subject": "A flock of finches visits a richly decorated ice-covered bird table beside a gardener filling its seed trays.",
+        "theme": "winter",
+        "wow": 7,
+        "puzzle": 9,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Feathers, seed mixes, carved wood, tiny decorations, and layered branches offer abundant piece-level variety."
+      },
+      {
+        "subject": "A night watchman clears snow from a lantern-lined footbridge as ducks paddle beneath its arches.",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Lanterns, railings, duck ripples, footprints, and stone details break up the dark winter setting."
+      },
+      {
+        "subject": "A child in a patchwork coat feeds a gentle reindeer outside a crowded wooden stable.",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "The reindeer, hay nets, tack, carved beams, and colorful clothing create a cozy, textured composition."
+      },
+      {
+        "subject": "An ice fisherman tends a cluster of colorful tip-up flags while a curious magpie inspects his tackle box.",
+        "theme": "winter",
+        "wow": 7,
+        "puzzle": 9,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Geometric holes, fishing gear, flag patterns, boot tracks, and the magpie punctuate the snowy surface."
+      },
+      {
+        "subject": "A mountain goat picks its way across a rocky ledge dusted with snow as tiny alpine flowers peek through.",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Fur, hooves, rugged rock, frost, and small flowers provide intricate textures without a blank backdrop."
+      },
+      {
+        "subject": "A pastry chef decorates snowflake-shaped biscuits in a tiny kitchen crowded with jars and cooling racks.",
+        "theme": "winter",
+        "wow": 7,
+        "puzzle": 9,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Icing patterns, cookie shapes, utensils, ingredients, and shelves make the entire frame lively and varied."
+      },
+      {
+        "subject": "A village tailor stitches a quilted coat in a snug workshop while snow gathers on the crowded sill.",
+        "theme": "winter",
+        "wow": 7,
+        "puzzle": 9,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Fabric swatches, spools, patterns, sewing tools, and window frost make a cozy scene packed with small shapes."
+      },
+      {
+        "subject": "A family of raccoons investigates a toppled bird feeder beneath a tangled hedge of icy berries.",
+        "theme": "winter",
+        "wow": 7,
+        "puzzle": 8,
+        "score": 7.5,
+        "chosen": false,
+        "note": "Expressive paws and faces mix with seed, feathers, berry clusters, and intricate frozen twigs."
+      },
+      {
+        "subject": "A shy hedgehog explores a woodpile beside a steaming kettle and a basket of kindling on a snowy porch.",
+        "theme": "winter",
+        "wow": 7,
+        "puzzle": 8,
+        "score": 7.5,
+        "chosen": false,
+        "note": "Logs, pinecones, kettle fittings, knitted mittens, and the tiny hedgehog make this intimate scene full of texture."
+      }
+    ]
+  },
+  "per_image": [
+    {
+      "id": "winter_snowbound_railway_01",
+      "quality": "medium",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Rich detail across the frame: train, passengers, baskets, buildings, snowy trees, and mountains.",
+        "Strong colors, varied textures, and clear shapes make most pieces distinguishable.",
+        "The upper-right sky is relatively plain, but it occupies only a limited area."
+      ],
+      "cost_usd": 0.034,
+      "warmth": -0.118,
+      "style": "photo",
+      "palette": "cold_blue",
+      "season": "winter",
+      "puzzle": {
+        "sharpness": 341.7,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.167,
+        "dominant_tone": 0.329
+      }
+    },
+    {
+      "id": "winter_team_huskies_01",
+      "quality": "medium",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Intricate linework, varied textures, and strong color contrasts make the image engaging to assemble.",
+        "Details are distributed across the frame; the dark sky is the main relatively uniform area.",
+        "The husky team, musher, sled, and snowy forest trail closely match the requested subject."
+      ],
+      "cost_usd": 0.034,
+      "warmth": -0.031,
+      "style": "ukiyoe",
+      "palette": "cold_blue",
+      "season": "winter",
+      "puzzle": {
+        "sharpness": 526.6,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.062,
+        "dominant_tone": 0.456
+      }
+    },
+    {
+      "id": "winter_snow_covered_01",
+      "quality": "medium",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Rich, varied detail spans the entire frame.",
+        "Distinct plants, tools, window frames, and snow textures make pieces easy to differentiate.",
+        "Clear central gardener and lively greenhouse scene are engaging to assemble."
+      ],
+      "cost_usd": 0.034,
+      "warmth": 0.071,
+      "style": "vintage_book",
+      "palette": "warm",
+      "season": "winter",
+      "puzzle": {
+        "sharpness": 348.4,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.125,
+        "dominant_tone": 0.433
+      }
+    },
+    {
+      "id": "winter_village_cobbler_01",
+      "quality": "medium",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Fine detail and varied textures cover nearly the entire frame.",
+        "Distinctive faces, skates, tools, wood grain, and snowy village details make pieces easy to differentiate.",
+        "The scene clearly depicts a cobbler repairing a bright skate beside a stove, with customers at the snowy doorway."
+      ],
+      "cost_usd": 0.034,
+      "warmth": 0.356,
+      "style": "vintage_book",
+      "palette": "warm",
+      "season": "winter",
+      "puzzle": {
+        "sharpness": 305.0,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.042,
+        "dominant_tone": 0.721
+      }
+    }
+  ],
+  "rejected_items": [
+    {
+      "id": "winter_baker_carries_01",
+      "puzzle": {
+        "sharpness": 505.3,
+        "flat_fraction": 0.0,
+        "flat_cells": 0,
+        "cells": 48,
+        "color_zones": 8,
+        "min_cell_detail": 274.9,
+        "twin_fraction": 0.146,
+        "dominant_tone": 0.525,
+        "ok": true,
+        "reasons": []
+      },
+      "thumb": "pool/rejected/previews/winter_baker_carries_01.webp",
+      "qc": {
+        "score": 9,
+        "assemble_interest": 9,
+        "indistinct_zones": [
+          "upper-right night sky"
+        ],
+        "reasons": [
+          "Rich, varied details fill nearly the entire frame, from blossoms and rooftops to shop windows, stones, and clothing.",
+          "The baker and tray of steaming rolls are clear focal points in a lively snow-dusted alley.",
+          "A patch of dark, relatively plain sky in the upper right offers fewer visual clues."
+        ],
+        "flaws": {
+          "anatomy": false,
+          "text": false,
+          "collage": false,
+          "flat_zones": true
+        },
+        "style_match": 9,
+        "theme_match": 10,
+        "title_ru": "Булочник в снежном пер",
+        "title_en": "Baker in a Snowy Lane",
+        "tags": [
+          "winter",
+          "baker",
+          "bread",
+          "japan",
+          "lanterns",
+          "snow",
+          "ukiyoe"
+        ],
+        "style": "ukiyoe",
+        "palette": "warm",
+        "time_of_day": "night",
+        "season": "winter",
+        "season_expected": "winter",
+        "season_mismatch": false,
+        "qc_in": 2298,
+        "qc_out": 730
+      }
+    }
+  ],
+  "reserved_items": [
+    {
+      "id": "winter_squirrel_gathers_01",
+      "style": "photo",
+      "palette": "green",
+      "warmth": 0.099,
+      "category": "seasonal",
+      "score": 9,
+      "thumb": "pool/reserve/previews/winter_squirrel_gathers_01.webp",
+      "puzzle": {
+        "sharpness": 436.1,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.0,
+        "dominant_tone": 0.353
+      }
+    }
+  ]
+}
