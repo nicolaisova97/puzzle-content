@@ -1,7 +1,7 @@
 {
   "schema": "snappuzzle.catalog/1",
   "base_url": "https://nicolaisova97.github.io/puzzle-content/",
-  "count": 33,
+  "count": 34,
   "items": [
     {
       "id": "winter_snowy_forest_01",
@@ -1294,6 +1294,44 @@
       "quality": "high",
       "warmth": 0.08,
       "theme": "winter"
+    },
+    {
+      "id": "new_year_neighbors_gather_02",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Ёлка на площади",
+        "en": "Town Square Tree"
+      },
+      "tags": [
+        "new year",
+        "fir tree",
+        "lanterns",
+        "town square",
+        "snow",
+        "crowd"
+      ],
+      "difficulty": "medium",
+      "price": 150,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/new_year_neighbors_gather_02.webp",
+        "thumb": "previews/new_year_neighbors_gather_02.webp"
+      },
+      "style": "folk",
+      "palette": "warm",
+      "time_of_day": "night",
+      "warmth": 0.1,
+      "theme": "new_year"
     }
   ]
 }

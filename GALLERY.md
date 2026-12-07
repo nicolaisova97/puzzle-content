@@ -13,7 +13,7 @@ Comment on this PR with, e.g. `reject: id1, id2` to drop those pictures. **Merge
 | preview | id (copy to reject) | title | style · palette · time | quality | AI | assemble | puzzle (sharp·flat·zones·twin·tone) | warmth |
 |---|---|---|---|---|---|---|---|---|
 | <img src="site/previews/new_year_clockmakers_works_01.webp" width="150"> | `new_year_clockmakers_works_01` | Новогодний часовой дво / Clockwork New Year | painterly · warm · day | **high** | 9/10 | 9/10 | 193.1·0.0·8·0.521·0.453 | 0.251 |
-| <img src="site/previews/new_year_neighbors_gather_01.webp" width="150"> | `new_year_neighbors_gather_01` | Зимняя площадь / Winter Square | folk · warm · day | **high** | 9/10 | 9/10 | 745.7·0.0·8·0.0·0.277 | 0.1 |
+| <img src="site/previews/new_year_neighbors_gather_02.webp" width="150"> | `new_year_neighbors_gather_02` | Ёлка на площади / Town Square Tree | naive_poster · warm · night | **high** | 9/10 | 9/10 | 745.7·0.0·8·0.0·0.277 | 0.1 |
 | <img src="site/previews/new_year_canal_side_01.webp" width="150"> | `new_year_canal_side_01` | Канал в полночь / Midnight Canal | folk · cold_blue · night | **high** | 9/10 | 9/10 | 748.8·0.0·8·0.0·0.31 | 0.026 |
 | <img src="site/previews/winter_snowbound_railway_01.webp" width="150"> | `winter_snowbound_railway_01` | Зимний поезд / Winter Platform | vintage_book · cold_blue · day | **high** | 9/10 | 9/10 | 892.3·0.0·8·0.0·0.404 | 0.08 |
 
