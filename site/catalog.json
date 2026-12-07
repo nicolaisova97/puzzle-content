@@ -1,7 +1,7 @@
 {
   "schema": "snappuzzle.catalog/1",
   "base_url": "https://nicolaisova97.github.io/puzzle-content/",
-  "count": 22,
+  "count": 30,
   "items": [
     {
       "id": "winter_snowy_forest_01",
@@ -886,6 +886,294 @@
       "quality": "high",
       "warmth": 0.201,
       "theme": "winter"
+    },
+    {
+      "id": "new_year_brass_band_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Духовой оркестр",
+        "en": "Brass Band"
+      },
+      "tags": [
+        "brass band",
+        "new year",
+        "station",
+        "garlands",
+        "music",
+        "night"
+      ],
+      "difficulty": "medium",
+      "price": 120,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/new_year_brass_band_01.webp",
+        "thumb": "previews/new_year_brass_band_01.webp"
+      },
+      "palette": "warm",
+      "warmth": 0.089,
+      "theme": "new_year"
+    },
+    {
+      "id": "winter_visitors_wander_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Оранжерея зимой",
+        "en": "Winter Conservatory"
+      },
+      "tags": [
+        "conservatory",
+        "citrus",
+        "plants",
+        "winter",
+        "glass",
+        "visitors"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/winter_visitors_wander_01.webp",
+        "thumb": "previews/winter_visitors_wander_01.webp"
+      },
+      "palette": "warm",
+      "warmth": 0.108,
+      "theme": "winter"
+    },
+    {
+      "id": "food_colorful_candy_01",
+      "category": "food",
+      "category_label": {
+        "ru": "Еда и уют",
+        "en": "Food"
+      },
+      "title": {
+        "ru": "Карамельная",
+        "en": "Candy Workshop"
+      },
+      "tags": [
+        "candy",
+        "sweets",
+        "confectionery",
+        "molds",
+        "sugar",
+        "colorful"
+      ],
+      "difficulty": "medium",
+      "price": 150,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/food_colorful_candy_01.webp",
+        "thumb": "previews/food_colorful_candy_01.webp"
+      },
+      "palette": "warm",
+      "warmth": 0.174,
+      "theme": "food"
+    },
+    {
+      "id": "food_sushi_chef_01",
+      "category": "food",
+      "category_label": {
+        "ru": "Еда и уют",
+        "en": "Food"
+      },
+      "title": {
+        "ru": "Суши-мастер",
+        "en": "Sushi Chef"
+      },
+      "tags": [
+        "sushi",
+        "chef",
+        "nigiri",
+        "rice",
+        "bamboo",
+        "japanese"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/food_sushi_chef_01.webp",
+        "thumb": "previews/food_sushi_chef_01.webp"
+      },
+      "palette": "warm",
+      "warmth": 0.125,
+      "theme": "food"
+    },
+    {
+      "id": "food_pastry_chef_01",
+      "category": "food",
+      "category_label": {
+        "ru": "Еда и уют",
+        "en": "Food"
+      },
+      "title": {
+        "ru": "Кондитер",
+        "en": "Pastry Chef"
+      },
+      "tags": [
+        "pastry",
+        "chef",
+        "tarts",
+        "cream",
+        "berries",
+        "baking"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/food_pastry_chef_01.webp",
+        "thumb": "previews/food_pastry_chef_01.webp"
+      },
+      "palette": "warm",
+      "warmth": 0.122,
+      "theme": "food"
+    },
+    {
+      "id": "food_baker_pulls_01",
+      "category": "food",
+      "category_label": {
+        "ru": "Еда и уют",
+        "en": "Food"
+      },
+      "title": {
+        "ru": "Пекарь у печи",
+        "en": "Baker at the Oven"
+      },
+      "tags": [
+        "baker",
+        "bread",
+        "oven",
+        "loaves",
+        "bakery",
+        "flour"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/food_baker_pulls_01.webp",
+        "thumb": "previews/food_baker_pulls_01.webp"
+      },
+      "palette": "warm",
+      "warmth": 0.082,
+      "theme": "food"
+    },
+    {
+      "id": "flowers_glasshouse_bench_01",
+      "category": "flowers",
+      "category_label": {
+        "ru": "Цветы",
+        "en": "Flowers"
+      },
+      "title": {
+        "ru": "Скамья в оранжерее",
+        "en": "Glasshouse Bench"
+      },
+      "tags": [
+        "orchids",
+        "glasshouse",
+        "plants",
+        "pots",
+        "greenhouse",
+        "flowers"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/flowers_glasshouse_bench_01.webp",
+        "thumb": "previews/flowers_glasshouse_bench_01.webp"
+      },
+      "palette": "warm",
+      "warmth": 0.139,
+      "theme": "flowers"
+    },
+    {
+      "id": "flowers_botanists_crowded_01",
+      "category": "flowers",
+      "category_label": {
+        "ru": "Цветы",
+        "en": "Flowers"
+      },
+      "title": {
+        "ru": "Стол ботаника",
+        "en": "Botanist's Table"
+      },
+      "tags": [
+        "botanist",
+        "flowers",
+        "seeds",
+        "pressed",
+        "worktable",
+        "plants"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/flowers_botanists_crowded_01.webp",
+        "thumb": "previews/flowers_botanists_crowded_01.webp"
+      },
+      "palette": "warm",
+      "warmth": 0.082,
+      "theme": "flowers"
     }
   ]
 }
