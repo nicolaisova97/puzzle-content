@@ -12,56 +12,61 @@ schema: snappuzzle.content.styles/1
 # `weight` controls how often a style appears in a batch (photo is the most
 # common, so it gets 2× the share). Styles are expanded by weight, then rotated.
 styles:
+# Weights favour styles that read as CRISP, high-contrast puzzles (criterion #1):
+# photo (sharp only), ukiyoe, vintage_book and folk get the higher share;
+# watercolor and stained_glass are lowered and only ever asked for WITH strong
+# contrast + saturation (pale/airy washes make poor puzzles).
   - key: photo
     label_ru: "Фото"
     label_en: "Photo"
     weight: 2
     prompt: >-
-      realistic high-detail photograph, natural light, sharp focus, documentary
-      landscape / wildlife / city photography
+      realistic high-detail photograph, tack-sharp focus, strong micro-contrast,
+      crisp clean edges, documentary landscape / wildlife / city photography
+  - key: ukiyoe
+    label_ru: "Гравюра"
+    label_en: "Woodblock"
+    weight: 2
+    prompt: >-
+      Japanese ukiyo-e woodblock print, flat saturated colour fields, crisp fine
+      outlines, clear defined shapes, stylised waves and clouds
+  - key: vintage_book
+    label_ru: "Книжная"
+    label_en: "Vintage book"
+    weight: 2
+    prompt: >-
+      vintage mid-century children's book illustration, flat gouache shapes,
+      bold defined outlines, limited but saturated ink palette, textured paper
+  - key: folk
+    label_ru: "Орнамент"
+    label_en: "Folk art"
+    weight: 2
+    prompt: >-
+      bright folk-art ornamental style, symmetrical decorative patterns, bold
+      saturated colours, crisp naive shapes with clear outlines
   - key: painterly
     label_ru: "Живопись"
     label_en: "Painterly"
     weight: 1
     prompt: >-
-      detailed cosy painterly illustration, visible brushwork, rich small
-      details, storybook feel
+      detailed cosy painterly illustration, confident brushwork, strong local
+      contrast, rich small details, storybook feel, clearly defined forms
   - key: watercolor
     label_ru: "Акварель"
     label_en: "Watercolor"
     weight: 1
+    # Lowered share + ONLY with strong contrast/saturation (no pale airy washes).
     prompt: >-
-      delicate watercolour painting, soft washes and paper texture, fine ink
-      linework, airy
-  - key: vintage_book
-    label_ru: "Книжная"
-    label_en: "Vintage book"
-    weight: 1
-    prompt: >-
-      vintage mid-century children's book illustration, flat gouache shapes,
-      limited ink palette, textured paper
-  - key: ukiyoe
-    label_ru: "Гравюра"
-    label_en: "Woodblock"
-    weight: 1
-    prompt: >-
-      Japanese ukiyo-e woodblock print, flat colour fields, fine outlines,
-      stylised waves and clouds
-  - key: folk
-    label_ru: "Орнамент"
-    label_en: "Folk art"
-    weight: 1
-    prompt: >-
-      bright folk-art ornamental style, symmetrical decorative patterns, bold
-      saturated colours, naive shapes
+      watercolour painting with STRONG saturated washes and crisp dark ink
+      linework, high contrast, clearly defined edges — not pale, not airy
   - key: stained_glass
     label_ru: "Витраж"
     label_en: "Stained glass"
     weight: 1
-    # Soft contrast: muted glass tones, THIN pale leading — no harsh black outline.
+    # Lowered share + high contrast/saturation (jewel tones, clear leading).
     prompt: >-
-      soft stained-glass mosaic, muted pastel glass panes, thin pale-grey leading
-      lines (no harsh black outline), gentle low contrast, geometric segmentation
+      high-contrast stained-glass mosaic, saturated jewel-tone glass panes, clear
+      well-defined leading, strong colour separation, crisp geometric segmentation
 
 # Palettes rotate so cold/green/pastel/night/snow dominate; warm is capped.
 palettes:
@@ -108,15 +113,17 @@ times:
   - key: night
     label_ru: "Ночь"
     label_en: "Night"
-    prompt: "night scene, artificial or moon light, dark sky"
-  - key: fog
-    label_ru: "Туман"
-    label_en: "Fog"
-    prompt: "foggy atmosphere, low contrast, muted tones, depth haze"
+    prompt: "night scene, crisp artificial or moon light, clear dark sky, no haze"
   - key: snow
     label_ru: "Снег"
     label_en: "Snow"
-    prompt: "snowfall, overcast sky, cold diffuse light"
+    # Fresh snow ON THE GROUND, not falling-snow haze over the scene.
+    prompt: >-
+      fresh snow lying on the ground, clear crisp cold daylight, clean air (no
+      falling-snow blur, no mist)
+# NOTE: "fog" is intentionally NOT a generation time-of-day — fog/haze/mist is
+# forbidden (it kills puzzle contrast). "fog" stays a VALID detected value in the
+# QC judge only, so an image that drifts hazy is caught, not requested.
 
 # Viewpoints rotate so it's not always an eye-level landscape. "underwater" is
 # SEA-ONLY (the pipeline skips it for non-sea themes — no village-underwater

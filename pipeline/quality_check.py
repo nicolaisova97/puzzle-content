@@ -12,24 +12,50 @@ import base64
 import hashlib
 import json
 
-from . import config
+from . import config, puzzle_check
 from .utils import slugify
 
 _SYSTEM = (
     "You rate images that will become JIGSAW PUZZLES shown in portrait 2:3. "
-    "Puzzles need rich fine detail everywhere and NO large flat/solid areas. "
-    "Return STRICT JSON only."
+    "Criterion #1 is whether the picture is INTERESTING and feasible to ASSEMBLE: "
+    "detail must be spread across the WHOLE frame with NO large flat/solid/hazy "
+    "areas where pieces would be indistinguishable. A magenta grid is drawn over "
+    "the image only to help you judge per-cell piece distinctness — ignore the "
+    "grid lines themselves as picture content. Return STRICT JSON only."
 )
+
+# Which season a theme implies; used to reject off-season scenes (e.g. a summer
+# harbour in a winter batch). Themes not listed impose no season constraint.
+THEME_SEASON = {
+    "winter": "winter", "new_year": "winter", "christmas": "winter",
+    "spring": "spring", "easter": "spring",
+    "summer": "summer",
+    "autumn": "autumn", "halloween": "autumn",
+}
 
 
 def _instruction(spec) -> str:
+    expected = THEME_SEASON.get(spec.theme)
+    season_line = (
+        f"season (one of: winter, spring, summer, autumn, none — the season the "
+        f"SCENE ACTUALLY DEPICTS; the batch theme is {spec.theme!r} which expects "
+        f"'{expected}', so flag a mismatch honestly). "
+        if expected else
+        "season (one of: winter, spring, summer, autumn, none — the season "
+        "actually depicted). ")
     return (
         "Assess this image and return JSON with keys: "
         "score (integer 1-10 overall suitability as a detailed puzzle), "
+        "assemble_interest (integer 0-10: how interesting AND feasible to piece "
+        "together as a jigsaw — high only if detail covers the whole frame and "
+        "pieces would be distinguishable), "
+        "indistinct_zones (array of short strings naming regions/grid cells where "
+        "pieces would be nearly identical, e.g. 'top sky', 'bottom water'; empty "
+        "if none), "
         "reasons (array of short strings), "
         "flaws: {anatomy: bool (bad hands/paws/faces), text: bool (any letters/"
         "watermark/logo), collage: bool (collage/frame/split), flat_zones: bool "
-        "(large plain areas bad for a puzzle)}, "
+        "(large plain/flat/hazy areas bad for a puzzle)}, "
         "style_match (0-10 vs requested style), theme_match (0-10 vs subject), "
         "title_ru (<=22 chars, no quotes), title_en (<=22 chars), "
         "tags (array of 5-8 lowercase english keywords), "
@@ -37,7 +63,8 @@ def _instruction(spec) -> str:
         "style (one of: painterly, watercolor, photo, vintage_book, "
         "stained_glass, ukiyoe, folk), "
         "palette (one of: cold_blue, green, pastel, night, snow_white, warm), "
-        "time_of_day (one of: morning, day, evening, night, fog, snow). "
+        "time_of_day (one of: morning, day, evening, night, fog, snow), "
+        + season_line +
         f"Requested subject (for context only): {spec.subject!r}."
     )
 
@@ -46,6 +73,7 @@ VALID_STYLE = {"painterly", "watercolor", "photo", "vintage_book",
                "stained_glass", "ukiyoe", "folk"}
 VALID_PALETTE = {"cold_blue", "green", "pastel", "night", "snow_white", "warm"}
 VALID_TIME = {"morning", "day", "evening", "night", "fog", "snow"}
+VALID_SEASON = {"winter", "spring", "summer", "autumn", "none"}
 
 
 def assess(image_bytes: bytes, spec, *, dry_run: bool = False) -> dict:
@@ -54,7 +82,10 @@ def assess(image_bytes: bytes, spec, *, dry_run: bool = False) -> dict:
     try:
         from openai import OpenAI
         client = OpenAI()
-        b64 = base64.b64encode(image_bytes).decode()
+        # Show the judge the image with the puzzle grid drawn on, so it can point
+        # at cells whose pieces would be indistinguishable.
+        graded = puzzle_check.grid_overlay(image_bytes)
+        b64 = base64.b64encode(graded).decode()
         # Current models use the Responses API with input_image (base64 data URL).
         resp = client.responses.create(
             model=config.QC_MODEL,
@@ -87,19 +118,29 @@ def _stub(image_bytes: bytes, spec) -> dict:
     words = [w for w in slugify(spec.subject).split("_") if len(w) > 2][:6]
     return _normalise({
         "score": score,
+        "assemble_interest": 5 + (seed % 6),  # 5..10; some below the min
+        "indistinct_zones": [],
         "reasons": ["dry-run stub assessment"],
         "flaws": flaws,
         "style_match": 8, "theme_match": 8,
         "title_ru": f"{spec.category_ru}"[:22],
         "title_en": " ".join(words[:3]).title()[:22] or "Puzzle",
         "tags": words or [spec.category],
+        "season": THEME_SEASON.get(spec.theme, "none"),
     }, spec)
 
 
 def _normalise(d: dict, spec) -> dict:
     flaws = d.get("flaws", {}) or {}
+    season = _pick(d.get("season"), VALID_SEASON, "none")
+    expected = THEME_SEASON.get(spec.theme)
+    # Off-season: the scene depicts a real season that contradicts the batch's.
+    season_mismatch = bool(expected and season not in ("none", expected))
     return {
         "score": int(d.get("score", 0)),
+        "assemble_interest": int(d.get("assemble_interest",
+                                       d.get("score", 0))),
+        "indistinct_zones": [str(z) for z in d.get("indistinct_zones", [])][:8],
         "reasons": list(d.get("reasons", []))[:6],
         "flaws": {
             "anatomy": bool(flaws.get("anatomy", False)),
@@ -116,6 +157,9 @@ def _normalise(d: dict, spec) -> dict:
         "style": _pick(d.get("style"), VALID_STYLE, spec.style["key"]),
         "palette": _pick(d.get("palette"), VALID_PALETTE, spec.palette["key"]),
         "time_of_day": _pick(d.get("time_of_day"), VALID_TIME, spec.time["key"]),
+        "season": season,
+        "season_expected": expected,
+        "season_mismatch": season_mismatch,
         "qc_in": 0, "qc_out": 0,
     }
 
@@ -130,19 +174,26 @@ def _soft_pass(spec, err: str) -> dict:
     words = [w for w in slugify(spec.subject).split("_") if len(w) > 2][:6]
     out = _normalise({
         "score": int(config.QC_THRESHOLD),
+        "assemble_interest": int(config.PUZZLE_MIN_ASSEMBLE_INTEREST),
         "reasons": [f"QC model unavailable ({err[:80]}) — visual review only"],
         "flaws": {},
         "style_match": 0, "theme_match": 0,
         "title_ru": spec.category_ru[:22],
         "title_en": " ".join(words[:3]).title()[:22] or "Puzzle",
         "tags": words or [spec.category],
+        "season": THEME_SEASON.get(spec.theme, "none"),
     }, spec)
     return out
 
 
 def passed(assessment: dict) -> bool:
-    """A hard flaw (text/collage/anatomy) always fails; else score vs threshold."""
+    """Reject on a hard flaw (text/collage/anatomy/flat), an off-season scene, a
+    low assemble-interest, or a score below threshold."""
     f = assessment["flaws"]
-    if f["text"] or f["collage"] or f["anatomy"]:
+    if f["text"] or f["collage"] or f["anatomy"] or f["flat_zones"]:
+        return False
+    if assessment.get("season_mismatch"):
+        return False
+    if assessment.get("assemble_interest", 10) < config.PUZZLE_MIN_ASSEMBLE_INTEREST:
         return False
     return assessment["score"] >= config.QC_THRESHOLD

@@ -14,7 +14,7 @@ import json
 import math
 import os
 
-from . import catalog_writer, config, gallery
+from . import catalog_writer, config, gallery, puzzle_check
 from .generate import Budget, BudgetExceeded, generate_image
 from .prompts import build_batch
 from .providers import get_provider
@@ -102,20 +102,38 @@ def run(args) -> dict:
     stopped = None
 
     for spec, quality, eid in jobs:
+        attempts = 1 + config.QC_MAX_REGEN
+        res = qc = pz = None
         try:
-            res = generate_image(provider, spec, budget, quality=quality)
-            qc = assess(res.image_bytes, spec, dry_run=args.dry_run)
-            qc_in += qc.get("qc_in", 0); qc_out += qc.get("qc_out", 0)
-            if not passed(qc):
-                res = generate_image(provider, spec, budget, quality=quality)
+            for attempt in range(attempts):
+                res = generate_image(provider, spec, budget, quality=quality,
+                                     size=args.size)
+                # Cheap LOCAL puzzle-ability gate FIRST (no API spend): reject
+                # blurry/hazy/flat frames before paying the vision judge.
+                pz = puzzle_check.assess_puzzle(res.image_bytes,
+                                                dry_run=args.dry_run)
+                if not pz["ok"]:
+                    qc = None
+                    if attempt < attempts - 1:
+                        continue  # regenerate; skip the paid QC for this try
+                    break
                 qc = assess(res.image_bytes, spec, dry_run=args.dry_run)
                 qc_in += qc.get("qc_in", 0); qc_out += qc.get("qc_out", 0)
+                if passed(qc):
+                    break
         except BudgetExceeded as e:
             stopped = str(e)
             break
 
-        if not passed(qc):
-            rejected.append({"id": eid, "qc": qc})
+        if pz is None or not pz["ok"]:
+            rejected.append({"id": eid, "puzzle": pz, "qc": {
+                "score": None, "reasons":
+                ["puzzle pre-check: " + "; ".join(pz["reasons"])] if pz
+                else ["no image"]}})
+            continue
+        if qc is None or not passed(qc):
+            rejected.append({"id": eid, "puzzle": pz,
+                             "qc": qc or {"score": None, "reasons": ["rejected"]}})
             continue
 
         # One title per subject: the first accepted variant sets it; its pair
@@ -136,6 +154,7 @@ def run(args) -> dict:
         entry = catalog_writer.entry(spec, qc, entry_id=eid, full_rel=full_rel,
                                      thumb_rel=thumb_rel, warmth=w, quality=quality)
         entry["_qc"] = qc
+        entry["_puzzle"] = pz
         entry["_cost"] = round(res.cost_usd, 4)
         accepted.append(entry)
 
@@ -145,7 +164,7 @@ def run(args) -> dict:
     report = {
         "generated_at": dt.datetime.now().isoformat(timespec="seconds"),
         "provider": provider.key, "model": config.IMAGE_MODEL,
-        "quality": args.compare or args.quality, "size": config.IMAGE_SIZE,
+        "quality": args.compare or args.quality, "size": args.size,
         "qc_model": config.QC_MODEL,
         "cost_usd": round(budget.spent_usd + qc_cost, 4),
         "image_cost_usd": round(budget.spent_usd, 4),
@@ -162,9 +181,14 @@ def run(args) -> dict:
                        "chosen": i.chosen, "note": i.note} for i in cd_ideas],
         },
         "per_image": [{"id": e["id"], "quality": e.get("quality"),
-                       "score": e["_qc"]["score"], "reasons": e["_qc"]["reasons"],
+                       "score": e["_qc"]["score"],
+                       "assemble_interest": e["_qc"].get("assemble_interest"),
+                       "reasons": e["_qc"]["reasons"],
                        "cost_usd": e.get("_cost"), "warmth": e["warmth"],
-                       "style": e["style"], "palette": e["palette"]}
+                       "style": e["style"], "palette": e["palette"],
+                       "season": e["_qc"].get("season"),
+                       "puzzle": {k: e["_puzzle"].get(k) for k in
+                                  ("sharpness", "flat_fraction", "color_zones")}}
                       for e in accepted],
         "rejected_items": rejected,
     }
@@ -230,6 +254,9 @@ def main():
                    help="force theme keys (e.g. winter new_year); default = by date")
     p.add_argument("--provider", default=config.IMAGE_PROVIDER)
     p.add_argument("--quality", default=config.IMAGE_QUALITY)
+    p.add_argument("--size", default=config.IMAGE_SIZE,
+                   help="1024x1536 (std) | 1536x2304 (150+ pieces) | "
+                        "2048x3072 (experimental, long edge >2560)")
     p.add_argument("--compare", default=None,
                    help="comma qualities to pair per subject, e.g. 'medium,high'")
     p.add_argument("--no-ideas", action="store_true",

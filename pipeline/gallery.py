@@ -41,21 +41,25 @@ def render_gallery(accepted: list[dict], rejected: list[dict], summary: dict,
          "## Reject from your phone\n",
          "Comment on this PR with, e.g. `reject: id1, id2` to drop those pictures. "
          "**Merge = approve the rest.**\n",
-         "| preview | id (copy to reject) | title | style · palette · time | quality | AI | warmth |",
-         "|---|---|---|---|---|---|---|"]
+         "| preview | id (copy to reject) | title | style · palette · time | quality | AI | assemble | puzzle (sharp·flat·zones) | warmth |",
+         "|---|---|---|---|---|---|---|---|---|"]
     for it in accepted:
         # GALLERY.md lives at the repo root; previews live under site/, so the
         # rendered path must be site/previews/... for GitHub (web + mobile).
         thumb = f"site/{it['files']['thumb']}"
         qc = it.get("_qc", {})
+        pz = it.get("_puzzle", {}) or {}
         L.append(
             f"| <img src=\"{thumb}\" width=\"150\"> | `{it['id']}` | "
             f"{it['title']['ru']} / {it['title']['en']} | "
             f"{it.get('style')} · {it.get('palette')} · {it.get('time_of_day')} | "
             f"**{it.get('quality')}** | {qc.get('score','?')}/10 | "
+            f"{qc.get('assemble_interest','?')}/10 | "
+            f"{pz.get('sharpness','?')}·{pz.get('flat_fraction','?')}·"
+            f"{pz.get('color_zones','?')} | "
             f"{it.get('warmth')} |")
     if rejected:
-        L.append("\n## Auto-rejected (below quality threshold)\n")
+        L.append("\n## Auto-rejected (puzzle pre-check or vision judge)\n")
         for r in rejected:
             L.append(f"- `{r['id']}` — score {r['qc'].get('score','?')}/10: "
                      f"{'; '.join(r['qc'].get('reasons', []))}")

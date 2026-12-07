@@ -22,9 +22,24 @@ _ID_STOPWORDS = {"with", "over", "under", "and", "the", "from", "into", "onto",
 NEGATIVE_BASE = (
     "text, letters, words, numbers, caption, signature, watermark, logo, frame, "
     "border, collage, split screen, UI, deformed hands, extra fingers, extra "
-    "limbs, distorted faces, blurry, low detail, large empty areas, plain background"
+    "limbs, distorted faces, blurry, low detail, large empty areas, plain "
+    # Criterion #1 (puzzle-ability): forbid the low-contrast / hazy looks that
+    # make pieces indistinguishable.
+    "background, fog, mist, haze, smoke, steam, atmospheric haze, depth haze, "
+    "bloom, glow, lens flare, soft focus, heavy falling snow over the scene, "
+    "whiteout, washed out, low contrast, monochrome, single flat colour field"
 )
 NEGATIVE_WARM_ONLY = "oversaturated yellow, sunset, golden hour"
+
+# Appended to EVERY positive prompt: a picture must be interesting to ASSEMBLE.
+PUZZLE_DIRECTIVE = (
+    "Crisp sharp focus, clean well-defined outlines, strong local contrast. "
+    "At least 3-4 clearly different colour zones (not monochrome). "
+    "2-4 recognisable anchor objects the eye can latch onto. "
+    "Distinct foreground, middle ground and background. "
+    "Rich fine detail across the whole frame, many small distinguishable "
+    "elements, no large empty or flat areas, no haze or blur."
+)
 
 
 @dataclass
@@ -210,8 +225,7 @@ def build_batch(count: int, *, forced_themes=None, when=None, seed=0,
             f"{subject}, {viewpoint}. "
             f"Style: {style['prompt']}. "
             f"Palette: {palette['prompt']}. Lighting: {time['prompt']}. "
-            "Rich fine detail across the whole frame, many small elements, no "
-            "large empty areas. Portrait 2:3 composition. Single scene."
+            f"{PUZZLE_DIRECTIVE} Portrait 2:3 composition. Single scene."
         )
 
         # Short, catalogue-style id: {theme}_{1-2 keywords}_{NN}, <=32 chars

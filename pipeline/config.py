@@ -16,6 +16,16 @@ IMAGE_MODEL = os.environ.get("IMAGE_MODEL", "gpt-image-2.6-sunburst")
 IMAGE_SIZE = os.environ.get("IMAGE_SIZE", "1024x1536")  # portrait 2:3
 IMAGE_QUALITY = os.environ.get("IMAGE_QUALITY", "high")  # low|medium|high|xhigh|max
 
+# gpt-image-2.6 accepts ARBITRARY WxH (both divisible by 16, aspect 1:3..3:1,
+# long edge <=3840 / <=8.29M px; a long edge >2560 is "experimental"). Larger
+# portrait sizes are native, so NO upscaling is needed for bigger puzzles:
+#   SIZE_STD   1024x1536 (~1.6MP) — default, fine up to ~100 pieces
+#   SIZE_LARGE 1536x2304 (~3.5MP) — non-experimental, for 150+ piece puzzles
+#   SIZE_MAX   2048x3072 (~6.3MP) — experimental (long edge >2560)
+SIZE_STD = "1024x1536"
+SIZE_LARGE = "1536x2304"
+SIZE_MAX = "2048x3072"
+
 # GPT-Image-2.6 bills per IMAGE OUTPUT TOKEN ($30 / 1M for sunburst & flare); the
 # real cost is computed from usage.output_tokens_details.image_tokens on each
 # response. OpenAI does not publish a flat per-image price, so the table below is
@@ -61,6 +71,25 @@ QC_MODEL = os.environ.get("QC_MODEL", "gpt-6-luna")
 QC_IN_PRICE = 0.10 / 1_000_000   # USD per input token
 QC_OUT_PRICE = 0.50 / 1_000_000  # USD per output token
 QC_THRESHOLD = float(os.environ.get("QC_THRESHOLD", "7"))  # 1..10, below = reject
+
+# ---- Puzzle-ability (cheap LOCAL pre-check, no API) -------------------------
+# Criterion #1: a picture must be INTERESTING TO ASSEMBLE. puzzle_check.py runs
+# before the paid vision judge and rejects blurry/hazy images and ones with big
+# flat/monochrome zones. The frame is cut into a ROWS x COLS grid (48 ~ a small
+# puzzle); a cell with Laplacian variance below CELL_FLAT_DETAIL is "flat".
+# Thresholds are relative scores calibrated on real PR #3/#4 batches.
+PUZZLE_GRID_ROWS = int(os.environ.get("PUZZLE_GRID_ROWS", "8"))
+PUZZLE_GRID_COLS = int(os.environ.get("PUZZLE_GRID_COLS", "6"))
+PUZZLE_MIN_SHARPNESS = float(os.environ.get("PUZZLE_MIN_SHARPNESS", "60"))
+PUZZLE_CELL_FLAT_DETAIL = float(os.environ.get("PUZZLE_CELL_FLAT_DETAIL", "40"))
+PUZZLE_MAX_FLAT_FRACTION = float(os.environ.get("PUZZLE_MAX_FLAT_FRACTION", "0.25"))
+PUZZLE_MIN_COLOR_ZONES = int(os.environ.get("PUZZLE_MIN_COLOR_ZONES", "3"))
+# The vision judge is shown the image with this grid overlaid so it can point at
+# cells whose pieces would be indistinguishable.
+JUDGE_GRID_ROWS = int(os.environ.get("JUDGE_GRID_ROWS", "6"))
+JUDGE_GRID_COLS = int(os.environ.get("JUDGE_GRID_COLS", "4"))
+PUZZLE_MIN_ASSEMBLE_INTEREST = float(
+    os.environ.get("PUZZLE_MIN_ASSEMBLE_INTEREST", "6"))  # judge 0-10, below=reject
 
 # ---- Creative director (idea step before generation) ------------------------
 CREATIVE_DIRECTOR = os.environ.get("CREATIVE_DIRECTOR", "1") not in ("0", "false")

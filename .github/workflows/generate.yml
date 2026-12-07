@@ -21,6 +21,10 @@ on:
         description: "Quality when not comparing (low/medium/high/xhigh/max)"
         required: false
         default: "high"
+      size:
+        description: "Image size: 1024x1536 (std) | 1536x2304 (150+ pieces) | 2048x3072 (experimental)"
+        required: false
+        default: "1024x1536"
       model:
         description: "Image model id"
         required: false
@@ -70,6 +74,7 @@ jobs:
           COUNT="${{ inputs.count }}"; COUNT="${COUNT:-6}"
           python -m pipeline.run --count "$COUNT" $THEMES $CMP $DRY \
             --quality "${{ inputs.quality || 'medium' }}" \
+            --size "${{ inputs.size || '1024x1536' }}" \
             --max-cost "${{ inputs.max_cost || '3' }}" \
             --max-images "${{ inputs.max_images || '12' }}"
 
