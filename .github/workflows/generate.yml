@@ -56,6 +56,12 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
 
+      - name: Snapshot the live catalogue (baseline for the uniqueness check)
+        run: |
+          if [ -f site/catalog.json ]; then
+            cp site/catalog.json "$RUNNER_TEMP/baseline_catalog.json"
+          fi
+
       - name: Run pipeline
         id: run
         env:
@@ -78,8 +84,10 @@ jobs:
             --max-cost "${{ inputs.max_cost || '3' }}" \
             --max-images "${{ inputs.max_images || '12' }}"
 
-      - name: Validate catalog format (fail the run if malformed)
-        run: python -m pipeline.validate_catalog site/catalog.json
+      - name: Validate catalog format + id-uniqueness vs the live catalogue
+        run: |
+          python -m pipeline.validate_catalog site/catalog.json \
+            "$RUNNER_TEMP/baseline_catalog.json"
 
       - name: Open pull request
         env:
@@ -91,6 +99,7 @@ jobs:
           git config user.email "content-bot@users.noreply.github.com"
           git checkout -b "$BRANCH"
           git add site GALLERY.md runs
+          [ -d pool ] && git add pool || true   # reserve/rejected, only if any
           if git diff --cached --quiet; then
             echo "No changes to propose."; exit 0
           fi

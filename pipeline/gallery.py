@@ -26,9 +26,11 @@ def diversity_summary(items: list[dict]) -> dict:
 
 
 def render_gallery(accepted: list[dict], rejected: list[dict], summary: dict,
-                   report: dict) -> str:
+                   report: dict, reserved: list[dict] | None = None) -> str:
+    reserved = reserved or []
     L = ["# Batch review\n",
          f"- Images: **{len(accepted)}** accepted"
+         f"{', **' + str(len(reserved)) + '** held in reserve (warm)' if reserved else ''}"
          f"{', ' + str(len(rejected)) + ' auto-rejected' if rejected else ''}.",
          f"- Run cost: **${report.get('cost_usd', 0):.3f}** "
          f"(cap ${report.get('cost_cap', config.MAX_COST_USD):.2f}), "
@@ -59,10 +61,31 @@ def render_gallery(accepted: list[dict], rejected: list[dict], summary: dict,
             f"{pz.get('color_zones','?')}·{pz.get('twin_fraction','?')}·"
             f"{pz.get('dominant_tone','?')} | "
             f"{it.get('warmth')} |")
+    if reserved:
+        L.append("\n## Резерв (тёплая палитра — НЕ публикуется; выбери вручную)\n")
+        L.append("Эти кадры прошли судью, но тёплые сверх лимита. Они в "
+                 "`pool/reserve/` и в каталог не попадают — назови id, чтобы "
+                 "опубликовать. (Категория «Еда» от лимита освобождена.)\n")
+        L.append("| preview | id | категория | style · palette | "
+                 "puzzle (sharp·flat·zones·twin·tone) | warmth |")
+        L.append("|---|---|---|---|---|---|")
+        for it in reserved:
+            thumb = it.get("_reserve_thumb") or f"pool/reserve/{it['files']['thumb']}"
+            pz = it.get("_puzzle", {}) or {}
+            L.append(
+                f"| <img src=\"{thumb}\" width=\"150\"> | `{it['id']}` | "
+                f"{it.get('category')} | {it.get('style')} · {it.get('palette')} | "
+                f"{pz.get('sharpness','?')}·{pz.get('flat_fraction','?')}·"
+                f"{pz.get('color_zones','?')}·{pz.get('twin_fraction','?')}·"
+                f"{pz.get('dominant_tone','?')} | {it.get('warmth')} |")
+
     if rejected:
         L.append("\n## Auto-rejected (puzzle pre-check or vision judge)\n")
+        L.append("Saved in `pool/rejected/` (not published) so you can review them.\n")
         for r in rejected:
-            L.append(f"- `{r['id']}` — score {r['qc'].get('score','?')}/10: "
+            thumb = r.get("thumb")
+            img = f"<img src=\"{thumb}\" width=\"110\"> " if thumb else ""
+            L.append(f"- {img}`{r['id']}` — score {r['qc'].get('score','?')}/10: "
                      f"{'; '.join(r['qc'].get('reasons', []))}")
 
     cd = report.get("creative_director") or {}
