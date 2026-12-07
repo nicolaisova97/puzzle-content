@@ -1,6 +1,6 @@
 # Batch review
 
-- Images: **7** accepted, 3 auto-rejected.
+- Images: **7** accepted, **2** held in reserve (warm palette), 1 auto-rejected.
 - Run cost: **$0.500** (cap $1.50), provider `openai`, model `gpt-image-2.6-sunburst`.
 - Warm palettes: **3/7** (cap 33%) — ⚠️ too warm.
 - Styles: {'photo': 2, 'ukiyoe': 2, 'vintage_book': 2, 'folk': 1}
@@ -22,9 +22,19 @@ Comment on this PR with, e.g. `reject: id1, id2` to drop those pictures. **Merge
 
 ## Auto-rejected (puzzle pre-check or vision judge)
 
-- `new_year_families_skate_01` — score 8/10: Rich details and varied colors cover most of the image.; Faces, clothing, lanterns, stalls, and branches provide strong piece clues.; Some broad areas of lightly textured ice and sky may be harder to assemble.
-- `winter_visitors_wander_01` — score 9/10: batch too warm — diversity backstop
-- `new_year_brass_band_01` — score 9/10: batch too warm — diversity backstop
+- `new_year_families_skate_01` — score 8/10: судья отметил большие плоские зоны (лёд и небо) — `flaws.flat_zones`. Оставлено отклонённым, как ты просил.
+
+## Резерв (тёплая палитра — НЕ публикуется; выбери отсюда вручную)
+
+Оба кадра прошли судью (AI 9/10) и были хороши, но тёплые — срезаны только
+diversity-бэкстопом, не по собираемости (twin/tone в норме). Перенесены в
+`pool/reserve/` (`images/<id>.webp` + `previews/`), в каталог не попадают. Назови
+id — верну в `site/` и опубликую.
+
+| preview | id | тема | сюжет |
+|---|---|---|---|
+| <img src="pool/reserve/previews/new_year_brass_band_01.webp" width="150"> | `new_year_brass_band_01` | new_year | brass band at midnight in a snow-dusted station concourse, garlands, glass roof |
+| <img src="pool/reserve/previews/winter_visitors_wander_01.webp" width="150"> | `winter_visitors_wander_01` | winter | visitors among citrus trees in a warmly lit conservatory on a snowy day |
 
 ## Creative director — 12/42 ideas chosen (`gpt-6-luna`)
 
