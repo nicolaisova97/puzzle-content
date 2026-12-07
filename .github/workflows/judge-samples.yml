@@ -14,7 +14,10 @@ jobs:
       - name: Run vision judge over 21 samples
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: python tools/judge_samples.py | tee -a "$GITHUB_STEP_SUMMARY"
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          set -o pipefail
+          python tools/judge_samples.py | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: judge-results
