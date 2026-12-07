@@ -1,7 +1,7 @@
 {
   "schema": "snappuzzle.catalog/1",
   "base_url": "https://nicolaisova97.github.io/puzzle-content/",
-  "count": 11,
+  "count": 15,
   "items": [
     {
       "id": "winter_snowy_forest_01",
@@ -444,6 +444,167 @@
         "ru": "Сезонное",
         "en": "Seasonal"
       }
+    },
+    {
+      "id": "flowers_night_blooming_01",
+      "category": "flowers",
+      "category_label": {
+        "ru": "Цветы",
+        "en": "Flowers"
+      },
+      "title": {
+        "ru": "Цветение в оранжерее",
+        "en": "Glasshouse Night Bloom"
+      },
+      "tags": [
+        "cereus",
+        "cactus",
+        "greenhouse",
+        "flowers",
+        "lantern",
+        "succulents",
+        "glasshouse"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/flowers_night_blooming_01.webp",
+        "thumb": "previews/flowers_night_blooming_01.webp"
+      },
+      "style": "photo",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "quality": "high",
+      "warmth": -0.1,
+      "theme": "flowers"
+    },
+    {
+      "id": "flowers_conservatorys_tile_01",
+      "category": "flowers",
+      "category_label": {
+        "ru": "Цветы",
+        "en": "Flowers"
+      },
+      "title": {
+        "ru": "Ночной фонтан",
+        "en": "Night Conservatory"
+      },
+      "tags": [
+        "conservatory",
+        "fountain",
+        "waterlilies",
+        "frog",
+        "ferns",
+        "flowers",
+        "tiles",
+        "night"
+      ],
+      "difficulty": "medium",
+      "price": 150,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/flowers_conservatorys_tile_01.webp",
+        "thumb": "previews/flowers_conservatorys_tile_01.webp"
+      },
+      "style": "vintage_book",
+      "palette": "warm",
+      "time_of_day": "night",
+      "quality": "high",
+      "warmth": 0.244,
+      "theme": "flowers"
+    },
+    {
+      "id": "food_street_cook_01",
+      "category": "food",
+      "category_label": {
+        "ru": "Еда и уют",
+        "en": "Food"
+      },
+      "title": {
+        "ru": "Лепёшки на рынке",
+        "en": "Market Flatbreads"
+      },
+      "tags": [
+        "street-food",
+        "flatbread",
+        "market",
+        "cook",
+        "spices",
+        "herbs",
+        "illustration"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/food_street_cook_01.webp",
+        "thumb": "previews/food_street_cook_01.webp"
+      },
+      "style": "vintage_book",
+      "palette": "warm",
+      "time_of_day": "day",
+      "quality": "high",
+      "warmth": 0.389,
+      "theme": "food"
+    },
+    {
+      "id": "food_cozy_supper_01",
+      "category": "food",
+      "category_label": {
+        "ru": "Еда и уют",
+        "en": "Food"
+      },
+      "title": {
+        "ru": "Зимний хот-пот",
+        "en": "Winter Hot Pot"
+      },
+      "tags": [
+        "hotpot",
+        "winter",
+        "food",
+        "mushrooms",
+        "tofu",
+        "greens",
+        "cozy"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/food_cozy_supper_01.webp",
+        "thumb": "previews/food_cozy_supper_01.webp"
+      },
+      "style": "painterly",
+      "palette": "warm",
+      "time_of_day": "day",
+      "quality": "high",
+      "warmth": 0.338,
+      "theme": "food"
     }
   ]
 }
