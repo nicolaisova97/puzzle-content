@@ -33,16 +33,34 @@ THEME_SEASON = {
     "autumn": "autumn", "halloween": "autumn",
 }
 
+# Season-neutral categories that must still never read as a particular season.
+# Flowers & Food are meant to be winter/neutral here — a summery scene (a sunny
+# lavender field, a beach picnic) is rejected even though no single season is
+# required. Maps theme -> set of seasons the SCENE must NOT depict.
+THEME_FORBID_SEASONS = {
+    "flowers": {"summer"},
+    "food": {"summer"},
+}
+
 
 def _instruction(spec) -> str:
     expected = THEME_SEASON.get(spec.theme)
-    season_line = (
-        f"season (one of: winter, spring, summer, autumn, none — the season the "
-        f"SCENE ACTUALLY DEPICTS; the batch theme is {spec.theme!r} which expects "
-        f"'{expected}', so flag a mismatch honestly). "
-        if expected else
-        "season (one of: winter, spring, summer, autumn, none — the season "
-        "actually depicted). ")
+    forbidden = THEME_FORBID_SEASONS.get(spec.theme, set())
+    if expected:
+        season_line = (
+            f"season (one of: winter, spring, summer, autumn, none — the season "
+            f"the SCENE ACTUALLY DEPICTS; the batch theme is {spec.theme!r} which "
+            f"expects '{expected}', so flag a mismatch honestly). ")
+    elif forbidden:
+        season_line = (
+            f"season (one of: winter, spring, summer, autumn, none — the season "
+            f"the SCENE ACTUALLY DEPICTS; the batch theme is {spec.theme!r} and "
+            f"must read as winter or season-neutral, NEVER {'/'.join(sorted(forbidden))} "
+            f"— report the depicted season honestly). ")
+    else:
+        season_line = (
+            "season (one of: winter, spring, summer, autumn, none — the season "
+            "actually depicted). ")
     return (
         "Assess this image and return JSON with keys: "
         "score (integer 1-10 overall suitability as a detailed puzzle), "
@@ -134,8 +152,12 @@ def _normalise(d: dict, spec) -> dict:
     flaws = d.get("flaws", {}) or {}
     season = _pick(d.get("season"), VALID_SEASON, "none")
     expected = THEME_SEASON.get(spec.theme)
-    # Off-season: the scene depicts a real season that contradicts the batch's.
-    season_mismatch = bool(expected and season not in ("none", expected))
+    forbidden = THEME_FORBID_SEASONS.get(spec.theme, set())
+    # Off-season: the scene depicts a real season that contradicts the batch's
+    # expected season, OR one the theme explicitly forbids (e.g. summer flowers).
+    season_mismatch = bool(
+        (expected and season not in ("none", expected))
+        or season in forbidden)
     return {
         "score": int(d.get("score", 0)),
         "assemble_interest": int(d.get("assemble_interest",

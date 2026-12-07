@@ -113,9 +113,13 @@ def active_themes(cal: dict, when: dt.date, forced: list[str] | None):
                 h = cal["holidays"][key]
                 out.append((key, h, h.get("available")))
             elif key in cal.get("categories", {}):
-                # a plain permanent category with generic subjects
-                out.append((key, {"category": key, "subjects": [
-                    f"a {key} scene rich in fine detail"]}, None))
+                # A permanent category: use its calendar subject seeds if it
+                # defines any (keeps a forced category on-season, e.g. winter /
+                # neutral flowers & food, never summer), else a generic subject.
+                cat = cal["categories"][key]
+                subs = cat.get("subjects") or [
+                    f"a {key} scene rich in fine detail"]
+                out.append((key, {"category": key, "subjects": subs}, None))
         return out
     # Seasonal for the month.
     for key, s in cal.get("seasons", {}).items():

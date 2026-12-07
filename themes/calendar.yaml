@@ -18,8 +18,28 @@ categories:
   cozy:     { ru: "Уют",      en: "Cozy" }
   cities:   { ru: "Города",   en: "Cities" }
   sea:      { ru: "Море",     en: "Sea" }
-  food:     { ru: "Еда и уют", en: "Food" }
-  flowers:  { ru: "Цветы",    en: "Flowers" }
+  food:
+    ru: "Еда и уют"
+    en: "Food"
+    # Winter / season-neutral seeds only (NO summer). Dense, varied, puzzle-rich
+    # tables and shelves — many small distinguishable items, no big flat zones.
+    subjects:
+      - laden winter tea table with gingerbread, citrus, nuts and spiced cocoa, top-down
+      - rustic kitchen shelf of jams, dried herbs, bread and patterned crockery, close detail
+      - bowl of steaming borscht with rye bread, pickles and garnishes on an embroidered cloth, top-down
+      - cosy breakfast spread of pastries, berries, honey and a patterned teapot, overhead view
+      - market stall of cheeses, preserves and winter root vegetables, dense varied produce
+  flowers:
+    ru: "Цветы"
+    en: "Flowers"
+    # Winter / season-neutral seeds only (NO summer). Dense indoor blooms and
+    # botanical arrangements — fine petal/leaf detail across the whole frame.
+    subjects:
+      - winter bouquet of frost-dusted eucalyptus, hellebores and red berries in a ceramic vase, close-up
+      - dried flowers, seed pods and pinecones arranged on a windowsill by a frosted pane
+      - ornate still life of amaryllis and paperwhites in bloom on a dark table, rich detail
+      - flower shop corner with potted cyclamen and poinsettias under soft indoor light
+      - dense pressed-botanical pattern of interlocking petals and leaves, no empty space
   fantasy:  { ru: "Фэнтези",  en: "Fantasy" }
   seasonal: { ru: "Сезонное", en: "Seasonal" }
 
