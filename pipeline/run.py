@@ -215,6 +215,12 @@ def run(args) -> dict:
                                     "reasons": ["provider refused (safety): " + reason],
                                     "flaws": {"provider_refused": True}}})
             continue
+        except Exception as e:  # noqa: BLE001
+            # ANY other failure (network, provider 5xx, a bug): do NOT lose the
+            # pictures already generated. Stop the loop, record why, and fall
+            # through to write the catalogue/report/gallery for what we have.
+            stopped = f"unexpected error ({type(e).__name__}): {e}"[:200]
+            break
 
         if pz is None or not pz["ok"]:
             rejected.append({"id": eid, "puzzle": pz, "thumb": _save_rejected(eid, res),

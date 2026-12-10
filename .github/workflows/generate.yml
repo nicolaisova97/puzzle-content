@@ -119,31 +119,55 @@ jobs:
           python -m pipeline.validate_catalog site/catalog.json \
             "$RUNNER_TEMP/baseline_catalog.json"
 
-      - name: Open pull request
-        env:
-          GH_TOKEN: ${{ github.token }}
+      # Save whatever was generated — even if the pipeline or validation step
+      # errored partway (if: always()). Pushing with retries so a single
+      # transient git/GitHub hiccup never throws away a batch of paid images.
+      - name: Commit & push whatever was generated
+        if: always()
+        id: push
         run: |
-          set -e
           BRANCH="content/$(date -u +%Y%m%d-%H%M%S)-${{ github.run_id }}"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
           git config user.name "content-bot"
           git config user.email "content-bot@users.noreply.github.com"
           git checkout -b "$BRANCH"
           git add site GALLERY.md runs
           [ -d pool ] && git add pool || true   # reserve/rejected, only if any
           if git diff --cached --quiet; then
-            echo "No changes to propose."; exit 0
+            echo "No changes to save."; echo "pushed=no" >> "$GITHUB_OUTPUT"; exit 0
           fi
           git commit -m "content: new batch ($(date -u +%F))"
-          git push origin "$BRANCH"
+          for a in 1 2 3; do
+            if git push origin "$BRANCH"; then
+              echo "pushed=yes" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            echo "push attempt $a failed; retrying in 15s"; sleep 15
+          done
+          echo "push failed after 3 attempts"; exit 1
+
+      - name: Open pull request (with retries)
+        if: always() && steps.push.outputs.pushed == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH="${{ steps.push.outputs.branch }}"
           python - <<'PY' > pr_body.md
           import json, glob
           r = json.load(open(sorted(glob.glob("runs/*/report.json"))[-1]))
-          d = r["diversity"]
-          print(f"Automated content batch — {d['count']} picture(s).\n")
-          print(f"- Cost: ${r['cost_usd']:.3f} / ${r['cost_cap']:.2f} cap · provider `{r['provider']}`")
-          print(f"- Warm palettes {d['warm']}/{d['count']} ({'balanced' if d['warm_ok'] else 'TOO WARM'})")
-          print(f"- Styles {d['by_style']}\n")
+          d = r.get("diversity", {})
+          print(f"Automated content batch — {d.get('count', r.get('accepted'))} picture(s).\n")
+          print(f"- Cost: ${r['cost_usd']:.3f} / ${r.get('cost_cap', 0):.2f} cap · provider `{r['provider']}`")
+          if r.get("stopped"):
+              print(f"- ⚠️ stopped early: {r['stopped']}")
+          print(f"- Accepted {r['accepted']} · rejected {r['rejected']} · reserved {r.get('reserved', 0)}\n")
           print("👉 Review the gallery in [`GALLERY.md`](./GALLERY.md).\n")
           print("Reject from your phone by commenting `reject: id1, id2`. **Merge to approve & publish.**")
           PY
-          gh pr create --title "Content batch $(date -u +%F)" --body-file pr_body.md --head "$BRANCH" --base main
+          for a in 1 2 3; do
+            if gh pr create --title "Content batch $(date -u +%F)" \
+                 --body-file pr_body.md --head "$BRANCH" --base main; then
+              exit 0
+            fi
+            echo "gh pr create attempt $a failed; retrying in 20s"; sleep 20
+          done
+          echo "::warning::PR creation failed after 3 attempts — branch $BRANCH is pushed; open the PR manually."
