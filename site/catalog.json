@@ -1,7 +1,7 @@
 {
   "schema": "snappuzzle.catalog/1",
   "base_url": "https://nicolaisova97.github.io/puzzle-content/",
-  "count": 44,
+  "count": 50,
   "items": [
     {
       "id": "winter_snowy_forest_01",
@@ -1764,6 +1764,265 @@
       "quality": "high",
       "warmth": 0.096,
       "theme": "winter"
+    },
+    {
+      "id": "wild_nature_natural_limest_01",
+      "category": "nature",
+      "category_label": {
+        "ru": "Природа",
+        "en": "Nature"
+      },
+      "title": {
+        "ru": "Золотой грот",
+        "en": "Golden Grotto"
+      },
+      "tags": [
+        "cavern",
+        "limestone",
+        "stalactites",
+        "mineral",
+        "water",
+        "plants",
+        "fantasy"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/wild_nature_natural_limest_01.webp",
+        "thumb": "previews/wild_nature_natural_limest_01.webp"
+      },
+      "style": "epic_fantasy_paint",
+      "palette": "warm",
+      "time_of_day": "day",
+      "composition_profile": "architectural",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied texture and color extend throughout the scene.",
+      "quality": "high",
+      "warmth": 0.258,
+      "theme": "wild_nature"
+    },
+    {
+      "id": "wildlife_troop_golden_01",
+      "category": "animals",
+      "category_label": {
+        "ru": "Животные",
+        "en": "Animals"
+      },
+      "title": {
+        "ru": "Золотые обезьяны",
+        "en": "Golden Monkeys"
+      },
+      "tags": [
+        "monkeys",
+        "forest",
+        "wildlife",
+        "mountains",
+        "autumn",
+        "waterfall",
+        "family"
+      ],
+      "difficulty": "medium",
+      "price": 150,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/wildlife_troop_golden_01.webp",
+        "thumb": "previews/wildlife_troop_golden_01.webp"
+      },
+      "style": "detailed_cartoon",
+      "palette": "warm",
+      "time_of_day": "day",
+      "composition_profile": "character_scene",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied detail spans nearly the entire image.",
+      "quality": "high",
+      "warmth": 0.273,
+      "theme": "wildlife"
+    },
+    {
+      "id": "wildlife_giant_manta_01",
+      "category": "animals",
+      "category_label": {
+        "ru": "Животные",
+        "en": "Animals"
+      },
+      "title": {
+        "ru": "Коралловый полет",
+        "en": "Coral Glide"
+      },
+      "tags": [
+        "manta ray",
+        "coral reef",
+        "underwater",
+        "tropical fish",
+        "sea turtle",
+        "ocean",
+        "marine life"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/wildlife_giant_manta_01.webp",
+        "thumb": "previews/wildlife_giant_manta_01.webp"
+      },
+      "style": "vintage_book",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "composition_profile": "panoramic",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied reef detail and textured water remain distinguishable throughout.",
+      "quality": "high",
+      "warmth": -0.044,
+      "theme": "wildlife"
+    },
+    {
+      "id": "winter_frozen_waterfall_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Ледяной водопад",
+        "en": "Frozen Cascade"
+      },
+      "tags": [
+        "waterfall",
+        "ice",
+        "cliff",
+        "maple",
+        "temple",
+        "woodblock",
+        "winter"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/winter_frozen_waterfall_01.webp",
+        "thumb": "previews/winter_frozen_waterfall_01.webp"
+      },
+      "style": "ukiyo_poster",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "composition_profile": "diagonal",
+      "max_pieces": 280,
+      "max_pieces_reason": "Detailed throughout, but the sky and repeated ice textures limit higher counts.",
+      "quality": "high",
+      "warmth": -0.024,
+      "theme": "winter"
+    },
+    {
+      "id": "cyberpunk_vertical_transit_01",
+      "category": "cities",
+      "category_label": {
+        "ru": "Города",
+        "en": "Cities"
+      },
+      "title": {
+        "ru": "Неоновый атриум",
+        "en": "Neon Atrium"
+      },
+      "tags": [
+        "cyberpunk",
+        "atrium",
+        "transit",
+        "neon",
+        "architecture",
+        "waterfall",
+        "garden",
+        "evening"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/cyberpunk_vertical_transit_01.webp",
+        "thumb": "previews/cyberpunk_vertical_transit_01.webp"
+      },
+      "style": "cyberpunk_neon",
+      "palette": "cold_blue",
+      "time_of_day": "evening",
+      "composition_profile": "symmetrical",
+      "max_pieces": 500,
+      "max_pieces_reason": "Dense architectural and botanical detail spans the frame; sky is the calmest are",
+      "quality": "high",
+      "warmth": -0.086,
+      "theme": "cyberpunk"
+    },
+    {
+      "id": "wild_nature_field_towering_01",
+      "category": "nature",
+      "category_label": {
+        "ru": "Природа",
+        "en": "Nature"
+      },
+      "title": {
+        "ru": "Город среди скал",
+        "en": "City Among the Spires"
+      },
+      "tags": [
+        "futuristic",
+        "city",
+        "sandstone",
+        "spires",
+        "neon",
+        "transit",
+        "crowds"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/wild_nature_field_towering_01.webp",
+        "thumb": "previews/wild_nature_field_towering_01.webp"
+      },
+      "style": "cyberpunk_neon",
+      "palette": "warm",
+      "time_of_day": "day",
+      "composition_profile": "symmetrical",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied detail reaches every edge, with only small calmer sky areas.",
+      "quality": "high",
+      "warmth": 0.068,
+      "theme": "wild_nature"
     }
   ]
 }
