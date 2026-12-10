@@ -45,6 +45,10 @@ on:
         description: "Max regenerations per picture (blank = default 1; 0 = exactly one generation each)"
         required: false
         default: ""
+      seed:
+        description: "Deterministic seed (rotates which styles/viewpoints a batch uses)"
+        required: false
+        default: "0"
       dry_run:
         description: "Dry run (no API, no cost — stub images)"
         type: boolean
@@ -94,7 +98,9 @@ jobs:
             export QC_MAX_REGEN="${{ inputs.max_regen }}"
           fi
           COUNT="${{ inputs.count }}"; COUNT="${COUNT:-6}"
+          SEED="${{ inputs.seed }}"; SEED="${SEED:-0}"
           python -m pipeline.run --count "$COUNT" $THEMES $STYLES $CMP $DRY \
+            --seed "$SEED" \
             --quality "${{ inputs.quality || 'medium' }}" \
             --size "${{ inputs.size || '1024x1536' }}" \
             --max-cost "${{ inputs.max_cost || '3' }}" \
