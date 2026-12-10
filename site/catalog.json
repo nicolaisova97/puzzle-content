@@ -1,7 +1,7 @@
 {
   "schema": "snappuzzle.catalog/1",
   "base_url": "https://nicolaisova97.github.io/puzzle-content/",
-  "count": 30,
+  "count": 34,
   "items": [
     {
       "id": "winter_snowy_forest_01",
@@ -1174,6 +1174,166 @@
       "palette": "warm",
       "warmth": 0.082,
       "theme": "flowers"
+    },
+    {
+      "id": "nature_snowy_mountain_01",
+      "category": "nature",
+      "category_label": {
+        "ru": "Природа",
+        "en": "Nature"
+      },
+      "title": {
+        "ru": "Лестница к храму",
+        "en": "Stairs to the Shrine"
+      },
+      "tags": [
+        "snow",
+        "shrine",
+        "staircase",
+        "lanterns",
+        "mountains",
+        "cherryblossoms",
+        "travellers"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/nature_snowy_mountain_01.webp",
+        "thumb": "previews/nature_snowy_mountain_01.webp"
+      },
+      "style": "anime_scenic",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "quality": "high",
+      "warmth": -0.008,
+      "theme": "nature"
+    },
+    {
+      "id": "fantasy_anubis_ornate_01",
+      "category": "fantasy",
+      "category_label": {
+        "ru": "Фэнтези",
+        "en": "Fantasy"
+      },
+      "title": {
+        "ru": "Анубис в зимнем храме",
+        "en": "Anubis Frost Temple"
+      },
+      "tags": [
+        "anubis",
+        "egyptian",
+        "temple",
+        "winter",
+        "mythology",
+        "armor",
+        "fantasy"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/fantasy_anubis_ornate_01.webp",
+        "thumb": "previews/fantasy_anubis_ornate_01.webp"
+      },
+      "style": "epic_fantasy_paint",
+      "palette": "warm",
+      "time_of_day": "evening",
+      "quality": "high",
+      "warmth": 0.113,
+      "theme": "fantasy"
+    },
+    {
+      "id": "cities_lively_snowy_01",
+      "category": "cities",
+      "category_label": {
+        "ru": "Города",
+        "en": "Cities"
+      },
+      "title": {
+        "ru": "Кошачий сыщик",
+        "en": "Snowy Cat Detective"
+      },
+      "tags": [
+        "snowy",
+        "night",
+        "city",
+        "cat",
+        "detective",
+        "market",
+        "neon"
+      ],
+      "difficulty": "medium",
+      "price": 150,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/cities_lively_snowy_01.webp",
+        "thumb": "previews/cities_lively_snowy_01.webp"
+      },
+      "style": "popart_comic",
+      "palette": "cold_blue",
+      "time_of_day": "night",
+      "quality": "high",
+      "warmth": 0.088,
+      "theme": "cities"
+    },
+    {
+      "id": "nature_majestic_stag_01",
+      "category": "nature",
+      "category_label": {
+        "ru": "Природа",
+        "en": "Nature"
+      },
+      "title": {
+        "ru": "Олень на закате",
+        "en": "Stag at Sunset"
+      },
+      "tags": [
+        "stag",
+        "mountains",
+        "snow",
+        "sunset",
+        "pine forest",
+        "winter",
+        "landscape"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/nature_majestic_stag_01.webp",
+        "thumb": "previews/nature_majestic_stag_01.webp"
+      },
+      "style": "vintage_book",
+      "palette": "cold_blue",
+      "time_of_day": "evening",
+      "quality": "high",
+      "warmth": 0.045,
+      "theme": "nature"
     }
   ]
 }

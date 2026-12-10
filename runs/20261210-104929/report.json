@@ -1,0 +1,394 @@
+{
+  "generated_at": "2026-12-10T10:49:29",
+  "provider": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "quality": "high",
+  "size": "1024x1536",
+  "qc_model": "gpt-6-luna",
+  "cost_usd": 0.3343,
+  "image_cost_usd": 0.3293,
+  "qc_cost_usd": 0.005,
+  "qc_tokens": {
+    "in": 19674,
+    "out": 6041
+  },
+  "cost_cap": 2.0,
+  "images": 8,
+  "image_cap": 8,
+  "stopped": null,
+  "accepted": 4,
+  "rejected": 4,
+  "reserved": 0,
+  "diversity": {
+    "count": 4,
+    "warm": 2,
+    "warm_fraction": 0.5,
+    "warm_cap": 0.333,
+    "warm_ok": false,
+    "by_style": {
+      "anime_scenic": 1,
+      "epic_fantasy_paint": 1,
+      "popart_comic": 1,
+      "vintage_book": 1
+    },
+    "by_palette": {
+      "cold_blue": 3,
+      "warm": 1
+    },
+    "by_time": {
+      "day": 1,
+      "evening": 2,
+      "night": 1
+    },
+    "mean_warmth": 0.059
+  },
+  "creative_director": {
+    "model": "gpt-6-luna",
+    "brainstormed": 0,
+    "chosen": 0,
+    "ideas": []
+  },
+  "per_image": [
+    {
+      "id": "nature_snowy_mountain_01",
+      "quality": "high",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Rich detail and distinct objects span the entire frame",
+        "Snowy stairs, shrine buildings, lanterns, blossoms, and travellers offer many useful assembly cues",
+        "Broad blue sky and repeated snowy stair treads are slightly less distinctive"
+      ],
+      "cost_usd": 0.0412,
+      "warmth": -0.008,
+      "requested_style": "anime_scenic",
+      "style": "anime_scenic",
+      "palette": "cold_blue",
+      "season": "winter",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 516.5,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.125,
+        "dominant_tone": 0.369,
+        "dark_fraction": 0.018
+      }
+    },
+    {
+      "id": "fantasy_anubis_ornate_01",
+      "quality": "high",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Intricate armor, temple carvings, snow, plants, and fire provide strong detail across most of the frame.",
+        "The starry sky has some open blue areas but includes clouds, constellations, and scattered stars.",
+        "Clearly depicts mythological Anubis in a winter temple scene."
+      ],
+      "cost_usd": 0.0412,
+      "warmth": 0.113,
+      "requested_style": "epic_fantasy_paint",
+      "style": "epic_fantasy_paint",
+      "palette": "warm",
+      "season": "winter",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 487.1,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.188,
+        "dominant_tone": 0.313,
+        "dark_fraction": 0.063
+      }
+    },
+    {
+      "id": "cities_lively_snowy_01",
+      "quality": "high",
+      "score": 10,
+      "assemble_interest": 10,
+      "reasons": [
+        "Rich, varied detail covers the entire frame, with distinct buildings, signs, cats, stalls, snow, and patterned pavement.",
+        "Bright symbol-only neon and halftone textures make the scene especially engaging to assemble.",
+        "Strongly matches the requested snowy nighttime city and detective-cat theme."
+      ],
+      "cost_usd": 0.0412,
+      "warmth": 0.088,
+      "requested_style": "popart_comic",
+      "style": "popart_comic",
+      "palette": "cold_blue",
+      "season": "winter",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 744.2,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.0,
+        "dominant_tone": 0.179,
+        "dark_fraction": 0.079
+      }
+    },
+    {
+      "id": "nature_majestic_stag_01",
+      "quality": "high",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Dense, varied detail across the frame makes the landscape engaging and practical to assemble.",
+        "Overlapping snowy ridges, forests, and rocky foreground provide many distinct shapes and colors.",
+        "The sky has a somewhat broad blue area, but grain, clouds, birds, and the striped sun add visual cues.",
+        "The stag, layered mountains, and banded sun closely match the requested subject."
+      ],
+      "cost_usd": 0.0412,
+      "warmth": 0.045,
+      "requested_style": "layered_vector",
+      "style": "vintage_book",
+      "palette": "cold_blue",
+      "season": "winter",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 501.6,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.0,
+        "dominant_tone": 0.294,
+        "dark_fraction": 0.028
+      }
+    }
+  ],
+  "rejected_items": [
+    {
+      "id": "cozy_fictional_unbranded_01",
+      "puzzle": {
+        "sharpness": 395.5,
+        "flat_fraction": 0.0,
+        "flat_cells": 0,
+        "cells": 48,
+        "color_zones": 8,
+        "min_cell_detail": 76.0,
+        "twin_fraction": 0.083,
+        "dominant_tone": 0.302,
+        "dark_fraction": 0.073,
+        "ok": true,
+        "reasons": [],
+        "warnings": []
+      },
+      "thumb": "pool/rejected/previews/cozy_fictional_unbranded_01.webp",
+      "requested_style": "cinematic_photo",
+      "qc": {
+        "score": 7,
+        "assemble_interest": 8,
+        "indistinct_zones": [],
+        "reasons": [
+          "Rich architectural, foliage, snow, and reflection detail is distributed throughout the frame.",
+          "The car and temple gate create clear focal shapes that should be satisfying to assemble.",
+          "The car appears to resemble a real Nissan 180SX/240SX model."
+        ],
+        "flaws": {
+          "anatomy": false,
+          "text": false,
+          "ip": true,
+          "gore": false,
+          "collage": false,
+          "flat_zones": false
+        },
+        "style_match": 9,
+        "theme_match": 9,
+        "title_ru": "Снег у храма",
+        "title_en": "Snow at the Temple",
+        "tags": [
+          "temple",
+          "snow",
+          "coupe",
+          "japan",
+          "lanterns",
+          "maple",
+          "reflections"
+        ],
+        "style": "cinematic_photo",
+        "palette": "warm",
+        "time_of_day": "evening",
+        "season": "winter",
+        "season_expected": null,
+        "season_mismatch": false,
+        "qc_in": 2471,
+        "qc_out": 653
+      }
+    },
+    {
+      "id": "cozy_cosy_cluttered_01",
+      "puzzle": {
+        "sharpness": 653.7,
+        "flat_fraction": 0.0,
+        "flat_cells": 0,
+        "cells": 48,
+        "color_zones": 8,
+        "min_cell_detail": 362.3,
+        "twin_fraction": 0.0,
+        "dominant_tone": 0.331,
+        "dark_fraction": 0.042,
+        "ok": true,
+        "reasons": [],
+        "warnings": []
+      },
+      "thumb": "pool/rejected/previews/cozy_cosy_cluttered_01.webp",
+      "requested_style": "detailed_cartoon",
+      "qc": {
+        "score": 7,
+        "assemble_interest": 9,
+        "indistinct_zones": [],
+        "reasons": [
+          "Dense, colorful detail and distinct objects cover nearly the entire frame.",
+          "The cozy winter garage and coupe on a lift closely match the requested subject.",
+          "The blue coupe strongly resembles a real Ford Mustang model, creating an intellectual-property concern."
+        ],
+        "flaws": {
+          "anatomy": false,
+          "text": false,
+          "ip": true,
+          "gore": false,
+          "collage": false,
+          "flat_zones": false
+        },
+        "style_match": 8,
+        "theme_match": 9,
+        "title_ru": "Зимний гараж",
+        "title_en": "Winter Garage",
+        "tags": [
+          "garage",
+          "winter",
+          "coupe",
+          "tools",
+          "plants",
+          "fairylights",
+          "cozy"
+        ],
+        "style": "detailed_cartoon",
+        "palette": "warm",
+        "time_of_day": "night",
+        "season": "winter",
+        "season_expected": null,
+        "season_mismatch": false,
+        "qc_in": 2463,
+        "qc_out": 1165
+      }
+    },
+    {
+      "id": "cities_fictional_unbranded_01",
+      "puzzle": {
+        "sharpness": 578.1,
+        "flat_fraction": 0.0,
+        "flat_cells": 0,
+        "cells": 48,
+        "color_zones": 8,
+        "min_cell_detail": 243.7,
+        "twin_fraction": 0.042,
+        "dominant_tone": 0.496,
+        "dark_fraction": 0.033,
+        "ok": true,
+        "reasons": [],
+        "warnings": []
+      },
+      "thumb": "pool/rejected/previews/cities_fictional_unbranded_01.webp",
+      "requested_style": "ukiyo_poster",
+      "qc": {
+        "score": 8,
+        "assemble_interest": 8,
+        "indistinct_zones": [],
+        "reasons": [
+          "Rich detail and distinct shapes span the whole frame, making it engaging to assemble.",
+          "The large red sun is textured and crossed by branches, while the cream sky has cloud and crane details.",
+          "The coupe may be identifiable as a real production model."
+        ],
+        "flaws": {
+          "anatomy": false,
+          "text": false,
+          "ip": true,
+          "gore": false,
+          "collage": false,
+          "flat_zones": true
+        },
+        "style_match": 9,
+        "theme_match": 9,
+        "title_ru": "Снег и красный клён",
+        "title_en": "Snow and Red Maple",
+        "tags": [
+          "japan",
+          "pagoda",
+          "snow",
+          "maple",
+          "coupe",
+          "cranes",
+          "tea",
+          "woodblock"
+        ],
+        "style": "ukiyo_poster",
+        "palette": "warm",
+        "time_of_day": "day",
+        "season": "winter",
+        "season_expected": null,
+        "season_mismatch": false,
+        "qc_in": 2458,
+        "qc_out": 875
+      }
+    },
+    {
+      "id": "cities_neon_seaside_01",
+      "puzzle": {
+        "sharpness": 536.7,
+        "flat_fraction": 0.0,
+        "flat_cells": 0,
+        "cells": 48,
+        "color_zones": 8,
+        "min_cell_detail": 92.2,
+        "twin_fraction": 0.146,
+        "dominant_tone": 0.328,
+        "dark_fraction": 0.039,
+        "ok": true,
+        "reasons": [],
+        "warnings": []
+      },
+      "thumb": "pool/rejected/previews/cities_neon_seaside_01.webp",
+      "requested_style": "synthwave_retro",
+      "qc": {
+        "score": 7,
+        "assemble_interest": 8,
+        "indistinct_zones": [],
+        "reasons": [
+          "Rich detail and distinct shapes cover nearly the entire frame, making it engaging and feasible to assemble.",
+          "Neon storefronts, snowy foliage, skyline, waterfront, car, and reflective pavement offer varied visual clues.",
+          "The car strongly resembles a DeLorean DMC-12, a real identifiable model."
+        ],
+        "flaws": {
+          "anatomy": false,
+          "text": false,
+          "ip": true,
+          "gore": false,
+          "collage": false,
+          "flat_zones": false
+        },
+        "style_match": 9,
+        "theme_match": 9,
+        "title_ru": "Снежный неон",
+        "title_en": "Neon Snowfall",
+        "tags": [
+          "neon",
+          "snowfall",
+          "seaside",
+          "promenade",
+          "ferriswheel",
+          "reflections",
+          "retro"
+        ],
+        "style": "synthwave_retro",
+        "palette": "night",
+        "time_of_day": "evening",
+        "season": "winter",
+        "season_expected": null,
+        "season_mismatch": false,
+        "qc_in": 2465,
+        "qc_out": 571
+      }
+    }
+  ],
+  "reserved_items": []
+}
