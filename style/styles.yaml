@@ -31,14 +31,14 @@ styles:
     own_palette: true
     pilot_theme: cozy
     pilot_subject: >-
-      a fictional unbranded 1990s Japanese sports coupe on a wet cobbled street
-      before a snow-dusted temple gate, a frozen lake and mountain beyond, paper
-      lanterns and softly falling snow, glossy reflections on the wet stone
+      a frost-covered old harbour at first light, fishing boats and crates,
+      stone quay and weathered warehouses, gulls on the rigging
     prompt: >-
-      ultra-detailed cinematic photograph, shot on full-frame camera, 35mm lens,
-      f/11 deep focus, golden hour or blue hour, vivid natural colors, crisp
-      detail from foreground to background, glossy reflections, professional
-      travel/automotive photography, realistic materials
+      ultra-detailed cinematic photograph, full-frame camera, sharp deep focus,
+      vivid natural colours, crisp detail from foreground to background, realistic
+      materials and textures; vary the time of day and weather (overcast, clear
+      daylight, dusk, interior, night) — do not default to golden hour or wet
+      reflective surfaces
   # S2 — anime scenic (bright cel-shaded backgrounds, biggest share).
   - key: anime_scenic
     label_ru: "Аниме-пейзаж"
@@ -51,9 +51,9 @@ styles:
       lantern-lit wooden houses, tiny travellers seen from behind, bright cold sky
     prompt: >-
       high-quality anime background art, cel-shaded, clean line art, vibrant
-      saturated colors, hand-painted detailed clouds, bright blue sky, dense
-      detailed scenery, original characters only (seen from behind or small in
-      frame), cinematic wide view, falling petals, sunlight
+      saturated colours, hand-painted detail, dense varied scenery, original
+      characters only (small in frame or seen from behind); falling petals and a
+      bright blue sky are optional, not defaults — vary sky, season and palette
   # S3 — detailed cartoon (hidden-object density, best puzzle style).
   - key: detailed_cartoon
     label_ru: "Мультдеталь"
@@ -62,14 +62,16 @@ styles:
     own_palette: true
     pilot_theme: cozy
     pilot_subject: >-
-      a cosy cluttered winter tuning garage packed with tools, tyres, potted
-      plants and fairy lights, a fictional unbranded coupe up on a lift, every
-      shelf and corner filled with distinct objects
+      a busy clockmaker's workshop seen from directly overhead, benches of gears,
+      tools, half-built clocks and jars, a sleeping cat on a stool
     prompt: >-
-      richly detailed cartoon illustration, clean bold outlines, bright cheerful
-      colors, cozy cluttered scene packed with hundreds of distinct objects,
-      every shelf and corner filled, playful but not childish, hidden-object
-      game density
+      richly detailed cartoon illustration with expressive shapes, clean bold
+      outlines, carefully designed environments and intricate surface details;
+      vary between busy object-rich scenes, lively outdoor environments,
+      character-centred illustrations, architectural scenes and imaginative
+      landscapes; use many individually recognizable objects where the subject
+      calls for them, without requiring every corner to be filled; every object
+      has a clear silhouette and distinguishable details
   # S4 — modern ukiyo-e poster.
   - key: ukiyo_poster
     label_ru: "Укиё-э"
@@ -78,14 +80,14 @@ styles:
     own_palette: true
     pilot_theme: cities
     pilot_subject: >-
-      a fictional unbranded sports coupe beside a pagoda under a snow-laden red
-      maple, a large flat red sun disc, cranes and curling clouds, cream textured
-      paper
+      a terraced hillside village of tiled roofs and narrow stairways in winter,
+      pines and a distant pagoda, people crossing an arched stone bridge
     prompt: >-
-      modern ukiyo-e inspired poster, Japanese woodblock print aesthetic, fine
-      ink linework, cream textured paper, bold red accents, large flat red sun
-      disc, detailed foliage and architecture, visible print texture, no text, no
-      seals with characters
+      modern ukiyo-e inspired poster, Japanese woodblock aesthetic, fine ink
+      linework, textured paper, visible print texture, detailed foliage and
+      architecture; a large flat red sun disc and bold red accents are optional,
+      not required — vary the colour scheme and the subject; no text, no character
+      seals
   # S5 — epic mythology painting.
   - key: epic_fantasy_paint
     label_ru: "Мифология"
@@ -98,11 +100,11 @@ styles:
       under a starry winter sky, glowing ember particles and fine frost on the
       stone
     prompt: >-
-      epic dark fantasy painting, dramatic rim lighting, ornate gold and
-      turquoise details, intricate engraved armor and jewelry, glowing ember
-      particles, mythological figure, painterly brushwork with sharp detail, rich
-      textured background (temple, carvings, constellations), not a plain black
-      background
+      epic fantasy painting, dramatic lighting, intricate engraved detail,
+      painterly brushwork with sharp detail, rich textured background (temple,
+      carvings, ruins or constellations — not a plain black background); vary the
+      materials (stone, bronze, silver, jade, gold), the architecture and the
+      magical effects; mythological or original figures, no gore
   # S6 — synthwave / 80s neon.
   - key: synthwave_retro
     label_ru: "Синтвейв"
@@ -111,14 +113,13 @@ styles:
     own_palette: true
     pilot_theme: cities
     pilot_subject: >-
-      a neon seaside promenade in light snowfall at dusk, a fictional unbranded
-      retro car, glowing symbol-only signs, a wet reflective street, layered pink
-      and purple clouds, a ferris wheel on the skyline
+      a lively winter night market under neon arcades, symbol-only signs, stalls
+      and bundled-up crowds, a monorail curving overhead between towers
     prompt: >-
-      retro synthwave illustration, 1980s aesthetic, neon pink and purple, sunset
-      gradient with layered detailed clouds, palm trees, glowing neon signs (no
-      text, symbols only), wet reflective street, city skyline, flat vector
-      shading with fine detail
+      retro synthwave illustration, 1980s aesthetic, neon colour accents, flat
+      vector shading with fine detail, glowing symbol-only signs (no text); palm
+      trees, sunset gradients and wet reflective streets are optional motifs, not
+      defaults — vary the setting and the palette
   # S7 — pop-art / comic.
   - key: popart_comic
     label_ru: "Поп-арт"
@@ -131,23 +132,25 @@ styles:
       signs, bundled-up crowds and market stalls, a detective cat in a scarf,
       halftone shading everywhere
     prompt: >-
-      bold pop-art comic illustration, thick black ink lines, halftone dot
-      shading, saturated complementary colors, screen-print texture, dynamic
-      composition, original characters and scenes only
+      bold pop-art comic illustration, thick ink lines, halftone dot shading,
+      saturated complementary colours, screen-print texture, dynamic composition,
+      original characters and scenes only; vary the comic treatment (ben-day dots,
+      flat cel, inked noir) and the layout
   # S8 — layered vector landscape (use with care: needs many layers + grain).
   - key: layered_vector
     label_ru: "Вектор-слои"
     label_en: "Layered vector"
     weight: 1
     own_palette: true
-    pilot_theme: nature
+    pilot_theme: cities
     pilot_subject: >-
-      a majestic stag on a snowy cliff before many overlapping mountain layers,
-      detailed pine forests and a large sun disc with inner bands, grain texture
+      a layered winter harbour town of faceted rooftops, docks and cranes rising
+      in overlapping planes, boats and a lighthouse
     prompt: >-
-      geometric layered vector landscape poster, many overlapping mountain
-      layers, faceted shapes, bold sunset palette, large sun disc with inner
-      bands, majestic animal on a cliff, detailed pine forests, grain texture
+      geometric layered vector poster, faceted shapes, bold limited palette,
+      grain texture, strong overlapping layers of depth; the subject may be a
+      landscape, city, seascape, architecture or object arrangement — overlapping
+      mountains, a cliff animal and a sun disc are optional, not required
   # --- Retained older styles (rotating palette, ×1) ---------------------------
   - key: vintage_book
     label_ru: "Книжная"
@@ -247,11 +250,23 @@ times:
 # Viewpoints rotate so it's not always an eye-level landscape. "underwater" is
 # SEA-ONLY (the pipeline skips it for non-sea themes — no village-underwater
 # splices).
+# Viewpoints are a richer set (recipe v3). In a creative-director batch the
+# director picks a viewpoint that fits each subject; the list below is the
+# fallback rotation (and the pool for the style pilot). "underwater" is sea-only.
 viewpoints:
-  - "wide establishing view"
-  - "close-up detail composition"
-  - "top-down / bird's-eye view"
+  - "wide panoramic landscape"
+  - "extreme close-up"
+  - "top-down overhead composition"
+  - "isometric view"
+  - "low-angle perspective"
+  - "high-angle perspective"
+  - "side elevation"
+  - "three-quarter perspective"
+  - "interior cross-section"
+  - "architectural perspective"
+  - "symmetrical frontal view"
+  - "diagonal dynamic composition"
+  - "bird's-eye environmental view"
   - "cosy interior looking out"
-  - "low angle looking up"
   - key: "underwater view"
     sea_only: true

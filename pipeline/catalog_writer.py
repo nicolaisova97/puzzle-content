@@ -38,6 +38,9 @@ def entry(spec, qc: dict, *, full_rel: str, thumb_rel: str, entry_id: str = None
         "style": qc.get("style") or spec.style["key"],
         "palette": qc.get("palette") or spec.palette["key"],
         "time_of_day": qc.get("time_of_day") or spec.time["key"],
+        # Composition profile chosen by the creative director (recipe v3); extra
+        # metadata for future app filters / batch-diversity review.
+        "composition_profile": getattr(spec, "composition_profile", "") or "",
         "quality": quality,
         "warmth": round(warmth, 3),
         "theme": spec.theme,

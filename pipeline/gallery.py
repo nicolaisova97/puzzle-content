@@ -43,7 +43,7 @@ def render_gallery(accepted: list[dict], rejected: list[dict], summary: dict,
          "## Reject from your phone\n",
          "Comment on this PR with, e.g. `reject: id1, id2` to drop those pictures. "
          "**Merge = approve the rest.**\n",
-         "| preview | id (copy to reject) | title | style (asked→seen) · palette · time | quality | AI | assemble | puzzle (sharp·flat·zones·twin·tone·dark) | warmth |",
+         "| preview | id (copy to reject) | title | style (asked→seen) · profile · time | quality | AI | assemble | puzzle (sharp·flat·zones·twin·tone·dark) | warmth |",
          "|---|---|---|---|---|---|---|---|---|"]
     for it in accepted:
         # GALLERY.md lives at the repo root; previews live under site/, so the
@@ -54,12 +54,13 @@ def render_gallery(accepted: list[dict], rejected: list[dict], summary: dict,
         req = it.get("_req_style")
         style_cell = (f"{req}→{it.get('style')}" if req and req != it.get("style")
                       else (req or it.get("style")))
+        profile = it.get("_profile") or it.get("composition_profile") or "—"
         warn = pz.get("warnings") or []
         dark = f"{pz.get('dark_fraction','?')}{'⚠️' if warn else ''}"
         L.append(
             f"| <img src=\"{thumb}\" width=\"150\"> | `{it['id']}` | "
             f"{it['title']['ru']} / {it['title']['en']} | "
-            f"{style_cell} · {it.get('palette')} · {it.get('time_of_day')} | "
+            f"{style_cell} · {profile} · {it.get('time_of_day')} | "
             f"**{it.get('quality')}** | {qc.get('score','?')}/10 | "
             f"{qc.get('assemble_interest','?')}/10 | "
             f"{pz.get('sharpness','?')}·{pz.get('flat_fraction','?')}·"

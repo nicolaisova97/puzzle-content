@@ -1,99 +1,123 @@
-# SnapPuzzle — image style guide (recipe v2, 2026-12-10)
+# SnapPuzzle — image style guide (recipe v3, 2026-12-10)
 
-Pictures are **jigsaw puzzles**, so they must be rich in small, distinct detail
-and avoid large flat areas. They are shown in **portrait 2:3** (1024×1536).
+Pictures are **jigsaw puzzles**, so they must be rich in distinct detail and
+avoid large featureless areas. They are shown in **portrait 2:3** (1024×1536).
 
-The look (from 20 user references) is striking **"wallpaper art"**: one strong
-focal subject with a clear silhouette, dramatic light (sunset, huge sun disc,
-neon, fire, rim light, wet reflections), a saturated but **limited** palette
-(2–3 dominant colours + one accent), and crisp graphic edges. Epic and
-cinematic, **not childish** (the naive_poster pilot was abandoned for this).
+**v3 shifts the goal from maximum decorative density to maximum variety.** v2
+made every style follow one composition formula (central subject + foreground
+frame + background landmark + filled sky + big sun/reflections), so only the
+art technique changed while the visual signature stayed the same. v3 removes
+those mandatory templates: the **subject and a chosen composition profile**
+decide the layout, and detail can come from architecture, overhead object
+arrangements, organic textures or city life — not only from piling on objects.
 
 ## Hard requirements (every image)
 
-- **Portrait 2:3**, one single scene per image — no collage, no split panels.
-- **Lots of fine detail** spread across the frame; **no large empty/solid/dark
-  zones** that would make featureless puzzle pieces. Sky ≤ ~30% and never empty;
-  dark zones ≤ ~25%.
-- **No text, letters, numbers, logos, brand names, badges, number-plate
-  characters, watermarks or signatures.**
-- **No existing copyrighted characters, mascots or celebrity likenesses** —
-  original characters only. **Vehicles are fictional and unbranded** (e.g.
-  "generic 1990s Japanese sports coupe, no logos, no badges"). Public-domain
-  **mythology is allowed** (Anubis, dragons, kitsune, vikings, samurai,
-  phoenixes).
-- **No blood, gore or horror** (dark & dramatic is fine, scary is not — App
-  Store 4+/9+). Tasteful, family-friendly.
+- **Portrait 2:3**, one single scene — no collage, no split panels.
+- **Detailed and enjoyable to assemble**, with varied density: large shapes,
+  medium structures and small details. Calm regions are allowed if they still
+  carry texture, tonal variation or structure. **No large featureless areas.**
+- **No text, letters, numbers, logos, brand names, badges, watermarks.**
+- **No existing copyrighted characters** or celebrity likeness — original
+  characters only. **Vehicles are entirely original fictional designs** (never a
+  real class/era cue like "Japanese sports coupe", "1990s", "retro supercar");
+  at most **~1 vehicle per 10 pictures**. Public-domain **mythology is allowed**.
+- **No blood, gore or horror.** Tasteful, family-friendly.
 
-## Base block (prepended verbatim to every positive prompt)
+## Composition diversity (the core of v3)
 
-> vertical 2:3 composition, one strong focal subject with a clear silhouette,
-> placed in the lower or middle third, layered depth: detailed foreground
-> framing element, rich midground, detailed background landmark; every area of
-> the frame contains distinct shapes, textures and color variation; crisp sharp
-> edges everywhere, deep focus, high micro-detail, dramatic directional light,
-> saturated limited palette of 2–3 dominant colors plus one accent color,
-> cinematic, wallpaper-quality, eye-catching.
+Do **not** use a fixed composition template. Foreground framing, decorative
+borders and background landmarks are **optional, never mandatory**; don't put
+branches/arches/gates/columns in the corners by reflex. Open sky/water/walls are
+fine — keep them interesting with texture and light, not clutter. Big sun/moon
+discs, wet reflections and dramatic sunsets are **optional**, not signatures;
+vary lighting (diffused, overcast, interior, side, candlelight, window, midday).
 
-## Negative prompt (appended verbatim to every prompt)
+### 10 composition profiles
 
-> no text, no letters, no words, no logos, no brand names, no badges, no license
-> plate characters, no watermark, no signature, no existing copyrighted
-> characters, no celebrity likeness, no blood, no gore, no horror, no fog, no
-> haze, no mist, no blur, no bokeh, no depth-of-field blur, no large empty areas,
-> no plain background, no vignette darkness
+The creative director assigns one per picture **by subject** (not by rotation),
+and a profile appears **at most twice per batch**:
 
-Extra puzzle-ability guards are also appended (collage, UI, deformed anatomy,
-smoke/steam, bloom/glow/lens-flare, soft focus, whiteout, washed out, low
-contrast, monochrome). `sunset / golden hour / oversaturated yellow` is added
-only for **non-warm, non-own-palette** styles.
+`panoramic` · `architectural` · `symmetrical` · `diagonal` · `top_down` ·
+`close_up` · `isometric` · `environmental` · `character_scene` ·
+`object_collection`
 
-## Styles (recipe v2)
+Reference techniques (inspiration, don't copy): a house in isometric cut-away; a
+workshop seen from directly overhead; a coral reef filling the frame with no sky;
+a crowded medieval market.
 
-All of S1–S8 are **`own_palette: true`**: each carries its own colour world, so
-the palette rotation is **not** mixed into them. Weights control the share in a
-rotated batch. See `styles.yaml` for the verbatim EN prompt fragments.
+## Base block (prepended to every positive prompt)
 
-| key | style | weight | notes |
-|---|---|---|---|
-| `cinematic_photo` | Cinematic photo | ×3 | most realistic; wet asphalt, petals, distant city, drawn clouds |
-| `anime_scenic` | Anime scenic | ×3 | bright cel-shaded backgrounds; characters small / from behind |
-| `detailed_cartoon` | Detailed cartoon | ×2 | hidden-object density — the best puzzle style; every corner filled |
-| `ukiyo_poster` | Ukiyo-e poster | ×2 | cream paper filled with detail (≤20% empty cream), big red sun |
-| `epic_fantasy_paint` | Epic mythology | ×1 | gold+turquoise, ornament background (never plain black), no gore |
-| `synthwave_retro` | Synthwave | ×1 | neon, layered clouds, wet reflections; symbol-only signs |
-| `popart_comic` | Pop-art comic | ×1 | halftone texture; original characters/scenes only |
-| `layered_vector` | Layered vector | ×1 | use with care — needs ≥8 mountain layers + grain, no flat sky |
-| `vintage_book` | Vintage book | ×1 | retained; rotating palette |
-| `folk` | Folk art | ×1 | retained; rotating palette |
+> Vertical 2:3 composition. Create a visually rich, carefully composed
+> illustration with a distinctive visual identity. Choose the focal arrangement,
+> perspective, spatial layout and distribution of detail according to the
+> subject. Use a combination of large recognizable forms, medium-sized
+> structural elements and numerous small distinguishable details. Maintain clear
+> visual separation between important objects. Use varied textures, materials,
+> surface patterns and environmental details throughout the image. Create
+> natural depth … Use a deliberate color palette suited to the scene. Preserve
+> strong local contrast … The composition must feel intentional and unique, not
+> generated from a reusable decorative template.
 
-Retired (weight 0, kept only so the judge can classify older images):
-`painterly`, `watercolor`, `stained_glass`.
+## Puzzle directive (appended to every prompt)
 
-## Composition rules (for the creative director & judge)
+> JIGSAW PUZZLE REQUIREMENTS: … Maintain visual information across the entire
+> canvas, but **vary the density and scale of detail naturally**. … Avoid large
+> featureless regions and repetitive visual patterns. **Do not fill every
+> available space with decorative objects**; some regions may be calmer if they
+> carry texture/tone/structure. … Avoid repeating the same small decorative
+> elements throughout the composition.
 
-- Focal subject **+ foreground frame** (branch, torii, column, leaves) **+
-  background landmark** (mountain, city, moon/sun).
-- A **huge textured sun/moon disc** and **wet reflective surfaces** are signature
-  devices — use often, but put texture *inside* the disc (cloud bands, gradient).
-- **Repeating elements vary** (different cats, windows, lanterns) so puzzle
-  pieces aren't near-twins.
-- Dark "wallpaper" looks are gorgeous on screen but make 40 identical black
-  pieces — keep dark ≤ ~25%.
+## Negative (appended to every prompt)
 
-## Subject worlds (map to EXISTING category keys — no new categories)
+Bans text/logos/IP/real vehicles/gore/anatomy **and the v2 clichés' repetition**:
+`no repetitive composition templates, no mandatory corner framing, no decorative
+branches in every corner, no automatically added birds, petals or floating
+particles, no unnecessary sun or moon discs, no repeated lantern decorations, no
+excessive decorative clutter, no generic fantasy wallpaper composition`. It
+forbids *automatic repetition* of those motifs, not the motifs themselves.
 
-Japan · fictional cars & garages · myths & legends · funny animals · neon
-rain-wet city · big sun/moon sunsets. In winter batches, render these with snow
-and New Year lights (winter Japan, a car at a temple in snow, a neon city in
-snowfall).
+## Seasonal adaptation
 
-## Checks
+A season is an **environment**, not a decoration set. Winter is not automatically
+snow + lanterns + berries — it can be a dry frozen landscape, a frost-covered
+city, an icy coast, an indoor winter scene or a clear cold mountain. In a winter
+batch, **snow is at most half** the pictures. Lighting is decoupled from weather.
 
-- Local puzzle metrics (`puzzle_check.py`): sharpness, flat-fraction, colour
-  zones, twin-fraction, dominant-tone, **dark-fraction** (dark is a *flag*, not a
-  reject).
-- Vision judge (`quality_check.py`): rejects text/logos, recognisable existing
-  characters / real car marques (`flaws.ip`), gore (`flaws.gore`), collage, bad
-  anatomy, big flat zones, and off-season scenes.
-- **Default quality is `high`**; medium/high compare mode is off by default.
+## Styles (recipe v3)
+
+All of S1–S8 are **`own_palette: true`** (no palette rotation mixed in). The v3
+prompts keep the detail but drop each style's cliché (mandatory sunset, blue sky
++ petals, hidden-object fill, red sun disc, gold+turquoise only, palms + wet
+street, etc.) and invite the model to vary subject, palette and composition.
+
+| key | weight | v3 change |
+|---|---|---|
+| `cinematic_photo` | ×3 | vary time/weather; no default golden hour or wet reflections |
+| `anime_scenic` | ×3 | petals & blue sky optional |
+| `detailed_cartoon` | ×2 | keep density but don't fill every corner; vary scene types |
+| `ukiyo_poster` | ×2 | red sun disc optional; vary palette & subject |
+| `epic_fantasy_paint` | ×1 | vary materials/architecture/effects |
+| `synthwave_retro` | ×1 | palms/sunset/wet street optional |
+| `popart_comic` | ×1 | vary comic treatment & layout |
+| `layered_vector` | ×1 | allow city/architecture/sea/object subjects |
+| `vintage_book`, `folk` | ×1 | retained; rotating palette |
+
+Retired (weight 0, kept only for QC back-classification): `painterly`,
+`watercolor`, `stained_glass`.
+
+## Batch diversity (creative director)
+
+The director tags each idea with `composition_profile`, `viewpoint`, `lighting`,
+`weather`, `dominant_colors`, `motifs`, and the selection enforces: each profile
+≤ 2, snow ≤ half (winter), vehicles ≤ ~1/10, and repeated motifs capped — so a
+batch is a *varied collection*, not eight variations of one look. (No image
+embeddings yet.)
+
+## Checks (unchanged — kept as a safety net)
+
+- Local `puzzle_check.py`: sharpness, flat-fraction, colour zones, twin-fraction,
+  dominant-tone, dark-fraction (dark is a flag, not a reject).
+- Vision judge `quality_check.py`: rejects text/logos, IP / real car marque
+  (`flaws.ip`), gore, collage, bad anatomy, big flat zones, off-season scenes.
+- **Default quality is `high`.**

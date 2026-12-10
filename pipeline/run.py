@@ -167,7 +167,9 @@ def run(args) -> dict:
 
         if pz is None or not pz["ok"]:
             rejected.append({"id": eid, "puzzle": pz, "thumb": _save_rejected(eid, res),
-                             "requested_style": spec.style["key"], "qc": {
+                             "requested_style": spec.style["key"],
+                             "profile": getattr(spec, "composition_profile", ""),
+                             "viewpoint": spec.viewpoint, "qc": {
                 "score": None, "reasons":
                 ["puzzle pre-check: " + "; ".join(pz["reasons"])] if pz
                 else ["no image"]}})
@@ -175,6 +177,8 @@ def run(args) -> dict:
         if qc is None or not passed(qc):
             rejected.append({"id": eid, "puzzle": pz, "thumb": _save_rejected(eid, res),
                              "requested_style": spec.style["key"],
+                             "profile": getattr(spec, "composition_profile", ""),
+                             "viewpoint": spec.viewpoint,
                              "qc": qc or {"score": None, "reasons": ["rejected"]}})
             continue
 
@@ -199,6 +203,10 @@ def run(args) -> dict:
         entry["_puzzle"] = pz
         entry["_cost"] = round(res.cost_usd, 4)
         entry["_req_style"] = spec.style["key"]
+        entry["_profile"] = getattr(spec, "composition_profile", "")
+        entry["_viewpoint"] = spec.viewpoint
+        entry["_lighting"] = getattr(spec, "lighting", "")
+        entry["_weather"] = getattr(spec, "weather", "")
         accepted.append(entry)
 
     # Pilot (and --no-warm-cap) keep every accepted picture; otherwise warm-over-
@@ -233,7 +241,10 @@ def run(args) -> dict:
             "chosen": sum(1 for i in cd_ideas if i.chosen),
             "ideas": [{"subject": i.subject, "theme": i.theme, "wow": i.wow,
                        "puzzle": i.puzzle, "score": round(i.score, 1),
-                       "chosen": i.chosen, "note": i.note} for i in cd_ideas],
+                       "chosen": i.chosen, "note": i.note,
+                       "composition_profile": getattr(i, "composition_profile", ""),
+                       "viewpoint": i.viewpoint,
+                       "motifs": getattr(i, "motifs", [])} for i in cd_ideas],
         },
         "per_image": [{"id": e["id"], "quality": e.get("quality"),
                        "score": e["_qc"]["score"],
@@ -241,6 +252,9 @@ def run(args) -> dict:
                        "reasons": e["_qc"]["reasons"],
                        "cost_usd": e.get("_cost"), "warmth": e["warmth"],
                        "requested_style": e.get("_req_style"),
+                       "composition_profile": e.get("_profile"),
+                       "viewpoint": e.get("_viewpoint"),
+                       "lighting": e.get("_lighting"), "weather": e.get("_weather"),
                        "style": e["style"], "palette": e["palette"],
                        "season": e["_qc"].get("season"),
                        "dark_warning": (e["_puzzle"].get("warnings") or [None])[0],

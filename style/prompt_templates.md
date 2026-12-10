@@ -2,42 +2,42 @@
 
 `pipeline/prompts.py` assembles each prompt from these parts. One scene per image.
 
-## Positive prompt
+## Positive prompt (recipe v3)
 
 ```
 {subject}, {viewpoint}.
 Style: {style.prompt}.
-[Palette: {palette.prompt}. ]   # dropped for own_palette styles (S1–S8)
-Lighting: {time.prompt}.
-{BASE_EN} {PUZZLE_DIRECTIVE} Single scene, one picture, no collage.
+[Palette: {palette.prompt}. ]        # dropped for own_palette styles (S1–S8)
+Composition: {composition_profile}.  # one of the 10 profiles, chosen by subject
+Lighting: {lighting}.                # director's lighting, else rotated time
+{BASE_EN} {PUZZLE_DIRECTIVE}[ {VEHICLE_DIRECTIVE}] Single scene, one picture, no collage.
 ```
 
-- `BASE_EN` — the recipe v2 base block (see `style_guide.md`), prepended verbatim
-  to every prompt.
-- `{subject}` — from the creative director (or the calendar, `themes/calendar.yaml`),
-  de-duplicated against the existing catalogue.
+- `BASE_EN` / `PUZZLE_DIRECTIVE` — the recipe v3 neutral base block + jigsaw
+  requirements (see `style_guide.md`), in every prompt.
+- `{composition_profile}` — one of the 10 profiles (panoramic, architectural,
+  symmetrical, diagonal, top_down, close_up, isometric, environmental,
+  character_scene, object_collection), chosen by the creative director per
+  subject (fallback: rotation). A profile appears ≤ 2× per batch.
+- `{subject}` / `{viewpoint}` / `{lighting}` — from the creative director (or the
+  calendar + rotation), de-duplicated against the existing catalogue.
 - `{style}` — rotated by weight from `style/styles.yaml`. S1–S8 are
-  `own_palette: true`, so **no palette line** is added for them (the style owns
-  its colour world). `{palette}` is rotated only into `vintage_book` / `folk`.
-- `{time}` / `{viewpoint}` — rotated for variety.
+  `own_palette: true`, so **no palette line**. `{palette}` rotates only into
+  `vintage_book` / `folk`.
+- `VEHICLE_DIRECTIVE` — appended only when the subject names a vehicle, forcing a
+  fully original fictional silhouette (recipe v3 §6).
 
-## Negative prompt (always appended)
+## Negative prompt (recipe v3, always appended)
 
-```
-no text, no letters, no words, no logos, no brand names, no badges, no license
-plate characters, no watermark, no signature, no existing copyrighted
-characters, no celebrity likeness, no blood, no gore, no horror, no fog, no
-haze, no mist, no blur, no bokeh, no depth-of-field blur, no large empty areas,
-no plain background, no vignette darkness
-```
+Bans text/logos/IP/real vehicles/gore/anatomy, **plus the repetition of v2's
+composition clichés** (corner framing, auto birds/petals/particles, unnecessary
+sun/moon discs, repeated lanterns, decorative clutter, generic fantasy wallpaper
+composition). It forbids *automatic repetition* of those motifs, not the motifs
+themselves — a scene may still use a branch or a sun when it genuinely calls for
+one. See `NEGATIVE_BASE` in `pipeline/prompts.py` for the exact string.
 
-…plus the puzzle-ability guards (collage, UI, deformed anatomy, smoke/steam,
-bloom/glow/lens-flare, soft focus, whiteout, washed out, low contrast,
-monochrome). Appended unless the style is own_palette or the palette is warm:
-
-```
-, oversaturated yellow, sunset, golden hour
-```
+Appended unless the style is own_palette or the palette is warm: `oversaturated
+yellow`.
 
 ## Style pilot
 

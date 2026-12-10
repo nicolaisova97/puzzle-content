@@ -41,6 +41,10 @@ on:
         description: "Hard image-generation cap (incl. regenerations)"
         required: false
         default: "12"
+      max_regen:
+        description: "Max regenerations per picture (blank = default 1; 0 = exactly one generation each)"
+        required: false
+        default: ""
       dry_run:
         description: "Dry run (no API, no cost — stub images)"
         type: boolean
@@ -84,7 +88,10 @@ jobs:
           STYLES=""
           if [ -n "${{ inputs.styles }}" ]; then
             STYLES="--styles ${{ inputs.styles }}"
-            export QC_MAX_REGEN=0   # pilot: exactly one generation per style
+            export QC_MAX_REGEN=0   # style pilot: exactly one generation per style
+          fi
+          if [ -n "${{ inputs.max_regen }}" ]; then
+            export QC_MAX_REGEN="${{ inputs.max_regen }}"
           fi
           COUNT="${{ inputs.count }}"; COUNT="${COUNT:-6}"
           python -m pipeline.run --count "$COUNT" $THEMES $STYLES $CMP $DRY \
