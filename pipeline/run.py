@@ -67,6 +67,7 @@ def _load_subjects(path: str):
             palette_family=str(d.get("palette_family", "")).strip().lower(),
             world=str(d.get("world", "")).strip().lower())
         it.chosen = True
+        it.style_key = str(d.get("style", "")).strip()  # optional style pin
         ideas.append(it)
     return ideas
 

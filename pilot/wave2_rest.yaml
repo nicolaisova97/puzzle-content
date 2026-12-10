@@ -1,0 +1,61 @@
+# Wave-2 REST: remaining 48 (run after the trial passes). Same rules: fictional
+# vehicles, no text/signage, dense puzzle-rich detail, no big empty zones.
+# ---- transport 6 (2 cars, 2 trains, ship + balloon) -------------------------
+- { subject: "an invented classic roadster of original design parked outside a lantern-lit roadside diner at night, chrome, puddles and warm neon glow", theme: transport, style: cinematic_photo, world: vehicle }
+- { subject: "a fictional off-road expedition truck of original design fording a rocky desert river, dust, lashed gear and canyon walls", theme: transport, style: cinematic_photo, world: vehicle }
+- { subject: "a fictional streamlined express train of invented livery crossing a high stone viaduct above an autumn valley, steam plume and tiny figures", theme: transport, style: vintage_book, world: vehicle }
+- { subject: "an original steam-and-brass locomotive in a crowded covered station of iron girders, lamps, luggage carts and passengers", theme: transport, style: detailed_cartoon, world: architecture }
+- { subject: "a made-up tall sailing ship of original rig crowding a busy stone harbour of crates, nets, gulls and dock cranes", theme: transport, style: painterly, world: vehicle }
+- { subject: "a cluster of fictional hot-air balloons of original patterns drifting over a patchwork of fields, rivers and villages at dawn", theme: transport, style: watercolor, world: nature }
+# ---- pets 6 -----------------------------------------------------------------
+- { subject: "a shaggy sheepdog curled in a basket beside a cobbler's bench of lasts, hand tools and leather scraps", theme: pets, style: watercolor, world: interior }
+- { subject: "a sleek black cat stalking along stacked books and ladders in a crowded second-hand bookshop", theme: pets, style: detailed_cartoon, world: interior }
+- { subject: "a spaniel waiting at a flower-stall corner of a cobbled rainy market street, umbrellas and buckets of blooms", theme: pets, style: painterly, world: architecture }
+- { subject: "three tumbling kittens in a weaver's studio of coloured yarn, looms, baskets and wooden spindles", theme: pets, style: watercolor, world: interior }
+- { subject: "a corgi and a ginger cat dozing by a hearth in a cottage kitchen of crockery, hanging herbs and copper pots", theme: pets, style: detailed_cartoon, world: interior }
+- { subject: "a green parrot and a tabby cat sharing a sunny veranda of hanging plants, cushions and a laden tea tray", theme: pets, style: watercolor, world: interior }
+# ---- myths 5 ----------------------------------------------------------------
+- { subject: "an original jackal-headed deity in a torchlit temple of carved pillars, offerings and glyph-like patterns, no readable text", theme: myths, style: epic_fantasy_paint, world: architecture }
+- { subject: "a fox-spirit shrine among stone lanterns, red torii gates and evergreen woods under a pale moon", theme: myths, style: ukiyo_poster, world: architecture }
+- { subject: "a viking longship crew of original design among steep fjord cliffs under a stormy green aurora sky", theme: myths, style: epic_fantasy_paint, world: water }
+- { subject: "a phoenix of original design rising over an ancient ruined colonnade, embers, feathers and climbing vines", theme: myths, style: stained_glass, world: fantasy }
+- { subject: "a thunder deity of invented design striding through storm clouds above a terraced temple city", theme: myths, style: epic_fantasy_paint, world: fantasy }
+# ---- japan 5 ----------------------------------------------------------------
+- { subject: "a landscaped Japanese garden with a koi pond, arched red bridge, stone lanterns and raked gravel among maples", theme: japan, style: ukiyo_poster, world: nature }
+- { subject: "a steaming outdoor onsen bath among snowy rocks, maples and a wooden pavilion, winter steam rising", theme: japan, style: detailed_cartoon, world: nature }
+- { subject: "a quiet old townhouse alley of wooden shopfronts, noren curtains, bicycles and potted plants", theme: japan, style: anime_scenic, world: architecture }
+- { subject: "a stone temple complex of pagodas, lanterns and mossy steps among tall cedars in morning mist", theme: japan, style: ukiyo_poster, world: architecture }
+- { subject: "a covered Japanese market arcade of produce, baskets, hanging lanterns and busy stalls", theme: japan, style: detailed_cartoon, world: architecture }
+# ---- space 5 ----------------------------------------------------------------
+- { subject: "a crowded orbital station interior of modules, cables, screens, handrails and potted greenery with working crew", theme: space, style: cyberpunk_neon, world: space }
+- { subject: "a colourful nebula framing a rocky asteroid cluster and a small mining craft, dense bright star fields", theme: space, style: epic_fantasy_paint, world: space }
+- { subject: "a hill-top observatory of white domes, telescopes and instruments under a banded galaxy and meteor streaks", theme: space, style: cinematic_photo, world: architecture }
+- { subject: "a planetary rover expedition among layered canyons, boulders, antennae and crates under twin moons", theme: space, style: cinematic_photo, world: space }
+- { subject: "a space-elevator base of gantries, pods, pipework and crowds under a ringed planet low in the sky", theme: space, style: cyberpunk_neon, world: architecture }
+# ---- travel 5 ---------------------------------------------------------------
+- { subject: "a Moroccan-inspired souk of lanterns, stacked rugs, spice cones and tiled horseshoe arches, no text", theme: travel, style: painterly, world: architecture }
+- { subject: "a Greek-island harbour of whitewashed steps, blue domes, fishing boats and nets under bright sun", theme: travel, style: cinematic_photo, world: architecture }
+- { subject: "a Portuguese-inspired tiled alley of balconies, washing lines, a yellow tram and azulejo walls, no signage", theme: travel, style: painterly, world: architecture }
+- { subject: "an Italian-style canal of arched bridges, shuttered facades, moored boats and flower boxes, invented", theme: travel, style: watercolor, world: water }
+- { subject: "a snowy Alpine-inspired village of timber chalets, stacked firewood, lanterns and a small market, winter", theme: travel, style: painterly, world: architecture }
+# ---- art 4 ------------------------------------------------------------------
+- { subject: "a Dutch-golden-age still life of fruit, glass, pewter, oysters and tulips on a dark cloth, chiaroscuro, an invented arrangement not a copy", theme: art, style: epic_fantasy_paint, world: interior }
+- { subject: "an original ukiyo-e print of a cresting wave, fishing boats and a village below a mountain, flat colour and bold linework", theme: art, style: ukiyo_poster, world: water }
+- { subject: "an art-nouveau decorative panel of entwined lilies, peacocks and flowing whiplash borders, a new design", theme: art, style: stained_glass, world: nature }
+- { subject: "an original post-impressionist orchard of thick swirling brushstrokes, a cottage and a winding path", theme: art, style: painterly, world: nature }
+# ---- future 3 ---------------------------------------------------------------
+- { subject: "a neon night market crammed into a cyberpunk undercity of skybridges, stalls, cables and holographic symbols, no text", theme: future, style: cyberpunk_neon, world: architecture }
+- { subject: "a towering arcology interior of walkways, hanging gardens, screens, drones and glass lifts", theme: future, style: cyberpunk_neon, world: architecture }
+- { subject: "a flooded neon canal district of stacked habitats, small boats and reflective water under holograms, no text", theme: future, style: cyberpunk_neon, world: water }
+# ---- animals / birds 2 ------------------------------------------------------
+- { subject: "a herd of deer and foxes in a frosted birch wood at dawn, visible breath, ferns and low golden light", theme: wildlife, style: cinematic_photo, world: nature }
+- { subject: "a pod of whales, turtles and fish over a sunlit coral reef filling the whole frame, no sky", theme: wildlife, style: cinematic_photo, world: water }
+# ---- workshops 1 ------------------------------------------------------------
+- { subject: "an intricate brass-and-copper machine of interlocking gears, pipes, dials and valves on a cluttered workbench", theme: workshops, style: vintage_book, world: interior }
+# ---- classics 6 (flowers, sea, food) ----------------------------------------
+- { subject: "a winter bouquet of frost-dusted eucalyptus, hellebores and berries in a ceramic vase, rich petal detail, close-up", theme: flowers, style: watercolor, world: interior }
+- { subject: "a glasshouse bench crowded with orchids, ferns, pots and watering cans under soft diffuse light", theme: flowers, style: painterly, world: interior }
+- { subject: "a bustling fishing harbour of boats, crates, nets, gulls and dock cranes under a grey sky", theme: sea, style: cinematic_photo, world: water }
+- { subject: "a rocky tide-pool coast crowded with shells, crabs, starfish and seaweed, overhead view", theme: sea, style: watercolor, world: water }
+- { subject: "a laden autumn tea table of gingerbread, citrus, nuts, jams and a patterned teapot, top-down", theme: food, style: folk, world: interior }
+- { subject: "a market stall of cheeses, breads, preserves and winter root vegetables, dense varied produce", theme: food, style: detailed_cartoon, world: interior }

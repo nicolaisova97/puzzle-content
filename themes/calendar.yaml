@@ -45,10 +45,16 @@ categories:
   # these need no app change. `seasonal` is now reserved for HOLIDAY pictures
   # (New Year, Christmas); other winter scenes are categorised by their subject.
   japan:     { ru: "Япония",          en: "Japan" }
-  cars:      { ru: "Машины",          en: "Cars" }
+  cars:      { ru: "Машины",          en: "Cars" }   # kept for compatibility; new work uses `transport`
   future:    { ru: "Будущее",         en: "Future" }
   myths:     { ru: "Мифы и легенды",  en: "Myths & Legends" }
   workshops: { ru: "Мастерские",      en: "Workshops" }
+  # recipe v3.1++ wave 2
+  pets:      { ru: "Питомцы",         en: "Pets" }
+  travel:    { ru: "Путешествия",     en: "Travel" }
+  transport: { ru: "Транспорт",       en: "Transport" }
+  space:     { ru: "Космос",          en: "Space" }
+  art:       { ru: "Искусство",       en: "Art" }
   seasonal: { ru: "Сезонное", en: "Seasonal" }
 
 # ---- Seasonal themes (by month) ---------------------------------------------
@@ -198,3 +204,49 @@ pools:
       - a giant tree-city of carved dwellings, ladders and lantern-lit walkways
       - a vast underground crystal cavern of bridges, mushrooms and glowing pools
       - full moon over a bare autumn forest, deep blue night
+  # ---- recipe v3.1++ wave 2 pools -------------------------------------------
+  transport:
+    category: transport
+    subjects:
+      - a completely original fictional sports car on a coastal switchback road
+      - an invented classic roadster of original design outside a lantern-lit cafe
+      - a fictional streamlined express train crossing a high stone viaduct
+      - an original steam-and-brass locomotive in a crowded covered station
+      - a made-up tall sailing ship of original rig in a busy stone harbour
+      - an invented ornate airship and gondola moored above a terraced town
+      - a cluster of fictional hot-air balloons of original patterns over hills
+  pets:
+    category: pets
+    subjects:
+      - a tabby cat asleep among potted plants on a cluttered sunny windowsill
+      - a shaggy dog curled in a basket by a cobbler's workshop of tools
+      - a cat perched on stacked books in a crowded second-hand bookshop
+      - a dog waiting at a flower-stall corner of a cobbled market street
+      - kittens tumbling through a weaver's studio of yarn, looms and baskets
+      - a dog and cat by a hearth in a cottage kitchen of crockery and herbs
+  travel:
+    category: travel
+    subjects:
+      - a sun-washed Mediterranean cliffside town of stacked pastel houses (invented)
+      - a Moroccan-inspired souk of lanterns, rugs, spices and tiled arches, no text
+      - a Greek-island harbour of whitewashed steps, blue domes and fishing boats
+      - a Portuguese-inspired tiled alley of balconies, washing lines and trams
+      - an Italian-style canal of bridges, shutters and flower boxes, no signage
+      - a French-inspired market square of awnings, cafe chairs and stone facades
+  space:
+    category: space
+    subjects:
+      - a ringed gas giant and its moons over a crater-field foreground, rich detail
+      - a crowded orbital station interior of modules, cables, screens and plants
+      - a colourful nebula framing a rocky asteroid cluster, dense star fields
+      - a hill-top observatory of domes and instruments under a banded galaxy
+      - a planetary surface rover expedition among canyons, rocks and equipment
+      - a space-elevator base of gantries, pods and crowds under twin moons
+  art:
+    category: art
+    subjects:
+      - an original impressionist garden of loose dappled brushwork, no copied painting
+      - a Dutch-still-life table of fruit, glass, pewter and flowers, chiaroscuro (invented)
+      - an original ukiyo-e wave-and-village print scene, flat colour and linework
+      - an art-nouveau panel of entwined lilies, peacocks and flowing borders (new)
+      - an original post-impressionist orchard of thick swirling brushstrokes

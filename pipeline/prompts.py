@@ -107,7 +107,13 @@ VEHICLE_DIRECTIVE = (
 )
 _VEHICLE_WORDS = ("car", "cars", "coupe", "vehicle", "automobile", "truck",
                   "motorcycle", "motorbike", "scooter", "van", "bus", "roadster",
-                  "sedan", "supercar", "sportscar", "racecar", "racer")
+                  "sedan", "supercar", "sportscar", "racecar", "racer",
+                  # transport category (recipe v3.1++): trains, ships, air craft —
+                  # all fictional too, no real-model silhouettes or liveries.
+                  "train", "locomotive", "railcar", "tram", "monorail",
+                  "ship", "boat", "vessel", "steamer", "ferry", "yacht", "liner",
+                  "submarine", "airship", "dirigible", "zeppelin", "blimp",
+                  "balloon", "airplane", "aeroplane", "aircraft", "plane")
 
 # Seasonal adaptation (recipe v3 §3): a season is an ENVIRONMENT, not a fixed
 # decoration set. Winter does not automatically mean snow + lanterns + berries.
@@ -157,8 +163,9 @@ COMPOSITION_KEYS = list(COMPOSITION_PROFILES)
 
 
 def is_vehicle_subject(text: str) -> bool:
-    words = set(text.lower().replace("/", " ").replace(",", " ").split())
-    return any(w in words for w in _VEHICLE_WORDS)
+    words = set(text.lower().replace("/", " ").replace(",", " ")
+                .replace("-", " ").split())
+    return any(w in words or (w + "s") in words for w in _VEHICLE_WORDS)
 
 
 # Sentinel palette for own_palette styles: the style carries its own colour
@@ -349,6 +356,7 @@ def build_batch(count: int, *, forced_themes=None, when=None, seed=0,
     theme_by_key = {k: (t, avail) for k, t, avail in themes}
 
     styles = styles_doc["styles"]
+    style_map = {s["key"]: s for s in styles}
     # Weighted style rotation: expand each style by its weight (photo ×2).
     weighted_styles = []
     for s in styles:
@@ -371,6 +379,10 @@ def build_batch(count: int, *, forced_themes=None, when=None, seed=0,
                 "composition_profile": getattr(idea, "composition_profile", "") or "",
                 "lighting": getattr(idea, "lighting", "") or "",
                 "weather": getattr(idea, "weather", "") or "",
+                # Optional per-subject STYLE pin (recipe v3.1++): lets a curated
+                # subject fix its render style (e.g. an `art` old-master pastiche)
+                # instead of taking the rotated one. Blank = rotate as usual.
+                "style": getattr(idea, "style_key", "") or "",
             })
     else:
         per = {}
@@ -397,7 +409,14 @@ def build_batch(count: int, *, forced_themes=None, when=None, seed=0,
     warm_used = 0
     for i, src in enumerate(sources):
         subject, theme_key = src["subject"], src["theme"]
-        theme, avail = theme_by_key.get(theme_key, (themes[0][1], themes[0][2]))
+        if theme_key in theme_by_key:
+            theme, avail = theme_by_key[theme_key]
+        elif theme_key in cats:
+            # A curated subject may name a plain category key (cozy, food, sea…)
+            # that has no year-round pool; resolve it straight to that category.
+            theme, avail = {"category": theme_key}, None
+        else:
+            theme, avail = themes[0][1], themes[0][2]
         cat_key = theme.get("category", "seasonal")
         cat = cats.get(cat_key, {"ru": cat_key.capitalize()})
 
@@ -416,7 +435,8 @@ def build_batch(count: int, *, forced_themes=None, when=None, seed=0,
             profile = COMPOSITION_KEYS[(i + seed) % len(COMPOSITION_KEYS)]
         comp_prompt = COMPOSITION_PROFILES[profile]
 
-        style = weighted_styles[(i + seed) % len(weighted_styles)]
+        style = style_map.get(src.get("style")) or \
+            weighted_styles[(i + seed) % len(weighted_styles)]
         time = times[(i + seed // 2) % len(times)]
         # Lighting: the director may specify it directly; else use the rotated
         # time-of-day prompt (decoupled from the season/environment).

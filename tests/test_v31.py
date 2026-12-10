@@ -192,6 +192,45 @@ def test_theme_minimums_cover_every_theme():
         assert t in chosen_themes, (t, chosen_themes)
 
 
+def test_wave2_pools_and_categories():
+    """pets/travel/transport/space/art are categories with pools; cars kept."""
+    from pipeline import validate_catalog
+    cats = validate_catalog.valid_categories()
+    for k in ("pets", "travel", "transport", "space", "art", "cars"):
+        assert k in cats, k
+    cal = prompts.load_calendar()
+    for p in ("transport", "pets", "travel", "space", "art"):
+        assert cal["pools"][p]["category"] == p, p
+
+
+def test_transport_triggers_vehicle_directive():
+    """Trains/ships/airships/balloons are fictional-design-gated like cars."""
+    for s in ("a fictional express train on a viaduct", "a tall sailing ship",
+              "an ornate airship and gondola", "hot-air balloons over hills"):
+        assert prompts.is_vehicle_subject(s), s
+    pos = prompts._assemble_positive("a fictional express train", "wide",
+                                     {"prompt": "x"}, prompts.OWN_PALETTE,
+                                     composition="c", lighting="l")
+    assert "original fictional" in pos.lower()
+
+
+def test_curated_style_pin_honoured():
+    """A curated subject can pin its render style (for art pastiches)."""
+    import tempfile, os
+    yml = ("- subject: an original impressionist garden\n"
+           "  theme: art\n  style: painterly\n"
+           "- subject: a fictional express train\n  theme: transport\n")
+    fd, path = tempfile.mkstemp(suffix=".yaml")
+    os.write(fd, yml.encode()); os.close(fd)
+    from pipeline import run as runmod
+    ideas = runmod._load_subjects(path)
+    os.unlink(path)
+    assert ideas[0].style_key == "painterly" and ideas[1].style_key == ""
+    specs = prompts.build_batch(2, ideas=ideas, when=__import__("datetime").date(2026, 7, 1))
+    art = [s for s in specs if s.category == "art"][0]
+    assert art.style["key"] == "painterly"
+
+
 def test_cyberpunk_style_registered():
     styles = prompts.styles_by_key(prompts.load_styles())
     assert "cyberpunk_neon" in styles

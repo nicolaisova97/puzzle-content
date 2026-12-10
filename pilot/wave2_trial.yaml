@@ -1,0 +1,51 @@
+# Wave-2 TRIAL: first 12 subjects, 1-2 per theme. Reject >50% -> stop.
+# All vehicles/trains/ships/airships fictional; no text/signage; dense detail,
+# no big empty zones. Styles pinned where the look matters (art, space, future).
+- subject: "a completely original fictional sports car of invented design on a rain-slick neon harbour road at dusk, reflections, crowds and stalls"
+  theme: transport
+  style: synthwave_retro
+  world: vehicle
+- subject: "an invented ornate airship with a brass-and-glass gondola moored above a crowded terraced hill town, rigging, flags and rooftops"
+  theme: transport
+  style: vintage_book
+  world: vehicle
+- subject: "a plump tabby cat asleep among potted herbs, teacups and books on a sunlit cluttered windowsill above a busy street"
+  theme: pets
+  style: watercolor
+  world: interior
+- subject: "a great coiling eastern dragon of original design winding over a misty mountain gorge, fine scales, swirling clouds and tiny temples below"
+  theme: myths
+  style: epic_fantasy_paint
+  world: fantasy
+- subject: "a bustling old Japanese market street of food stalls, hanging paper lanterns and noren curtains beneath maples, many small wares"
+  theme: japan
+  style: ukiyo_poster
+  world: architecture
+- subject: "a vast ringed gas giant and its moons above a detailed rocky crater field with a tiny expedition rover, instruments and a dense starfield"
+  theme: space
+  style: cinematic_photo
+  world: space
+- subject: "a sun-washed Mediterranean cliffside town of stacked pastel houses, stone stairs, laundry lines and flower pots, invented, no signage"
+  theme: travel
+  style: painterly
+  world: architecture
+- subject: "an original impressionist flower garden with a parasol figure on a path, loose dappled broken brushwork, a new scene not a copied painting"
+  theme: art
+  style: painterly
+  world: nature
+- subject: "a rain-soaked multi-level neon future city street with holographic symbols and no readable text, skybridges, drones and crowds"
+  theme: future
+  style: cyberpunk_neon
+  world: architecture
+- subject: "a crowded tropical aviary ledge of parrots, toucans, finches and lizards among dripping jungle leaves beside a waterfall"
+  theme: wildlife
+  style: detailed_cartoon
+  world: nature
+- subject: "a cluttered inventor's workshop packed with brass contraptions, gears, hand tools, jars, blueprints and hanging lamps"
+  theme: workshops
+  style: vintage_book
+  world: interior
+- subject: "a snug winter reading nook stuffed with books, quilts, a sleeping cat, lamps, mugs and a frost-edged window"
+  theme: cozy
+  style: detailed_cartoon
+  world: interior
