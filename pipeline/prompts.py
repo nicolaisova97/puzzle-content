@@ -19,17 +19,34 @@ from .utils import slugify
 _ID_STOPWORDS = {"with", "over", "under", "and", "the", "from", "into", "onto",
                  "fresh", "pale", "deep", "soft", "bright", "little", "scene"}
 
+# Recipe v2 negative — appended to EVERY prompt (verbatim), then the extra
+# puzzle-killers the pipeline has always forbidden (haze/blur/flat looks that
+# make pieces indistinguishable). Bans text/logos/badges, existing copyrighted
+# characters and celebrity likeness, blood/gore/horror, and dark vignettes.
 NEGATIVE_BASE = (
-    "text, letters, words, numbers, caption, signature, watermark, logo, frame, "
-    "border, collage, split screen, UI, deformed hands, extra fingers, extra "
-    "limbs, distorted faces, blurry, low detail, large empty areas, plain "
-    # Criterion #1 (puzzle-ability): forbid the low-contrast / hazy looks that
-    # make pieces indistinguishable.
-    "background, fog, mist, haze, smoke, steam, atmospheric haze, depth haze, "
-    "bloom, glow, lens flare, soft focus, heavy falling snow over the scene, "
-    "whiteout, washed out, low contrast, monochrome, single flat colour field"
+    "no text, no letters, no words, no logos, no brand names, no badges, no "
+    "license plate characters, no watermark, no signature, no existing "
+    "copyrighted characters, no celebrity likeness, no blood, no gore, no "
+    "horror, no fog, no haze, no mist, no blur, no bokeh, no depth-of-field "
+    "blur, no large empty areas, no plain background, no vignette darkness, "
+    # Extra puzzle-ability guards (keep pieces distinguishable):
+    "numbers, caption, frame, border, collage, split screen, UI, deformed "
+    "hands, extra fingers, extra limbs, distorted faces, smoke, steam, bloom, "
+    "glow, lens flare, soft focus, heavy falling snow over the scene, whiteout, "
+    "washed out, low contrast, monochrome, single flat colour field"
 )
 NEGATIVE_WARM_ONLY = "oversaturated yellow, sunset, golden hour"
+
+# Recipe v2 base block — prepended (verbatim) to EVERY positive prompt.
+BASE_EN = (
+    "vertical 2:3 composition, one strong focal subject with a clear silhouette, "
+    "placed in the lower or middle third, layered depth: detailed foreground "
+    "framing element, rich midground, detailed background landmark; every area "
+    "of the frame contains distinct shapes, textures and color variation; crisp "
+    "sharp edges everywhere, deep focus, high micro-detail, dramatic directional "
+    "light, saturated limited palette of 2–3 dominant colors plus one accent "
+    "color, cinematic, wallpaper-quality, eye-catching."
+)
 
 # Appended to EVERY positive prompt: a picture must be interesting to ASSEMBLE.
 PUZZLE_DIRECTIVE = (
@@ -38,8 +55,14 @@ PUZZLE_DIRECTIVE = (
     "2-4 recognisable anchor objects the eye can latch onto. "
     "Distinct foreground, middle ground and background. "
     "Rich fine detail across the whole frame, many small distinguishable "
-    "elements, no large empty or flat areas, no haze or blur."
+    "elements, no large empty or flat areas, no haze or blur. Sky, if any, is "
+    "never empty (clouds, rays, birds, petals, stars) and is at most ~30% of the "
+    "frame; dark zones are at most ~25% of the frame."
 )
+
+# Sentinel palette for own_palette styles: the style carries its own colour
+# world, so no palette is rotated in and the warm-only negative is not added.
+OWN_PALETTE = {"key": "own", "own": True, "warm": False, "prompt": None}
 
 
 @dataclass
@@ -71,6 +94,34 @@ def load_calendar():
 
 def load_styles():
     return _load(os.path.join(config.STYLE_DIR, "styles.yaml"))
+
+
+def styles_by_key(styles_doc: dict) -> dict:
+    return {s["key"]: s for s in styles_doc["styles"]}
+
+
+def _negative_for(palette: dict) -> str:
+    """Base negative, plus the sunset/golden-hour ban unless the palette is warm
+    or the style owns its palette (own_palette styles manage their own warmth)."""
+    neg = NEGATIVE_BASE
+    if not palette.get("own") and not palette.get("warm"):
+        neg = f"{neg}, {NEGATIVE_WARM_ONLY}"
+    return neg
+
+
+def _assemble_positive(subject: str, viewpoint: str, style: dict,
+                       palette: dict, time: dict) -> str:
+    """Build the full positive prompt. The recipe base block + puzzle directive go
+    into every prompt; the palette line is dropped for own_palette styles."""
+    palette_line = ""
+    if palette.get("prompt"):
+        palette_line = f"Palette: {palette['prompt']}. "
+    return (
+        f"{subject}, {viewpoint}. "
+        f"Style: {style['prompt']}. "
+        f"{palette_line}Lighting: {time['prompt']}. "
+        f"{BASE_EN} {PUZZLE_DIRECTIVE} Single scene, one picture, no collage."
+    )
 
 
 def _existing_tag_index():
@@ -230,23 +281,18 @@ def build_batch(count: int, *, forced_themes=None, when=None, seed=0,
 
         style = weighted_styles[(i + seed) % len(weighted_styles)]
         time = times[(i + seed // 2) % len(times)]
-        # Palette rotation with warm cap.
-        if warm_used < max_warm and (i % 3 == 2):
+        # Palette: own_palette styles carry their own colour world (no rotation,
+        # not counted toward the warm cap). Others rotate with the warm cap.
+        if style.get("own_palette"):
+            palette = OWN_PALETTE
+        elif warm_used < max_warm and (i % 3 == 2):
             palette = warm_palettes[warm_used % len(warm_palettes)]
             warm_used += 1
         else:
             palette = cool_palettes[(i + seed) % len(cool_palettes)]
 
-        negative = NEGATIVE_BASE
-        if not palette["warm"]:
-            negative = f"{negative}, {NEGATIVE_WARM_ONLY}"
-
-        positive = (
-            f"{subject}, {viewpoint}. "
-            f"Style: {style['prompt']}. "
-            f"Palette: {palette['prompt']}. Lighting: {time['prompt']}. "
-            f"{PUZZLE_DIRECTIVE} Portrait 2:3 composition. Single scene."
-        )
+        negative = _negative_for(palette)
+        positive = _assemble_positive(subject, viewpoint, style, palette, time)
 
         # Short, catalogue-style id: {theme}_{1-2 keywords}_{NN}, <=32 chars
         # (e.g. winter_snowy_forest_01). Unique vs the existing catalogue + batch.
@@ -272,5 +318,59 @@ def build_batch(count: int, *, forced_themes=None, when=None, seed=0,
             subject=subject, style=style, palette=palette, time=time,
             viewpoint=viewpoint, positive=positive, negative=negative,
             available_from=af, available_to=at,
+        ))
+    return specs
+
+
+def build_pilot(style_keys: list[str], *, when=None, seed: int = 0
+                ) -> list[PromptSpec]:
+    """One picture per style, for a style showcase pilot. Each style supplies its
+    own winter / season-neutral `pilot_subject` + `pilot_theme` (an existing app
+    category key), so the pilot never trips the season judge and no new category
+    is introduced. own_palette styles use their embedded palette; the palette
+    rotation and warm cap do not apply."""
+    cal = load_calendar()
+    styles = styles_by_key(load_styles())
+    cats = cal["categories"]
+    when = when or dt.date.today()
+    times = load_styles()["times"]
+    viewpoints = _parse_viewpoints(load_styles()["viewpoints"])
+    land_views = [v for v, sea in viewpoints if not sea]
+
+    existing_ids, _ = _existing_tag_index()
+    existing_ids = existing_ids | published_ids()
+    used_ids: set[str] = set()
+
+    specs: list[PromptSpec] = []
+    for i, key in enumerate(style_keys):
+        style = styles.get(key)
+        if style is None:
+            raise KeyError(f"unknown style key for pilot: {key!r}")
+        subject = (style.get("pilot_subject")
+                   or f"a {key} scene rich in fine detail").strip()
+        cat_key = style.get("pilot_theme", "seasonal")
+        cat = cats.get(cat_key, {"ru": cat_key.capitalize()})
+        viewpoint = land_views[(i + seed) % len(land_views)]
+        time = times[(i + seed) % len(times)]
+        palette = OWN_PALETTE
+
+        negative = _negative_for(palette)
+        positive = _assemble_positive(subject, viewpoint, style, palette, time)
+
+        kws = [w for w in slugify(subject).split("_")
+               if len(w) > 3 and w not in _ID_STOPWORDS and w != cat_key][:2]
+        prefix = f"{cat_key}_{'_'.join(kws)}".strip("_")[:26].strip("_")
+        nn = 1
+        pid = f"{prefix}_{nn:02d}"
+        while pid in used_ids or pid in existing_ids:
+            nn += 1
+            pid = f"{prefix}_{nn:02d}"
+        used_ids.add(pid)
+
+        specs.append(PromptSpec(
+            pid=pid, theme=cat_key, category=cat_key, category_ru=cat["ru"],
+            category_en=cat.get("en", cat_key.capitalize()),
+            subject=subject, style=style, palette=palette, time=time,
+            viewpoint=viewpoint, positive=positive, negative=negative,
         ))
     return specs

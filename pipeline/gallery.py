@@ -43,7 +43,7 @@ def render_gallery(accepted: list[dict], rejected: list[dict], summary: dict,
          "## Reject from your phone\n",
          "Comment on this PR with, e.g. `reject: id1, id2` to drop those pictures. "
          "**Merge = approve the rest.**\n",
-         "| preview | id (copy to reject) | title | style · palette · time | quality | AI | assemble | puzzle (sharp·flat·zones·twin·tone) | warmth |",
+         "| preview | id (copy to reject) | title | style (asked→seen) · palette · time | quality | AI | assemble | puzzle (sharp·flat·zones·twin·tone·dark) | warmth |",
          "|---|---|---|---|---|---|---|---|---|"]
     for it in accepted:
         # GALLERY.md lives at the repo root; previews live under site/, so the
@@ -51,15 +51,20 @@ def render_gallery(accepted: list[dict], rejected: list[dict], summary: dict,
         thumb = f"site/{it['files']['thumb']}"
         qc = it.get("_qc", {})
         pz = it.get("_puzzle", {}) or {}
+        req = it.get("_req_style")
+        style_cell = (f"{req}→{it.get('style')}" if req and req != it.get("style")
+                      else (req or it.get("style")))
+        warn = pz.get("warnings") or []
+        dark = f"{pz.get('dark_fraction','?')}{'⚠️' if warn else ''}"
         L.append(
             f"| <img src=\"{thumb}\" width=\"150\"> | `{it['id']}` | "
             f"{it['title']['ru']} / {it['title']['en']} | "
-            f"{it.get('style')} · {it.get('palette')} · {it.get('time_of_day')} | "
+            f"{style_cell} · {it.get('palette')} · {it.get('time_of_day')} | "
             f"**{it.get('quality')}** | {qc.get('score','?')}/10 | "
             f"{qc.get('assemble_interest','?')}/10 | "
             f"{pz.get('sharpness','?')}·{pz.get('flat_fraction','?')}·"
             f"{pz.get('color_zones','?')}·{pz.get('twin_fraction','?')}·"
-            f"{pz.get('dominant_tone','?')} | "
+            f"{pz.get('dominant_tone','?')}·{dark} | "
             f"{it.get('warmth')} |")
     if reserved:
         L.append("\n## Резерв (тёплая палитра — НЕ публикуется; выбери вручную)\n")

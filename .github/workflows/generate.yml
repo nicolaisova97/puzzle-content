@@ -9,6 +9,10 @@ on:
         description: "Theme keys (space-separated), e.g. 'winter new_year'. Blank = by date."
         required: false
         default: ""
+      styles:
+        description: "Style pilot: style keys (space-separated) = one picture per style (ignores themes/count, no warm cap). Blank = normal batch."
+        required: false
+        default: ""
       count:
         description: "How many pictures"
         required: false
@@ -77,8 +81,13 @@ jobs:
           if [ -n "${{ inputs.themes }}" ]; then THEMES="--themes ${{ inputs.themes }}"; fi
           CMP=""
           if [ -n "${{ inputs.compare }}" ]; then CMP="--compare ${{ inputs.compare }}"; fi
+          STYLES=""
+          if [ -n "${{ inputs.styles }}" ]; then
+            STYLES="--styles ${{ inputs.styles }}"
+            export QC_MAX_REGEN=0   # pilot: exactly one generation per style
+          fi
           COUNT="${{ inputs.count }}"; COUNT="${COUNT:-6}"
-          python -m pipeline.run --count "$COUNT" $THEMES $CMP $DRY \
+          python -m pipeline.run --count "$COUNT" $THEMES $STYLES $CMP $DRY \
             --quality "${{ inputs.quality || 'medium' }}" \
             --size "${{ inputs.size || '1024x1536' }}" \
             --max-cost "${{ inputs.max_cost || '3' }}" \

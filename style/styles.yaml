@@ -1,74 +1,193 @@
 # The diversity engine. A batch rotates through STYLES, PALETTES and TIMES so the
-# catalogue does NOT look like 65 warm-orange "cozy sunset" paintings. The
-# pipeline cycles these lists (round-robin, deterministic per run) and records the
-# chosen style/palette/time into each catalog entry's metadata (for app filters).
+# catalogue does NOT look like 65 near-identical pictures. The pipeline cycles
+# these lists (round-robin, deterministic per run) and records the chosen
+# style/palette/time into each catalog entry's metadata (for app filters).
 #
-# Hard rule enforced by the pipeline: at most 1/3 of a batch may be a "warm"
-# palette, and "golden hour / sunset / yellow cast" is forbidden unless the theme
-# explicitly asks for it.
+# Recipe v2 (2026-12-10): the look is effect-driven "wallpaper art" — one strong
+# focal subject with a clear silhouette, dramatic light, a saturated but limited
+# palette, crisp graphic edges. Styles S1–S8 are own-palette (own_palette: true):
+# each carries its own colour world, so the PALETTE rotation is NOT mixed into
+# them (it would dilute the look). vintage_book and folk keep rotating palettes.
+#
+# Hard rule still enforced by the pipeline: at most 1/3 of a (rotated) batch may
+# be a "warm" palette. Pictures over the cap go to pool/reserve/ (not rejected).
 
-schema: snappuzzle.content.styles/1
+schema: snappuzzle.content.styles/2
 
-# `weight` controls how often a style appears in a batch (photo is the most
-# common, so it gets 2× the share). Styles are expanded by weight, then rotated.
+# `weight` controls how often a style appears in a weighted batch. S1/S2 get the
+# biggest share (×3), S3/S4 ×2, the rest ×1. Weight 0 = retired (kept only so the
+# QC judge can still classify an older image into it) — watercolor, stained_glass
+# and painterly are off (the soft/pale looks the user disliked).
+#
+# `pilot_subject` / `pilot_theme` are used ONLY by the style pilot (one image per
+# style); they are winter / season-neutral so a winter pilot never trips the
+# season judge. `pilot_theme` is an existing app category key (no new categories).
 styles:
-# Weights favour styles that read as CRISP, high-contrast puzzles (criterion #1):
-# photo (sharp only), ukiyoe, vintage_book and folk get the higher share;
-# watercolor and stained_glass are lowered and only ever asked for WITH strong
-# contrast + saturation (pale/airy washes make poor puzzles).
-  - key: photo
-    label_ru: "Фото"
-    label_en: "Photo"
-    weight: 2
+  # S1 — cinematic photo (most "realistic", biggest share).
+  - key: cinematic_photo
+    label_ru: "Кино-фото"
+    label_en: "Cinematic photo"
+    weight: 3
+    own_palette: true
+    pilot_theme: cozy
+    pilot_subject: >-
+      a fictional unbranded 1990s Japanese sports coupe on a wet cobbled street
+      before a snow-dusted temple gate, a frozen lake and mountain beyond, paper
+      lanterns and softly falling snow, glossy reflections on the wet stone
     prompt: >-
-      realistic high-detail photograph, tack-sharp focus, strong micro-contrast,
-      crisp clean edges, documentary landscape / wildlife / city photography
-  - key: ukiyoe
-    label_ru: "Гравюра"
-    label_en: "Woodblock"
-    weight: 2
+      ultra-detailed cinematic photograph, shot on full-frame camera, 35mm lens,
+      f/11 deep focus, golden hour or blue hour, vivid natural colors, crisp
+      detail from foreground to background, glossy reflections, professional
+      travel/automotive photography, realistic materials
+  # S2 — anime scenic (bright cel-shaded backgrounds, biggest share).
+  - key: anime_scenic
+    label_ru: "Аниме-пейзаж"
+    label_en: "Anime scenic"
+    weight: 3
+    own_palette: true
+    pilot_theme: nature
+    pilot_subject: >-
+      a snowy mountain village with a long stone staircase, a red shrine gate and
+      lantern-lit wooden houses, tiny travellers seen from behind, bright cold sky
     prompt: >-
-      Japanese ukiyo-e woodblock print, flat saturated colour fields, crisp fine
-      outlines, clear defined shapes, stylised waves and clouds
+      high-quality anime background art, cel-shaded, clean line art, vibrant
+      saturated colors, hand-painted detailed clouds, bright blue sky, dense
+      detailed scenery, original characters only (seen from behind or small in
+      frame), cinematic wide view, falling petals, sunlight
+  # S3 — detailed cartoon (hidden-object density, best puzzle style).
+  - key: detailed_cartoon
+    label_ru: "Мультдеталь"
+    label_en: "Detailed cartoon"
+    weight: 2
+    own_palette: true
+    pilot_theme: cozy
+    pilot_subject: >-
+      a cosy cluttered winter tuning garage packed with tools, tyres, potted
+      plants and fairy lights, a fictional unbranded coupe up on a lift, every
+      shelf and corner filled with distinct objects
+    prompt: >-
+      richly detailed cartoon illustration, clean bold outlines, bright cheerful
+      colors, cozy cluttered scene packed with hundreds of distinct objects,
+      every shelf and corner filled, playful but not childish, hidden-object
+      game density
+  # S4 — modern ukiyo-e poster.
+  - key: ukiyo_poster
+    label_ru: "Укиё-э"
+    label_en: "Ukiyo-e poster"
+    weight: 2
+    own_palette: true
+    pilot_theme: cities
+    pilot_subject: >-
+      a fictional unbranded sports coupe beside a pagoda under a snow-laden red
+      maple, a large flat red sun disc, cranes and curling clouds, cream textured
+      paper
+    prompt: >-
+      modern ukiyo-e inspired poster, Japanese woodblock print aesthetic, fine
+      ink linework, cream textured paper, bold red accents, large flat red sun
+      disc, detailed foliage and architecture, visible print texture, no text, no
+      seals with characters
+  # S5 — epic mythology painting.
+  - key: epic_fantasy_paint
+    label_ru: "Мифология"
+    label_en: "Epic mythology"
+    weight: 1
+    own_palette: true
+    pilot_theme: fantasy
+    pilot_subject: >-
+      Anubis in ornate gold and turquoise armour before a carved temple wall
+      under a starry winter sky, glowing ember particles and fine frost on the
+      stone
+    prompt: >-
+      epic dark fantasy painting, dramatic rim lighting, ornate gold and
+      turquoise details, intricate engraved armor and jewelry, glowing ember
+      particles, mythological figure, painterly brushwork with sharp detail, rich
+      textured background (temple, carvings, constellations), not a plain black
+      background
+  # S6 — synthwave / 80s neon.
+  - key: synthwave_retro
+    label_ru: "Синтвейв"
+    label_en: "Synthwave"
+    weight: 1
+    own_palette: true
+    pilot_theme: cities
+    pilot_subject: >-
+      a neon seaside promenade in light snowfall at dusk, a fictional unbranded
+      retro car, glowing symbol-only signs, a wet reflective street, layered pink
+      and purple clouds, a ferris wheel on the skyline
+    prompt: >-
+      retro synthwave illustration, 1980s aesthetic, neon pink and purple, sunset
+      gradient with layered detailed clouds, palm trees, glowing neon signs (no
+      text, symbols only), wet reflective street, city skyline, flat vector
+      shading with fine detail
+  # S7 — pop-art / comic.
+  - key: popart_comic
+    label_ru: "Поп-арт"
+    label_en: "Pop-art comic"
+    weight: 1
+    own_palette: true
+    pilot_theme: cities
+    pilot_subject: >-
+      a lively snowy big-city street corner at night, bright symbol-only neon
+      signs, bundled-up crowds and market stalls, a detective cat in a scarf,
+      halftone shading everywhere
+    prompt: >-
+      bold pop-art comic illustration, thick black ink lines, halftone dot
+      shading, saturated complementary colors, screen-print texture, dynamic
+      composition, original characters and scenes only
+  # S8 — layered vector landscape (use with care: needs many layers + grain).
+  - key: layered_vector
+    label_ru: "Вектор-слои"
+    label_en: "Layered vector"
+    weight: 1
+    own_palette: true
+    pilot_theme: nature
+    pilot_subject: >-
+      a majestic stag on a snowy cliff before many overlapping mountain layers,
+      detailed pine forests and a large sun disc with inner bands, grain texture
+    prompt: >-
+      geometric layered vector landscape poster, many overlapping mountain
+      layers, faceted shapes, bold sunset palette, large sun disc with inner
+      bands, majestic animal on a cliff, detailed pine forests, grain texture
+  # --- Retained older styles (rotating palette, ×1) ---------------------------
   - key: vintage_book
     label_ru: "Книжная"
     label_en: "Vintage book"
-    weight: 2
+    weight: 1
     prompt: >-
       vintage mid-century children's book illustration, flat gouache shapes,
       bold defined outlines, limited but saturated ink palette, textured paper
   - key: folk
     label_ru: "Орнамент"
     label_en: "Folk art"
-    weight: 2
+    weight: 1
     prompt: >-
       bright folk-art ornamental style, symmetrical decorative patterns, bold
       saturated colours, crisp naive shapes with clear outlines
+  # --- Retired (weight 0 — kept only for QC back-classification) ---------------
   - key: painterly
     label_ru: "Живопись"
     label_en: "Painterly"
-    weight: 1
+    weight: 0
     prompt: >-
       detailed cosy painterly illustration, confident brushwork, strong local
       contrast, rich small details, storybook feel, clearly defined forms
   - key: watercolor
     label_ru: "Акварель"
     label_en: "Watercolor"
-    weight: 1
-    # Lowered share + ONLY with strong contrast/saturation (no pale airy washes).
+    weight: 0
     prompt: >-
       watercolour painting with STRONG saturated washes and crisp dark ink
       linework, high contrast, clearly defined edges — not pale, not airy
   - key: stained_glass
     label_ru: "Витраж"
     label_en: "Stained glass"
-    weight: 1
-    # Lowered share + high contrast/saturation (jewel tones, clear leading).
+    weight: 0
     prompt: >-
       high-contrast stained-glass mosaic, saturated jewel-tone glass panes, clear
       well-defined leading, strong colour separation, crisp geometric segmentation
 
-# Palettes rotate so cold/green/pastel/night/snow dominate; warm is capped.
+# Palettes rotate so cold/green/pastel/night/snow dominate; warm is capped. These
+# are mixed ONLY into styles WITHOUT own_palette (vintage_book, folk).
 palettes:
   - key: cold_blue
     label_ru: "Холодная синяя"

@@ -16,7 +16,7 @@ import os
 
 from . import catalog_writer, config, gallery, pricing, puzzle_check
 from .generate import Budget, BudgetExceeded, generate_image
-from .prompts import build_batch
+from .prompts import build_batch, build_pilot
 from .providers import get_provider
 from .quality_check import assess, passed
 from .utils import encode_full, encode_preview, load_image, warmth
@@ -102,29 +102,37 @@ def run(args) -> dict:
     when = dt.date.fromisoformat(args.date) if args.date else dt.date.today()
     budget = Budget(max_cost_usd=args.max_cost, max_images=args.max_images)
 
-    compare = [q.strip() for q in args.compare.split(",")] if args.compare else None
-    n_subjects = max(1, args.count // len(compare)) if compare else args.count
-
-    # Creative-director step: brainstorm ~3-4x ideas, score (wow + puzzle), pick
-    # the best n_subjects. Disabled with --no-ideas or CREATIVE_DIRECTOR=0.
+    # Style pilot: one picture per style (--styles S1 S2 ...). No creative
+    # director, no compare, no warm cap — show every style once.
+    pilot = bool(args.styles)
     cd_ideas = []
-    ideas = None
-    if config.CREATIVE_DIRECTOR and not args.no_ideas:
-        from . import creative_director as cd
-        from .prompts import active_themes, load_calendar
-        themes = active_themes(load_calendar(), when, args.themes)
-        cd_ideas = cd.brainstorm(themes, n_subjects, _existing_titles(),
-                                 dry_run=args.dry_run, seed=args.seed)
-        ideas = cd.chosen(cd_ideas)
-
-    specs = build_batch(n_subjects, forced_themes=args.themes, when=when,
-                        seed=args.seed, ideas=ideas)
-    # (spec, quality, entry_id). --compare pairs each subject at each quality
-    # with a short _m/_h suffix (ids stay <=32); pairs share one title.
-    if compare:
-        jobs = [(s, q, f"{s.pid}_{q[0]}") for s in specs for q in compare]
-    else:
+    if pilot:
+        specs = build_pilot(args.styles, when=when, seed=args.seed)
         jobs = [(s, args.quality, s.pid) for s in specs]
+    else:
+        compare = ([q.strip() for q in args.compare.split(",")]
+                   if args.compare else None)
+        n_subjects = max(1, args.count // len(compare)) if compare else args.count
+
+        # Creative-director step: brainstorm ~3-4x ideas, score (wow + puzzle),
+        # pick the best n_subjects. Disabled with --no-ideas or CREATIVE_DIRECTOR=0.
+        ideas = None
+        if config.CREATIVE_DIRECTOR and not args.no_ideas:
+            from . import creative_director as cd
+            from .prompts import active_themes, load_calendar
+            themes = active_themes(load_calendar(), when, args.themes)
+            cd_ideas = cd.brainstorm(themes, n_subjects, _existing_titles(),
+                                     dry_run=args.dry_run, seed=args.seed)
+            ideas = cd.chosen(cd_ideas)
+
+        specs = build_batch(n_subjects, forced_themes=args.themes, when=when,
+                            seed=args.seed, ideas=ideas)
+        # (spec, quality, entry_id). --compare pairs each subject at each quality
+        # with a short _m/_h suffix (ids stay <=32); pairs share one title.
+        if compare:
+            jobs = [(s, q, f"{s.pid}_{q[0]}") for s in specs for q in compare]
+        else:
+            jobs = [(s, args.quality, s.pid) for s in specs]
 
     site = args.out
     accepted: list[dict] = []
@@ -159,13 +167,14 @@ def run(args) -> dict:
 
         if pz is None or not pz["ok"]:
             rejected.append({"id": eid, "puzzle": pz, "thumb": _save_rejected(eid, res),
-                             "qc": {
+                             "requested_style": spec.style["key"], "qc": {
                 "score": None, "reasons":
                 ["puzzle pre-check: " + "; ".join(pz["reasons"])] if pz
                 else ["no image"]}})
             continue
         if qc is None or not passed(qc):
             rejected.append({"id": eid, "puzzle": pz, "thumb": _save_rejected(eid, res),
+                             "requested_style": spec.style["key"],
                              "qc": qc or {"score": None, "reasons": ["rejected"]}})
             continue
 
@@ -189,9 +198,15 @@ def run(args) -> dict:
         entry["_qc"] = qc
         entry["_puzzle"] = pz
         entry["_cost"] = round(res.cost_usd, 4)
+        entry["_req_style"] = spec.style["key"]
         accepted.append(entry)
 
-    accepted, reserved = _enforce_diversity(accepted)
+    # Pilot (and --no-warm-cap) keep every accepted picture; otherwise warm-over-
+    # cap pictures are moved to the reserve.
+    if pilot or args.no_warm_cap:
+        reserved = []
+    else:
+        accepted, reserved = _enforce_diversity(accepted)
     # Move reserved (warm-over-cap) pictures out of the published tree; they are
     # held for manual selection and NOT added to the catalogue.
     for e in reserved:
@@ -225,11 +240,14 @@ def run(args) -> dict:
                        "assemble_interest": e["_qc"].get("assemble_interest"),
                        "reasons": e["_qc"]["reasons"],
                        "cost_usd": e.get("_cost"), "warmth": e["warmth"],
+                       "requested_style": e.get("_req_style"),
                        "style": e["style"], "palette": e["palette"],
                        "season": e["_qc"].get("season"),
+                       "dark_warning": (e["_puzzle"].get("warnings") or [None])[0],
                        "puzzle": {k: e["_puzzle"].get(k) for k in
                                   ("sharpness", "flat_fraction", "color_zones",
-                                   "twin_fraction", "dominant_tone")}}
+                                   "twin_fraction", "dominant_tone",
+                                   "dark_fraction")}}
                       for e in accepted],
         "rejected_items": rejected,
         "reserved_items": [{"id": e["id"], "style": e.get("style"),
@@ -312,6 +330,12 @@ def main():
                    help="comma qualities to pair per subject, e.g. 'medium,high'")
     p.add_argument("--no-ideas", action="store_true",
                    help="skip the creative-director idea step")
+    p.add_argument("--styles", nargs="*", default=None,
+                   help="style pilot: one picture per listed style key "
+                        "(e.g. cinematic_photo anime_scenic ...); implies "
+                        "--no-warm-cap and skips the creative director")
+    p.add_argument("--no-warm-cap", action="store_true",
+                   help="keep every accepted picture (do not reserve warm-over-cap)")
     p.add_argument("--date", default=None, help="ISO date to simulate (scheduling)")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--max-cost", type=float, default=config.MAX_COST_USD)
