@@ -1,7 +1,7 @@
 {
   "schema": "snappuzzle.catalog/1",
   "base_url": "https://nicolaisova97.github.io/puzzle-content/",
-  "count": 36,
+  "count": 44,
   "items": [
     {
       "id": "winter_snowy_forest_01",
@@ -1420,6 +1420,350 @@
       "quality": "high",
       "warmth": 0.12,
       "theme": "cities"
+    },
+    {
+      "id": "winter_asymmetric_hillside_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Зимний город на склоне",
+        "en": "Winter Hilltown"
+      },
+      "tags": [
+        "winter",
+        "hilltown",
+        "snow",
+        "stairways",
+        "bridges",
+        "waterwheel",
+        "anime"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/winter_asymmetric_hillside_01.webp",
+        "thumb": "previews/winter_asymmetric_hillside_01.webp"
+      },
+      "style": "anime_scenic",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "composition_profile": "diagonal",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied detail is spread across the frame with few calm areas.",
+      "quality": "high",
+      "warmth": 0.002,
+      "theme": "winter"
+    },
+    {
+      "id": "winter_busy_midday_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Зимний рынок",
+        "en": "Winter Market"
+      },
+      "tags": [
+        "winter",
+        "market",
+        "tram",
+        "city",
+        "snow",
+        "crowd",
+        "stalls",
+        "illustration"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/winter_busy_midday_01.webp",
+        "thumb": "previews/winter_busy_midday_01.webp"
+      },
+      "style": "ukiyo_poster",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "composition_profile": "architectural",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied detail and distinct edges cover nearly the entire image.",
+      "quality": "high",
+      "warmth": 0.039,
+      "theme": "winter"
+    },
+    {
+      "id": "fantasy_brass_machine_01",
+      "category": "fantasy",
+      "category_label": {
+        "ru": "Фэнтези",
+        "en": "Fantasy"
+      },
+      "title": {
+        "ru": "Мастерская шестерён",
+        "en": "Gearwright's Workshop"
+      },
+      "tags": [
+        "steampunk",
+        "gears",
+        "workshop",
+        "clockwork",
+        "inventor",
+        "brass",
+        "illustration",
+        "machine"
+      ],
+      "difficulty": "medium",
+      "price": 150,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/fantasy_brass_machine_01.webp",
+        "thumb": "previews/fantasy_brass_machine_01.webp"
+      },
+      "style": "detailed_cartoon",
+      "palette": "warm",
+      "time_of_day": "day",
+      "composition_profile": "top_down",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied detail covers nearly the entire image.",
+      "quality": "high",
+      "warmth": 0.285,
+      "theme": "fantasy"
+    },
+    {
+      "id": "cozy_vintage_toys_01",
+      "category": "cozy",
+      "category_label": {
+        "ru": "Уют",
+        "en": "Cozy"
+      },
+      "title": {
+        "ru": "Сокровища игрушек",
+        "en": "Toybox Treasures"
+      },
+      "tags": [
+        "toys",
+        "vintage",
+        "colorful",
+        "robots",
+        "marbles",
+        "wooden",
+        "nostalgia"
+      ],
+      "difficulty": "medium",
+      "price": 120,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/cozy_vintage_toys_01.webp",
+        "thumb": "previews/cozy_vintage_toys_01.webp"
+      },
+      "style": "detailed_cartoon",
+      "palette": "warm",
+      "time_of_day": "day",
+      "composition_profile": "object_collection",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied details and distinct shapes extend across the whole image.",
+      "quality": "high",
+      "warmth": 0.1,
+      "theme": "cozy"
+    },
+    {
+      "id": "cozy_clockmaker_shop_01",
+      "category": "cozy",
+      "category_label": {
+        "ru": "Уют",
+        "en": "Cozy"
+      },
+      "title": {
+        "ru": "Мастерская времени",
+        "en": "Workshop of Time"
+      },
+      "tags": [
+        "clockwork",
+        "workshop",
+        "clocks",
+        "gears",
+        "fantasy",
+        "castle",
+        "artisan"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/cozy_clockmaker_shop_01.webp",
+        "thumb": "previews/cozy_clockmaker_shop_01.webp"
+      },
+      "style": "epic_fantasy_paint",
+      "palette": "warm",
+      "time_of_day": "day",
+      "composition_profile": "isometric",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied detail is spread across nearly the entire image.",
+      "quality": "high",
+      "warmth": 0.1,
+      "theme": "cozy"
+    },
+    {
+      "id": "winter_surreal_frozen_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Ледяная долина",
+        "en": "Crystal Ice Valley"
+      },
+      "tags": [
+        "crystals",
+        "ice",
+        "mountains",
+        "fantasy",
+        "floating islands",
+        "sunset",
+        "winter"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/winter_surreal_frozen_01.webp",
+        "thumb": "previews/winter_surreal_frozen_01.webp"
+      },
+      "style": "epic_fantasy_paint",
+      "palette": "cold_blue",
+      "time_of_day": "evening",
+      "composition_profile": "panoramic",
+      "max_pieces": 500,
+      "max_pieces_reason": "Dense crystalline and landscape detail offsets a few smooth sky patches.",
+      "quality": "high",
+      "warmth": 0.05,
+      "theme": "winter"
+    },
+    {
+      "id": "winter_family_arctic_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Арктические лисы",
+        "en": "Arctic Foxes"
+      },
+      "tags": [
+        "arctic fox",
+        "owl",
+        "tundra",
+        "snow",
+        "rocks",
+        "animals"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/winter_family_arctic_01.webp",
+        "thumb": "previews/winter_family_arctic_01.webp"
+      },
+      "style": "vintage_book",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "composition_profile": "close_up",
+      "max_pieces": 280,
+      "max_pieces_reason": "",
+      "quality": "high",
+      "warmth": 0.133,
+      "theme": "winter"
+    },
+    {
+      "id": "winter_floor_dense_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Зимний лес",
+        "en": "Winter Forest"
+      },
+      "tags": [
+        "forest",
+        "pines",
+        "ferns",
+        "snow",
+        "rocks",
+        "nature"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/winter_floor_dense_01.webp",
+        "thumb": "previews/winter_floor_dense_01.webp"
+      },
+      "style": "vintage_book",
+      "palette": "green",
+      "time_of_day": "day",
+      "composition_profile": "environmental",
+      "max_pieces": 500,
+      "max_pieces_reason": "",
+      "quality": "high",
+      "warmth": 0.096,
+      "theme": "winter"
     }
   ]
 }
