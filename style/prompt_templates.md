@@ -2,34 +2,49 @@
 
 `pipeline/prompts.py` assembles each prompt from these parts. One scene per image.
 
-## Positive prompt
+## Positive prompt (recipe v3)
 
 ```
 {subject}, {viewpoint}.
 Style: {style.prompt}.
-Palette: {palette.prompt}. Lighting: {time.prompt}.
-Rich fine detail across the whole frame, many small elements, no large empty
-areas. Portrait 2:3 composition. Single scene.
+[Palette: {palette.prompt}. ]        # dropped for own_palette styles (S1–S8)
+Composition: {composition_profile}.  # one of the 10 profiles, chosen by subject
+Lighting: {lighting}.                # director's lighting, else rotated time
+{BASE_EN} {PUZZLE_DIRECTIVE}[ {VEHICLE_DIRECTIVE}] Single scene, one picture, no collage.
 ```
 
-- `{subject}` — from the theme (`themes/calendar.yaml`), reworded for variety and
-  de-duplicated against the existing catalogue (`catalog/existing_catalog.json`).
-- `{style}` / `{palette}` / `{time}` / `{viewpoint}` — rotated from
-  `style/styles.yaml` so a batch is diverse (≤ 1/3 warm palettes).
+- `BASE_EN` / `PUZZLE_DIRECTIVE` — the recipe v3 neutral base block + jigsaw
+  requirements (see `style_guide.md`), in every prompt.
+- `{composition_profile}` — one of the 10 profiles (panoramic, architectural,
+  symmetrical, diagonal, top_down, close_up, isometric, environmental,
+  character_scene, object_collection), chosen by the creative director per
+  subject (fallback: rotation). A profile appears ≤ 2× per batch.
+- `{subject}` / `{viewpoint}` / `{lighting}` — from the creative director (or the
+  calendar + rotation), de-duplicated against the existing catalogue.
+- `{style}` — rotated by weight from `style/styles.yaml`. S1–S8 are
+  `own_palette: true`, so **no palette line**. `{palette}` rotates only into
+  `vintage_book` / `folk`.
+- `VEHICLE_DIRECTIVE` — appended only when the subject names a vehicle, forcing a
+  fully original fictional silhouette (recipe v3 §6).
 
-## Negative prompt (always)
+## Negative prompt (recipe v3, always appended)
 
-```
-text, letters, words, numbers, caption, signature, watermark, logo, frame,
-border, collage, split screen, UI, deformed hands, extra fingers, extra limbs,
-distorted faces, blurry, low detail, large empty areas, plain background
-```
+Bans text/logos/IP/real vehicles/gore/anatomy, **plus the repetition of v2's
+composition clichés** (corner framing, auto birds/petals/particles, unnecessary
+sun/moon discs, repeated lanterns, decorative clutter, generic fantasy wallpaper
+composition). It forbids *automatic repetition* of those motifs, not the motifs
+themselves — a scene may still use a branch or a sun when it genuinely calls for
+one. See `NEGATIVE_BASE` in `pipeline/prompts.py` for the exact string.
 
-Appended unless the chosen palette is warm:
+Appended unless the style is own_palette or the palette is warm: `oversaturated
+yellow`.
 
-```
-, oversaturated yellow, sunset, golden hour
-```
+## Style pilot
+
+`python -m pipeline.run --styles cinematic_photo anime_scenic ...` renders **one
+picture per style** (its `pilot_subject` / `pilot_theme` from `styles.yaml`),
+skips the creative director and the warm cap, and is the way to review every
+style once.
 
 ## Notes
 

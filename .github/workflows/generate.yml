@@ -9,6 +9,14 @@ on:
         description: "Theme keys (space-separated), e.g. 'winter new_year'. Blank = by date."
         required: false
         default: ""
+      styles:
+        description: "Style pilot: style keys (space-separated) = one picture per style (ignores themes/count, no warm cap). Blank = normal batch."
+        required: false
+        default: ""
+      subjects_file:
+        description: "Curated-subjects pilot: path to a YAML subject list (normal pipeline, bypasses the brainstorm). Blank = none. e.g. pilot/v31_pilot.yaml"
+        required: false
+        default: ""
       count:
         description: "How many pictures"
         required: false
@@ -37,6 +45,14 @@ on:
         description: "Hard image-generation cap (incl. regenerations)"
         required: false
         default: "12"
+      max_regen:
+        description: "Max regenerations per picture (blank = default 1; 0 = exactly one generation each)"
+        required: false
+        default: ""
+      seed:
+        description: "Deterministic seed (rotates which styles/viewpoints a batch uses)"
+        required: false
+        default: "0"
       dry_run:
         description: "Dry run (no API, no cost — stub images)"
         type: boolean
@@ -77,8 +93,22 @@ jobs:
           if [ -n "${{ inputs.themes }}" ]; then THEMES="--themes ${{ inputs.themes }}"; fi
           CMP=""
           if [ -n "${{ inputs.compare }}" ]; then CMP="--compare ${{ inputs.compare }}"; fi
+          STYLES=""
+          if [ -n "${{ inputs.styles }}" ]; then
+            STYLES="--styles ${{ inputs.styles }}"
+            export QC_MAX_REGEN=0   # style pilot: exactly one generation per style
+          fi
+          SUBJECTS=""
+          if [ -n "${{ inputs.subjects_file }}" ]; then
+            SUBJECTS="--subjects-file ${{ inputs.subjects_file }}"
+          fi
+          if [ -n "${{ inputs.max_regen }}" ]; then
+            export QC_MAX_REGEN="${{ inputs.max_regen }}"
+          fi
           COUNT="${{ inputs.count }}"; COUNT="${COUNT:-6}"
-          python -m pipeline.run --count "$COUNT" $THEMES $CMP $DRY \
+          SEED="${{ inputs.seed }}"; SEED="${SEED:-0}"
+          python -m pipeline.run --count "$COUNT" $THEMES $STYLES $SUBJECTS $CMP $DRY \
+            --seed "$SEED" \
             --quality "${{ inputs.quality || 'medium' }}" \
             --size "${{ inputs.size || '1024x1536' }}" \
             --max-cost "${{ inputs.max_cost || '3' }}" \

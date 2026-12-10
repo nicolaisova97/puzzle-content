@@ -65,6 +65,14 @@ def dominant_tone_fraction(img: Image.Image, s_floor: int = 60,
     return max(fam.values()) / (sum(fam.values()) or 1)
 
 
+def dark_fraction(img: Image.Image, v_black: int = 45) -> float:
+    """Share of near-black pixels (HSV value < v_black). Recipe v2 wants dark
+    zones under ~25% of the frame; this is surfaced as a flag, not a reject."""
+    v = img.resize((128, 192)).convert("HSV").getchannel("V")
+    data = v.getdata()
+    return sum(1 for p in data if p < v_black) / (len(data) or 1)
+
+
 def _cell_thumbs(img: Image.Image, rows: int, cols: int):
     """A small RGB thumbnail (feature vector) per grid cell, for twin detection."""
     w, h = img.size
@@ -123,7 +131,11 @@ def metrics(image_bytes: bytes) -> dict:
         "color_zones": color_zones(img),
         "min_cell_detail": round(min(cell_vars), 1),
         "twin_fraction": round(twin_fraction(img, rows, cols), 3),
+        # Recipe v3.1: twins on a finer 12x16 grid too (data only, never rejects).
+        "twin_fraction_fine": round(twin_fraction(
+            img, config.PUZZLE_FINE_GRID_ROWS, config.PUZZLE_FINE_GRID_COLS), 3),
         "dominant_tone": round(dominant_tone_fraction(img), 3),
+        "dark_fraction": round(dark_fraction(img), 3),
     }
 
 
@@ -136,8 +148,10 @@ def assess_puzzle(image_bytes: bytes, *, dry_run: bool = False) -> dict:
                 "flat_fraction": 0.0, "flat_cells": 0,
                 "cells": config.PUZZLE_GRID_ROWS * config.PUZZLE_GRID_COLS,
                 "color_zones": 8, "min_cell_detail": 0.0,
-                "twin_fraction": 0.0, "dominant_tone": 0.0,
-                "ok": True, "reasons": ["dry-run: puzzle check skipped"]}
+                "twin_fraction": 0.0, "twin_fraction_fine": 0.0,
+                "dominant_tone": 0.0, "dark_fraction": 0.0,
+                "ok": True, "reasons": ["dry-run: puzzle check skipped"],
+                "warnings": []}
     m = metrics(image_bytes)
     reasons = []
     if m["sharpness"] < config.PUZZLE_MIN_SHARPNESS:
@@ -160,8 +174,15 @@ def assess_puzzle(image_bytes: bytes, *, dry_run: bool = False) -> dict:
         reasons.append(
             f"one tone dominates ({m['dominant_tone']:.0%} of the frame > "
             f"{config.PUZZLE_MAX_DOMINANT_TONE:.0%})")
+    # Dark zones are a FLAG, not a reject (recipe v2: dark <= ~25% of the frame).
+    warnings = []
+    if m["dark_fraction"] > config.PUZZLE_MAX_DARK_FRACTION:
+        warnings.append(
+            f"dark-heavy ({m['dark_fraction']:.0%} of the frame near-black > "
+            f"{config.PUZZLE_MAX_DARK_FRACTION:.0%})")
     m["ok"] = not reasons
     m["reasons"] = reasons
+    m["warnings"] = warnings
     return m
 
 

@@ -1,74 +1,215 @@
 # The diversity engine. A batch rotates through STYLES, PALETTES and TIMES so the
-# catalogue does NOT look like 65 warm-orange "cozy sunset" paintings. The
-# pipeline cycles these lists (round-robin, deterministic per run) and records the
-# chosen style/palette/time into each catalog entry's metadata (for app filters).
+# catalogue does NOT look like 65 near-identical pictures. The pipeline cycles
+# these lists (round-robin, deterministic per run) and records the chosen
+# style/palette/time into each catalog entry's metadata (for app filters).
 #
-# Hard rule enforced by the pipeline: at most 1/3 of a batch may be a "warm"
-# palette, and "golden hour / sunset / yellow cast" is forbidden unless the theme
-# explicitly asks for it.
+# Recipe v2 (2026-12-10): the look is effect-driven "wallpaper art" — one strong
+# focal subject with a clear silhouette, dramatic light, a saturated but limited
+# palette, crisp graphic edges. Styles S1–S8 are own-palette (own_palette: true):
+# each carries its own colour world, so the PALETTE rotation is NOT mixed into
+# them (it would dilute the look). vintage_book and folk keep rotating palettes.
+#
+# Hard rule still enforced by the pipeline: at most 1/3 of a (rotated) batch may
+# be a "warm" palette. Pictures over the cap go to pool/reserve/ (not rejected).
 
-schema: snappuzzle.content.styles/1
+schema: snappuzzle.content.styles/2
 
-# `weight` controls how often a style appears in a batch (photo is the most
-# common, so it gets 2× the share). Styles are expanded by weight, then rotated.
+# `weight` controls how often a style appears in a weighted batch. S1/S2 get the
+# biggest share (×3), S3/S4 ×2, the rest ×1. Weight 0 = retired (kept only so the
+# QC judge can still classify an older image into it) — watercolor, stained_glass
+# and painterly are off (the soft/pale looks the user disliked).
+#
+# `pilot_subject` / `pilot_theme` are used ONLY by the style pilot (one image per
+# style); they are winter / season-neutral so a winter pilot never trips the
+# season judge. `pilot_theme` is an existing app category key (no new categories).
 styles:
-# Weights favour styles that read as CRISP, high-contrast puzzles (criterion #1):
-# photo (sharp only), ukiyoe, vintage_book and folk get the higher share;
-# watercolor and stained_glass are lowered and only ever asked for WITH strong
-# contrast + saturation (pale/airy washes make poor puzzles).
-  - key: photo
-    label_ru: "Фото"
-    label_en: "Photo"
-    weight: 2
+  # S1 — cinematic photo (most "realistic", biggest share).
+  - key: cinematic_photo
+    label_ru: "Кино-фото"
+    label_en: "Cinematic photo"
+    weight: 3
+    own_palette: true
+    pilot_theme: cozy
+    pilot_subject: >-
+      a frost-covered old harbour at first light, fishing boats and crates,
+      stone quay and weathered warehouses, gulls on the rigging
     prompt: >-
-      realistic high-detail photograph, tack-sharp focus, strong micro-contrast,
-      crisp clean edges, documentary landscape / wildlife / city photography
-  - key: ukiyoe
-    label_ru: "Гравюра"
-    label_en: "Woodblock"
-    weight: 2
+      ultra-detailed cinematic photograph, full-frame camera, sharp deep focus,
+      vivid natural colours, crisp detail from foreground to background, realistic
+      materials and textures; vary the time of day and weather (overcast, clear
+      daylight, dusk, interior, night) — do not default to golden hour or wet
+      reflective surfaces
+  # S2 — anime scenic (bright cel-shaded backgrounds, biggest share).
+  - key: anime_scenic
+    label_ru: "Аниме-пейзаж"
+    label_en: "Anime scenic"
+    weight: 3
+    own_palette: true
+    pilot_theme: nature
+    pilot_subject: >-
+      a snowy mountain village with a long stone staircase, a red shrine gate and
+      lantern-lit wooden houses, tiny travellers seen from behind, bright cold sky
     prompt: >-
-      Japanese ukiyo-e woodblock print, flat saturated colour fields, crisp fine
-      outlines, clear defined shapes, stylised waves and clouds
+      high-quality anime background art, cel-shaded, clean line art, vibrant
+      saturated colours, hand-painted detail, dense varied scenery, original
+      characters only (small in frame or seen from behind); falling petals and a
+      bright blue sky are optional, not defaults — vary sky, season and palette
+  # S3 — detailed cartoon (hidden-object density, best puzzle style).
+  - key: detailed_cartoon
+    label_ru: "Мультдеталь"
+    label_en: "Detailed cartoon"
+    weight: 2
+    own_palette: true
+    pilot_theme: cozy
+    pilot_subject: >-
+      a busy clockmaker's workshop seen from directly overhead, benches of gears,
+      tools, half-built clocks and jars, a sleeping cat on a stool
+    prompt: >-
+      richly detailed cartoon illustration with expressive shapes, clean bold
+      outlines, carefully designed environments and intricate surface details;
+      vary between busy object-rich scenes, lively outdoor environments,
+      character-centred illustrations, architectural scenes and imaginative
+      landscapes; use many individually recognizable objects where the subject
+      calls for them, without requiring every corner to be filled; every object
+      has a clear silhouette and distinguishable details
+  # S4 — modern ukiyo-e poster.
+  - key: ukiyo_poster
+    label_ru: "Укиё-э"
+    label_en: "Ukiyo-e poster"
+    weight: 2
+    own_palette: true
+    pilot_theme: cities
+    pilot_subject: >-
+      a terraced hillside village of tiled roofs and narrow stairways in winter,
+      pines and a distant pagoda, people crossing an arched stone bridge
+    prompt: >-
+      modern ukiyo-e inspired poster, Japanese woodblock aesthetic, fine ink
+      linework, textured paper, visible print texture, detailed foliage and
+      architecture; a large flat red sun disc and bold red accents are optional,
+      not required — vary the colour scheme and the subject; no text, no character
+      seals
+  # S5 — epic mythology painting.
+  - key: epic_fantasy_paint
+    label_ru: "Мифология"
+    label_en: "Epic mythology"
+    weight: 1
+    own_palette: true
+    pilot_theme: fantasy
+    pilot_subject: >-
+      Anubis in ornate gold and turquoise armour before a carved temple wall
+      under a starry winter sky, glowing ember particles and fine frost on the
+      stone
+    prompt: >-
+      epic fantasy painting, dramatic lighting, intricate engraved detail,
+      painterly brushwork with sharp detail, rich textured background (temple,
+      carvings, ruins or constellations — not a plain black background); vary the
+      materials (stone, bronze, silver, jade, gold), the architecture and the
+      magical effects; mythological or original figures, no gore
+  # S6 — synthwave / 80s neon.
+  - key: synthwave_retro
+    label_ru: "Синтвейв"
+    label_en: "Synthwave"
+    weight: 1
+    own_palette: true
+    pilot_theme: cities
+    pilot_subject: >-
+      a lively winter night market under neon arcades, symbol-only signs, stalls
+      and bundled-up crowds, a monorail curving overhead between towers
+    prompt: >-
+      retro synthwave illustration, 1980s aesthetic, neon colour accents, flat
+      vector shading with fine detail, glowing symbol-only signs (no text); palm
+      trees, sunset gradients and wet reflective streets are optional motifs, not
+      defaults — vary the setting and the palette
+  # S7 — pop-art / comic.
+  - key: popart_comic
+    label_ru: "Поп-арт"
+    label_en: "Pop-art comic"
+    weight: 1
+    own_palette: true
+    pilot_theme: cities
+    pilot_subject: >-
+      a lively snowy big-city street corner at night, bright symbol-only neon
+      signs, bundled-up crowds and market stalls, a detective cat in a scarf,
+      halftone shading everywhere
+    prompt: >-
+      bold pop-art comic illustration, thick ink lines, halftone dot shading,
+      saturated complementary colours, screen-print texture, dynamic composition,
+      original characters and scenes only; vary the comic treatment (ben-day dots,
+      flat cel, inked noir) and the layout
+  # S8 — layered vector landscape (use with care: needs many layers + grain).
+  - key: layered_vector
+    label_ru: "Вектор-слои"
+    label_en: "Layered vector"
+    weight: 1
+    own_palette: true
+    pilot_theme: cities
+    pilot_subject: >-
+      a layered winter harbour town of faceted rooftops, docks and cranes rising
+      in overlapping planes, boats and a lighthouse
+    prompt: >-
+      geometric layered vector poster, faceted shapes, bold limited palette,
+      grain texture, strong overlapping layers of depth; the subject may be a
+      landscape, city, seascape, architecture or object arrangement — overlapping
+      mountains, a cliff animal and a sun disc are optional, not required
+  # S9 — cyberpunk neon (futuristic city; big share ×2).
+  - key: cyberpunk_neon
+    label_ru: "Киберпанк"
+    label_en: "Cyberpunk neon"
+    weight: 2
+    own_palette: true
+    pilot_theme: cities
+    pilot_subject: >-
+      a dense multi-level future city street in cold winter rain, glowing neon
+      and holographic symbol-only signs, bundled-up crowds, skybridges and
+      cables overhead, reflections on wet pavement
+    prompt: >-
+      detailed cyberpunk illustration of a futuristic city, dense multi-level
+      streets and skybridges, saturated neon accents against deep shadow,
+      holographic signs and symbols with NO readable text or letters, cables,
+      pipes, screens and signage packed across the frame, light rain and wet
+      reflective surfaces (never fog, haze or mist); keep the whole frame rich in
+      small distinguishable detail with strong local contrast; vary the viewpoint
+      and the dominant neon hue, do not default to a single pink-and-cyan wash
+  # --- Retained older styles (rotating palette, ×1) ---------------------------
   - key: vintage_book
     label_ru: "Книжная"
     label_en: "Vintage book"
-    weight: 2
+    weight: 1
     prompt: >-
       vintage mid-century children's book illustration, flat gouache shapes,
       bold defined outlines, limited but saturated ink palette, textured paper
   - key: folk
     label_ru: "Орнамент"
     label_en: "Folk art"
-    weight: 2
+    weight: 1
     prompt: >-
       bright folk-art ornamental style, symmetrical decorative patterns, bold
       saturated colours, crisp naive shapes with clear outlines
+  # --- Retired (weight 0 — kept only for QC back-classification) ---------------
   - key: painterly
     label_ru: "Живопись"
     label_en: "Painterly"
-    weight: 1
+    weight: 0
     prompt: >-
       detailed cosy painterly illustration, confident brushwork, strong local
       contrast, rich small details, storybook feel, clearly defined forms
   - key: watercolor
     label_ru: "Акварель"
     label_en: "Watercolor"
-    weight: 1
-    # Lowered share + ONLY with strong contrast/saturation (no pale airy washes).
+    weight: 0
     prompt: >-
       watercolour painting with STRONG saturated washes and crisp dark ink
       linework, high contrast, clearly defined edges — not pale, not airy
   - key: stained_glass
     label_ru: "Витраж"
     label_en: "Stained glass"
-    weight: 1
-    # Lowered share + high contrast/saturation (jewel tones, clear leading).
+    weight: 0
     prompt: >-
       high-contrast stained-glass mosaic, saturated jewel-tone glass panes, clear
       well-defined leading, strong colour separation, crisp geometric segmentation
 
-# Palettes rotate so cold/green/pastel/night/snow dominate; warm is capped.
+# Palettes rotate so cold/green/pastel/night/snow dominate; warm is capped. These
+# are mixed ONLY into styles WITHOUT own_palette (vintage_book, folk).
 palettes:
   - key: cold_blue
     label_ru: "Холодная синяя"
@@ -128,11 +269,23 @@ times:
 # Viewpoints rotate so it's not always an eye-level landscape. "underwater" is
 # SEA-ONLY (the pipeline skips it for non-sea themes — no village-underwater
 # splices).
+# Viewpoints are a richer set (recipe v3). In a creative-director batch the
+# director picks a viewpoint that fits each subject; the list below is the
+# fallback rotation (and the pool for the style pilot). "underwater" is sea-only.
 viewpoints:
-  - "wide establishing view"
-  - "close-up detail composition"
-  - "top-down / bird's-eye view"
+  - "wide panoramic landscape"
+  - "extreme close-up"
+  - "top-down overhead composition"
+  - "isometric view"
+  - "low-angle perspective"
+  - "high-angle perspective"
+  - "side elevation"
+  - "three-quarter perspective"
+  - "interior cross-section"
+  - "architectural perspective"
+  - "symmetrical frontal view"
+  - "diagonal dynamic composition"
+  - "bird's-eye environmental view"
   - "cosy interior looking out"
-  - "low angle looking up"
   - key: "underwater view"
     sea_only: true

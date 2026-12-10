@@ -21,7 +21,14 @@ _SYSTEM = (
     "detail must be spread across the WHOLE frame with NO large flat/solid/hazy "
     "areas where pieces would be indistinguishable. A magenta grid is drawn over "
     "the image only to help you judge per-cell piece distinctness — ignore the "
-    "grid lines themselves as picture content. Return STRICT JSON only."
+    "grid lines themselves as picture content. "
+    "These ship on the App Store, so also watch for intellectual-property and "
+    "rating problems: any readable text/letters/numbers, logos, watermarks or "
+    "brand badges; any recognisable EXISTING copyrighted character, mascot or "
+    "celebrity likeness; a real identifiable car marque/model (unbranded "
+    "fictional vehicles are fine); and blood, gore or horror. Mythology (Anubis, "
+    "dragons, kitsune, vikings, samurai, phoenixes) and original characters are "
+    "fine. Return STRICT JSON only."
 )
 
 # Which season a theme implies; used to reject off-season scenes (e.g. a summer
@@ -72,14 +79,25 @@ def _instruction(spec) -> str:
         "if none), "
         "reasons (array of short strings), "
         "flaws: {anatomy: bool (bad hands/paws/faces), text: bool (any letters/"
-        "watermark/logo), collage: bool (collage/frame/split), flat_zones: bool "
+        "words/numbers/watermark/logo/brand badge visible), ip: bool (a "
+        "recognisable existing copyrighted character, mascot or celebrity "
+        "likeness, OR a real identifiable car marque/model; fictional unbranded "
+        "vehicles and public-domain mythology are NOT ip), gore: bool (blood, "
+        "gore or horror), collage: bool (collage/frame/split), flat_zones: bool "
         "(large plain/flat/hazy areas bad for a puzzle)}, "
         "style_match (0-10 vs requested style), theme_match (0-10 vs subject), "
         "title_ru (<=22 chars, no quotes), title_en (<=22 chars), "
         "tags (array of 5-8 lowercase english keywords), "
+        "max_pieces (one of 48, 96, 150, 280, 500 — the HIGHEST jigsaw piece "
+        "count at which this picture is still enjoyable AND feasible to assemble, "
+        "judged from how finely and evenly distinguishable detail is spread: a "
+        "picture with large calm areas gets a low cap, one richly detailed edge "
+        "to edge gets a high cap), "
+        "max_pieces_reason (<=80 chars, why that cap), "
         # Detect these FROM THE IMAGE as it actually looks (not from the request):
-        "style (one of: painterly, watercolor, photo, vintage_book, "
-        "stained_glass, ukiyoe, folk), "
+        "style (one of: cinematic_photo, anime_scenic, detailed_cartoon, "
+        "ukiyo_poster, epic_fantasy_paint, synthwave_retro, popart_comic, "
+        "layered_vector, cyberpunk_neon, vintage_book, folk), "
         "palette (one of: cold_blue, green, pastel, night, snow_white, warm), "
         "time_of_day (one of: morning, day, evening, night, fog, snow), "
         + season_line +
@@ -87,11 +105,28 @@ def _instruction(spec) -> str:
     )
 
 
-VALID_STYLE = {"painterly", "watercolor", "photo", "vintage_book",
-               "stained_glass", "ukiyoe", "folk"}
+VALID_STYLE = {
+    # Recipe v2 styles:
+    "cinematic_photo", "anime_scenic", "detailed_cartoon", "ukiyo_poster",
+    "epic_fantasy_paint", "synthwave_retro", "popart_comic", "layered_vector",
+    "cyberpunk_neon", "vintage_book", "folk",
+    # Legacy keys kept so older images still classify:
+    "painterly", "watercolor", "photo", "stained_glass", "ukiyoe"}
 VALID_PALETTE = {"cold_blue", "green", "pastel", "night", "snow_white", "warm"}
 VALID_TIME = {"morning", "day", "evening", "night", "fog", "snow"}
 VALID_SEASON = {"winter", "spring", "summer", "autumn", "none"}
+# Recipe v3.1: the judge recommends the highest sensible piece count. Surfaced
+# into the catalogue (field `max_pieces`); the app is NOT wired to it yet.
+VALID_MAX_PIECES = (48, 96, 150, 280, 500)
+DEFAULT_MAX_PIECES = 150
+
+
+def _pick_pieces(value) -> int:
+    try:
+        v = int(value)
+    except (TypeError, ValueError):
+        return DEFAULT_MAX_PIECES
+    return v if v in VALID_MAX_PIECES else DEFAULT_MAX_PIECES
 
 
 def assess(image_bytes: bytes, spec, *, dry_run: bool = False) -> dict:
@@ -131,8 +166,8 @@ def _stub(image_bytes: bytes, spec) -> dict:
     """Deterministic pseudo-assessment so --dry-run exercises pass/reject/regen."""
     seed = int(hashlib.sha256(image_bytes).hexdigest(), 16)
     score = 6 + (seed % 5)  # 6..10; some land below the default threshold of 7
-    flaws = {"anatomy": False, "text": False, "collage": False,
-             "flat_zones": (seed % 7 == 0)}
+    flaws = {"anatomy": False, "text": False, "ip": False, "gore": False,
+             "collage": False, "flat_zones": (seed % 7 == 0)}
     words = [w for w in slugify(spec.subject).split("_") if len(w) > 2][:6]
     return _normalise({
         "score": score,
@@ -144,6 +179,8 @@ def _stub(image_bytes: bytes, spec) -> dict:
         "title_ru": f"{spec.category_ru}"[:22],
         "title_en": " ".join(words[:3]).title()[:22] or "Puzzle",
         "tags": words or [spec.category],
+        "max_pieces": VALID_MAX_PIECES[seed % len(VALID_MAX_PIECES)],
+        "max_pieces_reason": "dry-run stub cap",
         "season": THEME_SEASON.get(spec.theme, "none"),
     }, spec)
 
@@ -167,6 +204,8 @@ def _normalise(d: dict, spec) -> dict:
         "flaws": {
             "anatomy": bool(flaws.get("anatomy", False)),
             "text": bool(flaws.get("text", False)),
+            "ip": bool(flaws.get("ip", False)),
+            "gore": bool(flaws.get("gore", False)),
             "collage": bool(flaws.get("collage", False)),
             "flat_zones": bool(flaws.get("flat_zones", False)),
         },
@@ -175,6 +214,8 @@ def _normalise(d: dict, spec) -> dict:
         "title_ru": str(d.get("title_ru", ""))[:22].strip(),
         "title_en": str(d.get("title_en", ""))[:22].strip(),
         "tags": [str(t).lower() for t in d.get("tags", [])][:8],
+        "max_pieces": _pick_pieces(d.get("max_pieces")),
+        "max_pieces_reason": str(d.get("max_pieces_reason", ""))[:80].strip(),
         # Detected-from-image metadata (fall back to the plan if unrecognised).
         "style": _pick(d.get("style"), VALID_STYLE, spec.style["key"]),
         "palette": _pick(d.get("palette"), VALID_PALETTE, spec.palette["key"]),
@@ -209,10 +250,12 @@ def _soft_pass(spec, err: str) -> dict:
 
 
 def passed(assessment: dict) -> bool:
-    """Reject on a hard flaw (text/collage/anatomy/flat), an off-season scene, a
-    low assemble-interest, or a score below threshold."""
+    """Reject on a hard flaw (text/logo, IP/known character or real car marque,
+    gore, collage, anatomy, big flat zones), an off-season scene, a low
+    assemble-interest, or a score below threshold."""
     f = assessment["flaws"]
-    if f["text"] or f["collage"] or f["anatomy"] or f["flat_zones"]:
+    if (f["text"] or f["collage"] or f["anatomy"] or f["flat_zones"]
+            or f.get("ip") or f.get("gore")):
         return False
     if assessment.get("season_mismatch"):
         return False
