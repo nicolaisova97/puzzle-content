@@ -1,7 +1,7 @@
 {
   "schema": "snappuzzle.catalog/1",
   "base_url": "https://nicolaisova97.github.io/puzzle-content/",
-  "count": 56,
+  "count": 96,
   "items": [
     {
       "id": "winter_snowy_forest_01",
@@ -2249,6 +2249,1729 @@
       "quality": "high",
       "warmth": 0.085,
       "theme": "myths"
+    },
+    {
+      "id": "transport_invented_classic_01",
+      "category": "transport",
+      "category_label": {
+        "ru": "Транспорт",
+        "en": "Transport"
+      },
+      "title": {
+        "ru": "Альпийский трактир",
+        "en": "Alpine Roadside Glow"
+      },
+      "tags": [
+        "roadster",
+        "diner",
+        "mountains",
+        "village",
+        "flowers",
+        "evening",
+        "road"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/transport_invented_classic_01.webp",
+        "thumb": "previews/transport_invented_classic_01.webp"
+      },
+      "style": "cinematic_photo",
+      "palette": "warm",
+      "time_of_day": "evening",
+      "composition_profile": "panoramic",
+      "max_pieces": 150,
+      "max_pieces_reason": "Sky and pavement offer fewer distinctive cues at very high piece counts. · capped to 150 by puzzle metrics",
+      "quality": "high",
+      "warmth": 0.039,
+      "theme": "transport"
+    },
+    {
+      "id": "transport_fictional_stream_01",
+      "category": "transport",
+      "category_label": {
+        "ru": "Транспорт",
+        "en": "Transport"
+      },
+      "title": {
+        "ru": "Лунный экспресс",
+        "en": "Moonlit Express"
+      },
+      "tags": [
+        "train",
+        "viaduct",
+        "autumn",
+        "village",
+        "waterfall",
+        "moonlight",
+        "river",
+        "storybook"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/transport_fictional_stream_01.webp",
+        "thumb": "previews/transport_fictional_stream_01.webp"
+      },
+      "style": "vintage_book",
+      "palette": "warm",
+      "time_of_day": "night",
+      "composition_profile": "symmetrical",
+      "max_pieces": 280,
+      "max_pieces_reason": "Fine, varied detail overall, but broad dark sky and smooth train panels limit hi",
+      "quality": "high",
+      "warmth": 0.248,
+      "theme": "transport"
+    },
+    {
+      "id": "transport_made_tall_01",
+      "category": "transport",
+      "category_label": {
+        "ru": "Транспорт",
+        "en": "Transport"
+      },
+      "title": {
+        "ru": "Зимняя гавань",
+        "en": "Winter Harbor"
+      },
+      "tags": [
+        "sailing",
+        "harbor",
+        "ship",
+        "winter",
+        "seagulls",
+        "ice",
+        "crates"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/transport_made_tall_01.webp",
+        "thumb": "previews/transport_made_tall_01.webp"
+      },
+      "style": "detailed_cartoon",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "composition_profile": "top_down",
+      "max_pieces": 280,
+      "max_pieces_reason": "Dense edge-to-edge detail, though broad sails and water limit finer counts.",
+      "quality": "high",
+      "warmth": -0.004,
+      "theme": "transport"
+    },
+    {
+      "id": "transport_cluster_fictiona_01",
+      "category": "transport",
+      "category_label": {
+        "ru": "Транспорт",
+        "en": "Transport"
+      },
+      "title": {
+        "ru": "Воздушный карнавал",
+        "en": "Balloon Carnival"
+      },
+      "tags": [
+        "balloons",
+        "landscape",
+        "villages",
+        "river",
+        "fields",
+        "sunrise",
+        "storybook"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/transport_cluster_fictiona_01.webp",
+        "thumb": "previews/transport_cluster_fictiona_01.webp"
+      },
+      "style": "folk",
+      "palette": "warm",
+      "time_of_day": "morning",
+      "composition_profile": "close_up",
+      "max_pieces": 500,
+      "max_pieces_reason": "Dense, varied patterns and fine detail remain distinguishable throughout.",
+      "quality": "high",
+      "warmth": 0.37,
+      "theme": "transport"
+    },
+    {
+      "id": "pets_shaggy_sheepdog_01",
+      "category": "pets",
+      "category_label": {
+        "ru": "Питомцы",
+        "en": "Pets"
+      },
+      "title": {
+        "ru": "Сапожник и пёс",
+        "en": "The Cobbler's Dog"
+      },
+      "tags": [
+        "sheepdog",
+        "cobbler",
+        "workshop",
+        "basket",
+        "leather",
+        "moonlight",
+        "storybook"
+      ],
+      "difficulty": "medium",
+      "price": 150,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/pets_shaggy_sheepdog_01.webp",
+        "thumb": "previews/pets_shaggy_sheepdog_01.webp"
+      },
+      "style": "detailed_cartoon",
+      "palette": "warm",
+      "time_of_day": "night",
+      "composition_profile": "isometric",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied detail and strong visual cues extend across the whole frame.",
+      "quality": "high",
+      "warmth": 0.144,
+      "theme": "pets"
+    },
+    {
+      "id": "pets_sleek_black_01",
+      "category": "pets",
+      "category_label": {
+        "ru": "Питомцы",
+        "en": "Pets"
+      },
+      "title": {
+        "ru": "Кот в книжной лавке",
+        "en": "Bookshop Stalker"
+      },
+      "tags": [
+        "cat",
+        "bookshop",
+        "books",
+        "winter",
+        "ladder",
+        "cozy",
+        "illustration"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/pets_sleek_black_01.webp",
+        "thumb": "previews/pets_sleek_black_01.webp"
+      },
+      "style": "detailed_cartoon",
+      "palette": "warm",
+      "time_of_day": "day",
+      "composition_profile": "environmental",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied detail and strong color differences extend across the whole image.",
+      "quality": "high",
+      "warmth": 0.172,
+      "theme": "pets"
+    },
+    {
+      "id": "pets_spaniel_waiting_01",
+      "category": "pets",
+      "category_label": {
+        "ru": "Питомцы",
+        "en": "Pets"
+      },
+      "title": {
+        "ru": "Цветочный уголок",
+        "en": "Rainy Flower Stall"
+      },
+      "tags": [
+        "spaniel",
+        "flowers",
+        "rain",
+        "market",
+        "cobblestones",
+        "umbrellas",
+        "storybook"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/pets_spaniel_waiting_01.webp",
+        "thumb": "previews/pets_spaniel_waiting_01.webp"
+      },
+      "style": "vintage_book",
+      "palette": "warm",
+      "time_of_day": "day",
+      "composition_profile": "character_scene",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied detail and texture remain distinguishable across the frame.",
+      "quality": "high",
+      "warmth": 0.23,
+      "theme": "pets"
+    },
+    {
+      "id": "pets_three_tumbling_01",
+      "category": "pets",
+      "category_label": {
+        "ru": "Питомцы",
+        "en": "Pets"
+      },
+      "title": {
+        "ru": "Котята в мастерской",
+        "en": "Kittens and Yarn"
+      },
+      "tags": [
+        "kittens",
+        "yarn",
+        "weaving",
+        "loom",
+        "textiles",
+        "craft",
+        "winter"
+      ],
+      "difficulty": "medium",
+      "price": 120,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/pets_three_tumbling_01.webp",
+        "thumb": "previews/pets_three_tumbling_01.webp"
+      },
+      "style": "detailed_cartoon",
+      "palette": "warm",
+      "time_of_day": "day",
+      "composition_profile": "object_collection",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied detail and distinct patterns span the whole frame.",
+      "quality": "high",
+      "warmth": 0.155,
+      "theme": "pets"
+    },
+    {
+      "id": "pets_corgi_ginger_01",
+      "category": "pets",
+      "category_label": {
+        "ru": "Питомцы",
+        "en": "Pets"
+      },
+      "title": {
+        "ru": "Тепло у камина",
+        "en": "Hearthside Nap"
+      },
+      "tags": [
+        "corgi",
+        "ginger cat",
+        "hearth",
+        "cottage",
+        "kitchen",
+        "cozy",
+        "night"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/pets_corgi_ginger_01.webp",
+        "thumb": "previews/pets_corgi_ginger_01.webp"
+      },
+      "style": "detailed_cartoon",
+      "palette": "warm",
+      "time_of_day": "night",
+      "composition_profile": "panoramic",
+      "max_pieces": 500,
+      "max_pieces_reason": "Dense, varied detail and clear edges across nearly the whole image.",
+      "quality": "high",
+      "warmth": 0.247,
+      "theme": "pets"
+    },
+    {
+      "id": "pets_green_parrot_01",
+      "category": "pets",
+      "category_label": {
+        "ru": "Питомцы",
+        "en": "Pets"
+      },
+      "title": {
+        "ru": "Зимнее чаепитие",
+        "en": "Veranda Tea Guests"
+      },
+      "tags": [
+        "parrot",
+        "tabby cat",
+        "veranda",
+        "tea",
+        "plants",
+        "winter",
+        "mountains"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/pets_green_parrot_01.webp",
+        "thumb": "previews/pets_green_parrot_01.webp"
+      },
+      "style": "detailed_cartoon",
+      "palette": "warm",
+      "time_of_day": "day",
+      "composition_profile": "architectural",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied detail and strong patterns make even 500 pieces enjoyable.",
+      "quality": "high",
+      "warmth": 0.322,
+      "theme": "pets"
+    },
+    {
+      "id": "myths_original_jackal_01",
+      "category": "myths",
+      "category_label": {
+        "ru": "Мифы и легенды",
+        "en": "Myths & Legends"
+      },
+      "title": {
+        "ru": "Страж храма",
+        "en": "Temple Guardian"
+      },
+      "tags": [
+        "anubis",
+        "temple",
+        "mythology",
+        "ceremonial",
+        "jackal",
+        "egyptian",
+        "fantasy"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/myths_original_jackal_01.webp",
+        "thumb": "previews/myths_original_jackal_01.webp"
+      },
+      "style": "epic_fantasy_paint",
+      "palette": "warm",
+      "time_of_day": "evening",
+      "composition_profile": "symmetrical",
+      "max_pieces": 150,
+      "max_pieces_reason": "Fine, varied detail is distributed throughout the image. · capped to 150 by puzzle metrics",
+      "quality": "high",
+      "warmth": 0.173,
+      "theme": "myths"
+    },
+    {
+      "id": "myths_spirit_shrine_01",
+      "category": "myths",
+      "category_label": {
+        "ru": "Мифы и легенды",
+        "en": "Myths & Legends"
+      },
+      "title": {
+        "ru": "Лисье святилище",
+        "en": "Fox Shrine in Autumn"
+      },
+      "tags": [
+        "fox",
+        "shrine",
+        "torii",
+        "lanterns",
+        "forest",
+        "autumn",
+        "japanese",
+        "spirit"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/myths_spirit_shrine_01.webp",
+        "thumb": "previews/myths_spirit_shrine_01.webp"
+      },
+      "style": "ukiyo_poster",
+      "palette": "warm",
+      "time_of_day": "day",
+      "composition_profile": "diagonal",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied detail covers nearly the entire image.",
+      "quality": "high",
+      "warmth": 0.21,
+      "theme": "myths"
+    },
+    {
+      "id": "myths_viking_longship_01",
+      "category": "myths",
+      "category_label": {
+        "ru": "Мифы и легенды",
+        "en": "Myths & Legends"
+      },
+      "title": {
+        "ru": "Корабль в сиянии",
+        "en": "Longship Under Aurora"
+      },
+      "tags": [
+        "viking",
+        "longship",
+        "fjord",
+        "aurora",
+        "fantasy",
+        "cliffs",
+        "crew"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/myths_viking_longship_01.webp",
+        "thumb": "previews/myths_viking_longship_01.webp"
+      },
+      "style": "epic_fantasy_paint",
+      "palette": "green",
+      "time_of_day": "night",
+      "composition_profile": "top_down",
+      "max_pieces": 280,
+      "max_pieces_reason": "Fine, varied detail and strong visual landmarks span the full image. · capped to 280 by puzzle metrics",
+      "quality": "high",
+      "warmth": 0.0,
+      "theme": "myths"
+    },
+    {
+      "id": "myths_phoenix_original_01",
+      "category": "myths",
+      "category_label": {
+        "ru": "Мифы и легенды",
+        "en": "Myths & Legends"
+      },
+      "title": {
+        "ru": "Феникс в руинах",
+        "en": "Phoenix in Ruins"
+      },
+      "tags": [
+        "phoenix",
+        "stained-glass",
+        "ruins",
+        "winter",
+        "feathers",
+        "vines",
+        "fantasy"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/myths_phoenix_original_01.webp",
+        "thumb": "previews/myths_phoenix_original_01.webp"
+      },
+      "style": "epic_fantasy_paint",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "composition_profile": "close_up",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, fine detail and varied color are spread across the whole image.",
+      "quality": "high",
+      "warmth": -0.28,
+      "theme": "myths"
+    },
+    {
+      "id": "myths_thunder_deity_01",
+      "category": "myths",
+      "category_label": {
+        "ru": "Мифы и легенды",
+        "en": "Myths & Legends"
+      },
+      "title": {
+        "ru": "Гром над храмами",
+        "en": "Thunder Above Temples"
+      },
+      "tags": [
+        "thunder",
+        "deity",
+        "temple",
+        "storm",
+        "fantasy",
+        "lightning",
+        "mountains"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/myths_thunder_deity_01.webp",
+        "thumb": "previews/myths_thunder_deity_01.webp"
+      },
+      "style": "epic_fantasy_paint",
+      "palette": "cold_blue",
+      "time_of_day": "evening",
+      "composition_profile": "isometric",
+      "max_pieces": 280,
+      "max_pieces_reason": "Fine, varied detail spans the frame with few repetitive areas · capped to 280 by puzzle metrics",
+      "quality": "high",
+      "warmth": 0.013,
+      "theme": "myths"
+    },
+    {
+      "id": "japan_landscaped_japanese_01",
+      "category": "japan",
+      "category_label": {
+        "ru": "Япония",
+        "en": "Japan"
+      },
+      "title": {
+        "ru": "Сад алых клёнов",
+        "en": "Garden of Red Maples"
+      },
+      "tags": [
+        "japanese garden",
+        "koi",
+        "maples",
+        "red bridge",
+        "stone lantern",
+        "raked gravel",
+        "autumn"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/japan_landscaped_japanese_01.webp",
+        "thumb": "previews/japan_landscaped_japanese_01.webp"
+      },
+      "style": "vintage_book",
+      "palette": "warm",
+      "time_of_day": "day",
+      "composition_profile": "environmental",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied detail and clear landmarks fill the frame.",
+      "quality": "high",
+      "warmth": 0.241,
+      "theme": "japan"
+    },
+    {
+      "id": "japan_quiet_townhouse_01",
+      "category": "japan",
+      "category_label": {
+        "ru": "Япония",
+        "en": "Japan"
+      },
+      "title": {
+        "ru": "Зимний переулок",
+        "en": "Snowy Old Alley"
+      },
+      "tags": [
+        "japanese",
+        "alley",
+        "winter",
+        "snow",
+        "wooden",
+        "bicycle",
+        "plants"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/japan_quiet_townhouse_01.webp",
+        "thumb": "previews/japan_quiet_townhouse_01.webp"
+      },
+      "style": "detailed_cartoon",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "composition_profile": "object_collection",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine detail and varied textures remain clear across nearly the whole frame.",
+      "quality": "high",
+      "warmth": -0.007,
+      "theme": "japan"
+    },
+    {
+      "id": "japan_stone_temple_01",
+      "category": "japan",
+      "category_label": {
+        "ru": "Япония",
+        "en": "Japan"
+      },
+      "title": {
+        "ru": "Храм среди кедров",
+        "en": "Temple in the Cedars"
+      },
+      "tags": [
+        "temple",
+        "pagoda",
+        "cedars",
+        "lanterns",
+        "moss",
+        "waterfall",
+        "autumn"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/japan_stone_temple_01.webp",
+        "thumb": "previews/japan_stone_temple_01.webp"
+      },
+      "style": "ukiyo_poster",
+      "palette": "green",
+      "time_of_day": "morning",
+      "composition_profile": "panoramic",
+      "max_pieces": 96,
+      "max_pieces_reason": "Fine, varied detail is distributed across nearly the entire image. · capped to 96 by puzzle metrics",
+      "quality": "high",
+      "warmth": 0.065,
+      "theme": "japan"
+    },
+    {
+      "id": "japan_covered_japanese_01",
+      "category": "japan",
+      "category_label": {
+        "ru": "Япония",
+        "en": "Japan"
+      },
+      "title": {
+        "ru": "Рынок под крышей",
+        "en": "Covered Market"
+      },
+      "tags": [
+        "market",
+        "arcade",
+        "produce",
+        "lanterns",
+        "japan",
+        "anime",
+        "stalls"
+      ],
+      "difficulty": "medium",
+      "price": 120,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/japan_covered_japanese_01.webp",
+        "thumb": "previews/japan_covered_japanese_01.webp"
+      },
+      "style": "anime_scenic",
+      "palette": "warm",
+      "time_of_day": "day",
+      "composition_profile": "architectural",
+      "max_pieces": 500,
+      "max_pieces_reason": "Dense, varied detail reaches nearly every area of the frame.",
+      "quality": "high",
+      "warmth": 0.169,
+      "theme": "japan"
+    },
+    {
+      "id": "space_crowded_orbital_01",
+      "category": "space",
+      "category_label": {
+        "ru": "Космос",
+        "en": "Space"
+      },
+      "title": {
+        "ru": "Орбитальный оазис",
+        "en": "Orbital Oasis"
+      },
+      "tags": [
+        "space",
+        "station",
+        "crew",
+        "plants",
+        "futuristic",
+        "neon",
+        "interior"
+      ],
+      "difficulty": "medium",
+      "price": 150,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/space_crowded_orbital_01.webp",
+        "thumb": "previews/space_crowded_orbital_01.webp"
+      },
+      "style": "cyberpunk_neon",
+      "palette": "night",
+      "time_of_day": "night",
+      "composition_profile": "symmetrical",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied detail and color remain distinguishable across the whole frame.",
+      "quality": "high",
+      "warmth": 0.072,
+      "theme": "space"
+    },
+    {
+      "id": "space_colourful_nebula_01",
+      "category": "space",
+      "category_label": {
+        "ru": "Космос",
+        "en": "Space"
+      },
+      "title": {
+        "ru": "Небесная обсерватория",
+        "en": "Celestial Observatory"
+      },
+      "tags": [
+        "nebula",
+        "observatory",
+        "fantasy",
+        "snow",
+        "asteroids",
+        "spacecraft",
+        "celestial"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/space_colourful_nebula_01.webp",
+        "thumb": "previews/space_colourful_nebula_01.webp"
+      },
+      "style": "epic_fantasy_paint",
+      "palette": "warm",
+      "time_of_day": "night",
+      "composition_profile": "diagonal",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied detail is spread throughout the image.",
+      "quality": "high",
+      "warmth": 0.051,
+      "theme": "space"
+    },
+    {
+      "id": "space_hill_observatory_01",
+      "category": "space",
+      "category_label": {
+        "ru": "Космос",
+        "en": "Space"
+      },
+      "title": {
+        "ru": "Обсерватория на горе",
+        "en": "Mountain Observatory"
+      },
+      "tags": [
+        "observatory",
+        "galaxy",
+        "telescopes",
+        "mountains",
+        "stars",
+        "astronomy",
+        "sunset"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/space_hill_observatory_01.webp",
+        "thumb": "previews/space_hill_observatory_01.webp"
+      },
+      "style": "cinematic_photo",
+      "palette": "cold_blue",
+      "time_of_day": "evening",
+      "composition_profile": "top_down",
+      "max_pieces": 280,
+      "max_pieces_reason": "Rich, varied detail fills the frame; only some starfield areas repeat. · capped to 280 by puzzle metrics",
+      "quality": "high",
+      "warmth": -0.028,
+      "theme": "space"
+    },
+    {
+      "id": "space_planetary_rover_01",
+      "category": "space",
+      "category_label": {
+        "ru": "Космос",
+        "en": "Space"
+      },
+      "title": {
+        "ru": "Экспедиция на каньон",
+        "en": "Canyon Expedition"
+      },
+      "tags": [
+        "rover",
+        "space",
+        "canyon",
+        "moons",
+        "exploration",
+        "mars",
+        "landscape"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/space_planetary_rover_01.webp",
+        "thumb": "previews/space_planetary_rover_01.webp"
+      },
+      "style": "cinematic_photo",
+      "palette": "warm",
+      "time_of_day": "day",
+      "composition_profile": "close_up",
+      "max_pieces": 280,
+      "max_pieces_reason": "Rich terrain and rover detail, but the broad sky limits fine-piece variety.",
+      "quality": "high",
+      "warmth": 0.079,
+      "theme": "space"
+    },
+    {
+      "id": "space_elevator_base_01",
+      "category": "space",
+      "category_label": {
+        "ru": "Космос",
+        "en": "Space"
+      },
+      "title": {
+        "ru": "Космопорт под кольцами",
+        "en": "Under the Rings"
+      },
+      "tags": [
+        "space",
+        "elevator",
+        "cyberpunk",
+        "planet",
+        "city",
+        "crowds",
+        "neon"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/space_elevator_base_01.webp",
+        "thumb": "previews/space_elevator_base_01.webp"
+      },
+      "style": "cyberpunk_neon",
+      "palette": "night",
+      "time_of_day": "night",
+      "composition_profile": "isometric",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied detail and distinct landmarks cover almost the whole frame.",
+      "quality": "high",
+      "warmth": 0.001,
+      "theme": "space"
+    },
+    {
+      "id": "travel_greek_island_01",
+      "category": "travel",
+      "category_label": {
+        "ru": "Путешествия",
+        "en": "Travel"
+      },
+      "title": {
+        "ru": "Гавань Санторини",
+        "en": "Santorini Nets"
+      },
+      "tags": [
+        "greek",
+        "harbor",
+        "boats",
+        "nets",
+        "island",
+        "flowers",
+        "sunny"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/travel_greek_island_01.webp",
+        "thumb": "previews/travel_greek_island_01.webp"
+      },
+      "style": "cinematic_photo",
+      "palette": "warm",
+      "time_of_day": "day",
+      "composition_profile": "character_scene",
+      "max_pieces": 500,
+      "max_pieces_reason": "Dense varied detail offsets the relatively calm patches of sky.",
+      "quality": "high",
+      "warmth": 0.037,
+      "theme": "travel"
+    },
+    {
+      "id": "travel_portuguese_inspired_01",
+      "category": "travel",
+      "category_label": {
+        "ru": "Путешествия",
+        "en": "Travel"
+      },
+      "title": {
+        "ru": "Лиссабонский уголок",
+        "en": "Lisbon in Bloom"
+      },
+      "tags": [
+        "lisbon",
+        "tram",
+        "azulejo",
+        "balconies",
+        "flowers",
+        "laundry",
+        "cobblestones"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/travel_portuguese_inspired_01.webp",
+        "thumb": "previews/travel_portuguese_inspired_01.webp"
+      },
+      "style": "detailed_cartoon",
+      "palette": "warm",
+      "time_of_day": "day",
+      "composition_profile": "object_collection",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied details and clear color regions extend across the frame.",
+      "quality": "high",
+      "warmth": 0.315,
+      "theme": "travel"
+    },
+    {
+      "id": "travel_italian_style_01",
+      "category": "travel",
+      "category_label": {
+        "ru": "Путешествия",
+        "en": "Travel"
+      },
+      "title": {
+        "ru": "Лунный канал",
+        "en": "Moonlit Canal"
+      },
+      "tags": [
+        "canal",
+        "moonlight",
+        "bridges",
+        "boats",
+        "flowers",
+        "architecture",
+        "night"
+      ],
+      "difficulty": "medium",
+      "price": 150,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/travel_italian_style_01.webp",
+        "thumb": "previews/travel_italian_style_01.webp"
+      },
+      "style": "detailed_cartoon",
+      "palette": "cold_blue",
+      "time_of_day": "night",
+      "composition_profile": "panoramic",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied detail extends across the whole frame, including sky and water.",
+      "quality": "high",
+      "warmth": -0.096,
+      "theme": "travel"
+    },
+    {
+      "id": "travel_snowy_alpine_01",
+      "category": "travel",
+      "category_label": {
+        "ru": "Путешествия",
+        "en": "Travel"
+      },
+      "title": {
+        "ru": "Зимняя деревня",
+        "en": "Snowy Village Market"
+      },
+      "tags": [
+        "alpine",
+        "village",
+        "winter",
+        "market",
+        "chalets",
+        "snow",
+        "mountains"
+      ],
+      "difficulty": "medium",
+      "price": 120,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/travel_snowy_alpine_01.webp",
+        "thumb": "previews/travel_snowy_alpine_01.webp"
+      },
+      "style": "detailed_cartoon",
+      "palette": "green",
+      "time_of_day": "day",
+      "composition_profile": "architectural",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied details and textures remain distinguishable across the frame.",
+      "quality": "high",
+      "warmth": 0.066,
+      "theme": "travel"
+    },
+    {
+      "id": "art_original_ukiyo_01",
+      "category": "art",
+      "category_label": {
+        "ru": "Искусство",
+        "en": "Art"
+      },
+      "title": {
+        "ru": "Волна и деревня",
+        "en": "Wave and Village"
+      },
+      "tags": [
+        "ukiyoe",
+        "wave",
+        "mountain",
+        "village",
+        "sailing ships",
+        "cherry blossoms",
+        "landscape"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/art_original_ukiyo_01.webp",
+        "thumb": "previews/art_original_ukiyo_01.webp"
+      },
+      "style": "ukiyo_poster",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "composition_profile": "diagonal",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied detail is distributed across the full image.",
+      "quality": "high",
+      "warmth": -0.039,
+      "theme": "art"
+    },
+    {
+      "id": "art_nouveau_decorative_01",
+      "category": "art",
+      "category_label": {
+        "ru": "Искусство",
+        "en": "Art"
+      },
+      "title": {
+        "ru": "Лилии и павлины",
+        "en": "Lilies and Peacocks"
+      },
+      "tags": [
+        "lilies",
+        "peacock",
+        "stained-glass",
+        "art-nouveau",
+        "ornamental",
+        "garden",
+        "blue"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/art_nouveau_decorative_01.webp",
+        "thumb": "previews/art_nouveau_decorative_01.webp"
+      },
+      "style": "detailed_cartoon",
+      "palette": "cold_blue",
+      "time_of_day": "night",
+      "composition_profile": "top_down",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied stained-glass details remain distinguishable throughout.",
+      "quality": "high",
+      "warmth": -0.114,
+      "theme": "art"
+    },
+    {
+      "id": "future_towering_arcology_01",
+      "category": "future",
+      "category_label": {
+        "ru": "Будущее",
+        "en": "Future"
+      },
+      "title": {
+        "ru": "Сад мегаполиса",
+        "en": "Arcology Gardens"
+      },
+      "tags": [
+        "arcology",
+        "futuristic",
+        "gardens",
+        "walkways",
+        "atrium",
+        "neon",
+        "city"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/future_towering_arcology_01.webp",
+        "thumb": "previews/future_towering_arcology_01.webp"
+      },
+      "style": "cyberpunk_neon",
+      "palette": "warm",
+      "time_of_day": "day",
+      "composition_profile": "environmental",
+      "max_pieces": 500,
+      "max_pieces_reason": "Dense, varied architectural and garden detail fills nearly the whole frame.",
+      "quality": "high",
+      "warmth": 0.067,
+      "theme": "future"
+    },
+    {
+      "id": "future_flooded_neon_01",
+      "category": "future",
+      "category_label": {
+        "ru": "Будущее",
+        "en": "Future"
+      },
+      "title": {
+        "ru": "Неоновый канал",
+        "en": "Neon Canal Ride"
+      },
+      "tags": [
+        "cyberpunk",
+        "canal",
+        "neon",
+        "rain",
+        "city",
+        "boat",
+        "reflections"
+      ],
+      "difficulty": "medium",
+      "price": 150,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/future_flooded_neon_01.webp",
+        "thumb": "previews/future_flooded_neon_01.webp"
+      },
+      "style": "cyberpunk_neon",
+      "palette": "cold_blue",
+      "time_of_day": "night",
+      "composition_profile": "character_scene",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied details and reflections cover nearly the entire frame.",
+      "quality": "high",
+      "warmth": -0.024,
+      "theme": "future"
+    },
+    {
+      "id": "wildlife_herd_deer_01",
+      "category": "animals",
+      "category_label": {
+        "ru": "Животные",
+        "en": "Animals"
+      },
+      "title": {
+        "ru": "Лес на рассвете",
+        "en": "Dawn in the Birchwood"
+      },
+      "tags": [
+        "deer",
+        "fox",
+        "birch",
+        "winter",
+        "snow",
+        "forest",
+        "dawn"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/wildlife_herd_deer_01.webp",
+        "thumb": "previews/wildlife_herd_deer_01.webp"
+      },
+      "style": "cinematic_photo",
+      "palette": "cold_blue",
+      "time_of_day": "morning",
+      "composition_profile": "object_collection",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied detail and clear subjects extend across the whole image.",
+      "quality": "high",
+      "warmth": 0.068,
+      "theme": "wildlife"
+    },
+    {
+      "id": "wildlife_whales_turtles_01",
+      "category": "animals",
+      "category_label": {
+        "ru": "Животные",
+        "en": "Animals"
+      },
+      "title": {
+        "ru": "Гиганты рифа",
+        "en": "Reef Giants"
+      },
+      "tags": [
+        "underwater",
+        "whales",
+        "turtles",
+        "coral",
+        "reef",
+        "tropical",
+        "fish"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/wildlife_whales_turtles_01.webp",
+        "thumb": "previews/wildlife_whales_turtles_01.webp"
+      },
+      "style": "cinematic_photo",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "composition_profile": "panoramic",
+      "max_pieces": 150,
+      "max_pieces_reason": "Fine, varied reef detail and distinct animals extend across most of the frame. · capped to 150 by puzzle metrics",
+      "quality": "high",
+      "warmth": -0.225,
+      "theme": "wildlife"
+    },
+    {
+      "id": "workshops_intricate_brass_01",
+      "category": "workshops",
+      "category_label": {
+        "ru": "Мастерские",
+        "en": "Workshops"
+      },
+      "title": {
+        "ru": "Мастерская шестерён",
+        "en": "The Gearmaker's Loft"
+      },
+      "tags": [
+        "steampunk",
+        "gears",
+        "workshop",
+        "brass",
+        "copper",
+        "invention",
+        "storybook"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/workshops_intricate_brass_01.webp",
+        "thumb": "previews/workshops_intricate_brass_01.webp"
+      },
+      "style": "detailed_cartoon",
+      "palette": "warm",
+      "time_of_day": "day",
+      "composition_profile": "architectural",
+      "max_pieces": 280,
+      "max_pieces_reason": "Dense, varied details fill nearly the whole frame. · capped to 280 by puzzle metrics",
+      "quality": "high",
+      "warmth": 0.366,
+      "theme": "workshops"
+    },
+    {
+      "id": "flowers_winter_bouquet_01",
+      "category": "flowers",
+      "category_label": {
+        "ru": "Цветы",
+        "en": "Flowers"
+      },
+      "title": {
+        "ru": "Зимний букет",
+        "en": "Winter Bouquet"
+      },
+      "tags": [
+        "winter",
+        "bouquet",
+        "hellebores",
+        "eucalyptus",
+        "berries",
+        "ceramic",
+        "snow",
+        "still life"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/flowers_winter_bouquet_01.webp",
+        "thumb": "previews/flowers_winter_bouquet_01.webp"
+      },
+      "style": "vintage_book",
+      "palette": "cold_blue",
+      "time_of_day": "night",
+      "composition_profile": "symmetrical",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied detail is distributed throughout the frame.",
+      "quality": "high",
+      "warmth": 0.046,
+      "theme": "flowers"
+    },
+    {
+      "id": "flowers_glasshouse_bench_02",
+      "category": "flowers",
+      "category_label": {
+        "ru": "Цветы",
+        "en": "Flowers"
+      },
+      "title": {
+        "ru": "Зимняя оранжерея",
+        "en": "Winter Glasshouse"
+      },
+      "tags": [
+        "greenhouse",
+        "orchids",
+        "ferns",
+        "plants",
+        "watering can",
+        "snow",
+        "winter"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/flowers_glasshouse_bench_02.webp",
+        "thumb": "previews/flowers_glasshouse_bench_02.webp"
+      },
+      "style": "detailed_cartoon",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "composition_profile": "diagonal",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied detail and strong color contrasts fill nearly the whole frame.",
+      "quality": "high",
+      "warmth": -0.044,
+      "theme": "flowers"
+    },
+    {
+      "id": "sea_rocky_tide_01",
+      "category": "sea",
+      "category_label": {
+        "ru": "Море",
+        "en": "Sea"
+      },
+      "title": {
+        "ru": "Сокровища прилива",
+        "en": "Tidepool Treasures"
+      },
+      "tags": [
+        "tidepool",
+        "coast",
+        "shells",
+        "crabs",
+        "starfish",
+        "seaweed",
+        "ocean"
+      ],
+      "difficulty": "medium",
+      "price": 120,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/sea_rocky_tide_01.webp",
+        "thumb": "previews/sea_rocky_tide_01.webp"
+      },
+      "style": "detailed_cartoon",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "composition_profile": "close_up",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied detail and distinct shapes extend across the whole image.",
+      "quality": "high",
+      "warmth": -0.005,
+      "theme": "sea"
+    },
+    {
+      "id": "food_laden_autumn_01",
+      "category": "food",
+      "category_label": {
+        "ru": "Еда и уют",
+        "en": "Food"
+      },
+      "title": {
+        "ru": "Осеннее чаепитие",
+        "en": "Autumn Tea Table"
+      },
+      "tags": [
+        "autumn",
+        "tea",
+        "gingerbread",
+        "teapot",
+        "citrus",
+        "cottage",
+        "stilllife"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/food_laden_autumn_01.webp",
+        "thumb": "previews/food_laden_autumn_01.webp"
+      },
+      "style": "folk",
+      "palette": "warm",
+      "time_of_day": "night",
+      "composition_profile": "isometric",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied detail and strong color separation span the whole image",
+      "quality": "high",
+      "warmth": 0.268,
+      "theme": "food"
+    },
+    {
+      "id": "food_market_stall_01",
+      "category": "food",
+      "category_label": {
+        "ru": "Еда и уют",
+        "en": "Food"
+      },
+      "title": {
+        "ru": "Зимний рынок",
+        "en": "Winter Market"
+      },
+      "tags": [
+        "market",
+        "winter",
+        "cheese",
+        "bread",
+        "vegetables",
+        "preserves",
+        "snow"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/food_market_stall_01.webp",
+        "thumb": "previews/food_market_stall_01.webp"
+      },
+      "style": "detailed_cartoon",
+      "palette": "warm",
+      "time_of_day": "day",
+      "composition_profile": "environmental",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied detail and strong texture extend across the entire image.",
+      "quality": "high",
+      "warmth": 0.224,
+      "theme": "food"
     }
   ]
 }
