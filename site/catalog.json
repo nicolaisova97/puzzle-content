@@ -5,7 +5,7 @@
   "items": [
     {
       "id": "winter_snowy_forest_01",
-      "category": "seasonal",
+      "category": "nature",
       "title": {
         "ru": "Сумерки в снежном лесу",
         "en": "Snowy Forest Dusk"
@@ -39,8 +39,8 @@
       "warmth": -0.211,
       "theme": "winter",
       "category_label": {
-        "ru": "Сезонное",
-        "en": "Seasonal"
+        "ru": "Природа",
+        "en": "Nature"
       }
     },
     {
@@ -85,7 +85,7 @@
     },
     {
       "id": "winter_frozen_lake_01",
-      "category": "seasonal",
+      "category": "cities",
       "title": {
         "ru": "Каток в старом городе",
         "en": "Old Town Ice Rink"
@@ -119,8 +119,8 @@
       "warmth": 0.257,
       "theme": "winter",
       "category_label": {
-        "ru": "Сезонное",
-        "en": "Seasonal"
+        "ru": "Города",
+        "en": "Cities"
       }
     },
     {
@@ -246,7 +246,7 @@
     },
     {
       "id": "winter_harbor_seals_01",
-      "category": "seasonal",
+      "category": "sea",
       "title": {
         "ru": "Тюлени у причала",
         "en": "Seals by the Harbor"
@@ -258,7 +258,8 @@
         "broken ice",
         "nets",
         "buoys",
-        "woodblock"
+        "woodblock",
+        "winter"
       ],
       "difficulty": "medium",
       "price": 0,
@@ -280,13 +281,13 @@
       "warmth": 0.23,
       "theme": "winter",
       "category_label": {
-        "ru": "Сезонное",
-        "en": "Seasonal"
+        "ru": "Море",
+        "en": "Sea"
       }
     },
     {
       "id": "new_year_midnight_train_01",
-      "category": "seasonal",
+      "category": "cities",
       "title": {
         "ru": "Полночный поезд",
         "en": "Midnight Train"
@@ -320,8 +321,8 @@
       "warmth": 0.077,
       "theme": "new_year",
       "category_label": {
-        "ru": "Сезонное",
-        "en": "Seasonal"
+        "ru": "Города",
+        "en": "Cities"
       }
     },
     {
@@ -366,7 +367,7 @@
     },
     {
       "id": "autumn_family_paddles_01",
-      "category": "seasonal",
+      "category": "nature",
       "title": {
         "ru": "Осенний канал",
         "en": "Autumn Canal Ride"
@@ -401,13 +402,13 @@
       "warmth": 0.321,
       "theme": "autumn",
       "category_label": {
-        "ru": "Сезонное",
-        "en": "Seasonal"
+        "ru": "Природа",
+        "en": "Nature"
       }
     },
     {
       "id": "autumn_child_grandparent_01",
-      "category": "seasonal",
+      "category": "food",
       "title": {
         "ru": "Осенний сидр",
         "en": "Autumn Cider"
@@ -441,8 +442,8 @@
       "warmth": 0.359,
       "theme": "autumn",
       "category_label": {
-        "ru": "Сезонное",
-        "en": "Seasonal"
+        "ru": "Еда и уют",
+        "en": "Food"
       }
     },
     {
@@ -608,10 +609,10 @@
     },
     {
       "id": "winter_climbers_scale_01",
-      "category": "seasonal",
+      "category": "nature",
       "category_label": {
-        "ru": "Сезонное",
-        "en": "Seasonal"
+        "ru": "Природа",
+        "en": "Nature"
       },
       "title": {
         "ru": "Ледяной маршрут",
@@ -728,10 +729,10 @@
     },
     {
       "id": "new_year_clockmaker_appren_01",
-      "category": "seasonal",
+      "category": "workshops",
       "category_label": {
-        "ru": "Сезонное",
-        "en": "Seasonal"
+        "ru": "Мастерские",
+        "en": "Workshops"
       },
       "title": {
         "ru": "Часовщик перед полуноч",
@@ -849,10 +850,10 @@
     },
     {
       "id": "winter_passenger_train_01",
-      "category": "seasonal",
+      "category": "cities",
       "category_label": {
-        "ru": "Сезонное",
-        "en": "Seasonal"
+        "ru": "Города",
+        "en": "Cities"
       },
       "title": {
         "ru": "Снежная станция",
@@ -925,10 +926,10 @@
     },
     {
       "id": "winter_visitors_wander_01",
-      "category": "seasonal",
+      "category": "flowers",
       "category_label": {
-        "ru": "Сезонное",
-        "en": "Seasonal"
+        "ru": "Цветы",
+        "en": "Flowers"
       },
       "title": {
         "ru": "Оранжерея зимой",
@@ -997,10 +998,10 @@
     },
     {
       "id": "food_sushi_chef_01",
-      "category": "food",
+      "category": "japan",
       "category_label": {
-        "ru": "Еда и уют",
-        "en": "Food"
+        "ru": "Япония",
+        "en": "Japan"
       },
       "title": {
         "ru": "Суши-мастер",
@@ -1218,10 +1219,10 @@
     },
     {
       "id": "new_year_stone_bell_01",
-      "category": "seasonal",
+      "category": "workshops",
       "category_label": {
-        "ru": "Сезонное",
-        "en": "Seasonal"
+        "ru": "Мастерские",
+        "en": "Workshops"
       },
       "title": {
         "ru": "Звон над снегом",
@@ -1259,10 +1260,10 @@
     },
     {
       "id": "new_year_mountain_observat_01",
-      "category": "seasonal",
+      "category": "workshops",
       "category_label": {
-        "ru": "Сезонное",
-        "en": "Seasonal"
+        "ru": "Мастерские",
+        "en": "Workshops"
       },
       "title": {
         "ru": "Рассвет в обсерватории",
@@ -1342,10 +1343,10 @@
     },
     {
       "id": "new_year_cutaway_view_01",
-      "category": "seasonal",
+      "category": "cities",
       "category_label": {
-        "ru": "Сезонное",
-        "en": "Seasonal"
+        "ru": "Города",
+        "en": "Cities"
       },
       "title": {
         "ru": "Город в разрезе",
@@ -1358,7 +1359,8 @@
         "night",
         "snow",
         "cutaway",
-        "windows"
+        "windows",
+        "winter"
       ],
       "difficulty": "medium",
       "price": 150,
@@ -1423,10 +1425,10 @@
     },
     {
       "id": "winter_asymmetric_hillside_01",
-      "category": "seasonal",
+      "category": "cities",
       "category_label": {
-        "ru": "Сезонное",
-        "en": "Seasonal"
+        "ru": "Города",
+        "en": "Cities"
       },
       "title": {
         "ru": "Зимний город на склоне",
@@ -1466,10 +1468,10 @@
     },
     {
       "id": "winter_busy_midday_01",
-      "category": "seasonal",
+      "category": "cities",
       "category_label": {
-        "ru": "Сезонное",
-        "en": "Seasonal"
+        "ru": "Города",
+        "en": "Cities"
       },
       "title": {
         "ru": "Зимний рынок",
@@ -1510,10 +1512,10 @@
     },
     {
       "id": "fantasy_brass_machine_01",
-      "category": "fantasy",
+      "category": "workshops",
       "category_label": {
-        "ru": "Фэнтези",
-        "en": "Fantasy"
+        "ru": "Мастерские",
+        "en": "Workshops"
       },
       "title": {
         "ru": "Мастерская шестерён",
@@ -1597,10 +1599,10 @@
     },
     {
       "id": "cozy_clockmaker_shop_01",
-      "category": "cozy",
+      "category": "workshops",
       "category_label": {
-        "ru": "Уют",
-        "en": "Cozy"
+        "ru": "Мастерские",
+        "en": "Workshops"
       },
       "title": {
         "ru": "Мастерская времени",
@@ -1640,10 +1642,10 @@
     },
     {
       "id": "winter_surreal_frozen_01",
-      "category": "seasonal",
+      "category": "fantasy",
       "category_label": {
-        "ru": "Сезонное",
-        "en": "Seasonal"
+        "ru": "Фэнтези",
+        "en": "Fantasy"
       },
       "title": {
         "ru": "Ледяная долина",
@@ -1683,10 +1685,10 @@
     },
     {
       "id": "winter_family_arctic_01",
-      "category": "seasonal",
+      "category": "animals",
       "category_label": {
-        "ru": "Сезонное",
-        "en": "Seasonal"
+        "ru": "Животные",
+        "en": "Animals"
       },
       "title": {
         "ru": "Арктические лисы",
@@ -1698,7 +1700,8 @@
         "tundra",
         "snow",
         "rocks",
-        "animals"
+        "animals",
+        "winter"
       ],
       "difficulty": "medium",
       "price": 0,
@@ -1725,10 +1728,10 @@
     },
     {
       "id": "winter_floor_dense_01",
-      "category": "seasonal",
+      "category": "nature",
       "category_label": {
-        "ru": "Сезонное",
-        "en": "Seasonal"
+        "ru": "Природа",
+        "en": "Nature"
       },
       "title": {
         "ru": "Зимний лес",
@@ -1740,7 +1743,8 @@
         "ferns",
         "snow",
         "rocks",
-        "nature"
+        "nature",
+        "winter"
       ],
       "difficulty": "medium",
       "price": 0,
