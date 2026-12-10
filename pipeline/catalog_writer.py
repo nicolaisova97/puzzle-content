@@ -41,6 +41,11 @@ def entry(spec, qc: dict, *, full_rel: str, thumb_rel: str, entry_id: str = None
         # Composition profile chosen by the creative director (recipe v3); extra
         # metadata for future app filters / batch-diversity review.
         "composition_profile": getattr(spec, "composition_profile", "") or "",
+        # Recipe v3.1: the judge's recommended HIGHEST piece count for this
+        # picture (48/96/150/280/500) + why. Metadata only — the app does not
+        # read it yet.
+        "max_pieces": qc.get("max_pieces", 150),
+        "max_pieces_reason": qc.get("max_pieces_reason", ""),
         "quality": quality,
         "warmth": round(warmth, 3),
         "theme": spec.theme,

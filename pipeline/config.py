@@ -80,6 +80,11 @@ QC_THRESHOLD = float(os.environ.get("QC_THRESHOLD", "7"))  # 1..10, below = reje
 # Thresholds are relative scores calibrated on real PR #3/#4 batches.
 PUZZLE_GRID_ROWS = int(os.environ.get("PUZZLE_GRID_ROWS", "8"))
 PUZZLE_GRID_COLS = int(os.environ.get("PUZZLE_GRID_COLS", "6"))
+# Recipe v3.1: a FINER twin grid (12x16 = 192 cells, a ~150-piece puzzle) run
+# ALONGSIDE the 48-cell grid. Reported in the run report + gallery only to
+# collect data; it never rejects a picture.
+PUZZLE_FINE_GRID_ROWS = int(os.environ.get("PUZZLE_FINE_GRID_ROWS", "16"))
+PUZZLE_FINE_GRID_COLS = int(os.environ.get("PUZZLE_FINE_GRID_COLS", "12"))
 PUZZLE_MIN_SHARPNESS = float(os.environ.get("PUZZLE_MIN_SHARPNESS", "60"))
 PUZZLE_CELL_FLAT_DETAIL = float(os.environ.get("PUZZLE_CELL_FLAT_DETAIL", "40"))
 PUZZLE_MAX_FLAT_FRACTION = float(os.environ.get("PUZZLE_MAX_FLAT_FRACTION", "0.25"))

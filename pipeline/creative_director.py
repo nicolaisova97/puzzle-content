@@ -26,6 +26,37 @@ from . import config
 from .prompts import COMPOSITION_KEYS, is_vehicle_subject
 from .utils import slugify
 
+# --- v3.1 batch-diversity vocab ----------------------------------------------
+# Suggested palette families (the director tags each idea with one; used to keep
+# a batch from collapsing onto a single colour world).
+PALETTE_FAMILIES = [
+    "green monochrome", "sand terracotta ochre", "turquoise and coral",
+    "red and black", "violet and yellow", "contrasting pastel", "earthy",
+    "blue and amber", "cold blue grey", "warm neutral",
+]
+# World types (the director tags a primary world; caps keep architecture and
+# water from dominating — recipe v3.1 wants more nature/animals/workshops/
+# mechanics/fantasy landscapes/object compositions instead).
+WORLD_TYPES = [
+    "architecture", "water", "nature", "animals", "workshop", "mechanics",
+    "fantasy_landscape", "objects", "interior", "character",
+]
+_ARCH_WORDS = {
+    "building", "buildings", "city", "cityscape", "town", "street", "market",
+    "bazaar", "tower", "temple", "shrine", "cathedral", "church", "castle",
+    "palace", "bridge", "house", "rooftop", "rooftops", "village", "station",
+    "architecture", "plaza", "courtyard", "monastery", "fortress", "skyline",
+    "alley", "facade", "facades", "houses", "cottage", "lighthouse"}
+_WATER_WORDS = {
+    "sea", "ocean", "river", "lake", "waterfall", "reef", "underwater",
+    "harbour", "harbor", "bay", "pond", "canal", "lagoon", "coast",
+    "coastline", "waves", "reflection", "reflections", "marina", "dock",
+    "pier", "fjord", "waterway", "flooded", "stream", "seascape"}
+_BLUE_WORDS = {"blue", "teal", "turquoise", "cyan", "indigo", "navy", "azure",
+               "cerulean"}
+_AMBER_WORDS = {"amber", "orange", "gold", "golden", "yellow", "honey"}
+_RED_WORDS = {"red", "crimson", "scarlet", "ruby", "vermilion", "coral"}
+
 
 @dataclass
 class Idea:
@@ -41,11 +72,17 @@ class Idea:
     weather: str = ""
     dominant_colors: list = field(default_factory=list)
     motifs: list = field(default_factory=list)
+    palette_family: str = ""
+    world: str = ""
     chosen: bool = False
 
     @property
     def score(self) -> float:
         return (self.wow + self.puzzle) / 2.0
+
+    def _words(self) -> set:
+        text = " ".join([self.subject, self.world] + [str(m) for m in self.motifs])
+        return set(text.lower().replace("/", " ").replace(",", " ").split())
 
     @property
     def is_vehicle(self) -> bool:
@@ -56,6 +93,30 @@ class Idea:
     def is_snow(self) -> bool:
         w = f"{self.weather} {self.subject}".lower()
         return "snow" in w or "blizzard" in w
+
+    @property
+    def is_architecture(self) -> bool:
+        return self.world == "architecture" or bool(self._words() & _ARCH_WORDS)
+
+    @property
+    def is_water(self) -> bool:
+        return self.world == "water" or bool(self._words() & _WATER_WORDS) \
+            or "reflection" in f"{self.lighting} {self.weather}".lower()
+
+    @property
+    def _colors(self) -> set:
+        txt = " ".join(str(c) for c in self.dominant_colors) + " " + self.palette_family
+        return set(txt.lower().replace("+", " ").replace("/", " ").split())
+
+    @property
+    def is_blue_amber(self) -> bool:
+        c = self._colors
+        return bool(c & _BLUE_WORDS) and bool(c & _AMBER_WORDS)
+
+    @property
+    def has_red_accent(self) -> bool:
+        return bool((self._colors | {slugify(str(m)) for m in self.motifs})
+                    & _RED_WORDS)
 
 
 _SYSTEM = (
@@ -84,7 +145,24 @@ _SYSTEM = (
     "snow-covered trees, falling snow, lanterns, red berries or holiday décor — "
     "winter can be a dry frozen landscape, a frost-covered city, an icy coast, an "
     "indoor winter scene or a clear cold mountain. Do not repeat the same seasonal "
-    "decoration across images.\n"
+    "decoration across images. When the season is WINTER keep cold cues (frost, "
+    "ice, cold light, winter clothing) and never use golden autumn foliage or red "
+    "maple leaves; snow is optional.\n"
+    "BATCH DIVERSITY across the set you return:\n"
+    "- WORLDS: do not make most ideas buildings or cityscapes and do not lean on "
+    "water. At most about three architecture scenes and at most about two "
+    "water/reflection scenes per eight; favour nature without buildings, animals in "
+    "their habitat, workshops and mechanisms, fantastical landscapes and "
+    "arrangements of objects. Tag each idea's primary `world`.\n"
+    "- PALETTE FAMILIES: give the set varied colour worlds (e.g. green monochrome; "
+    "sand/terracotta/ochre; turquoise and coral; red and black; violet and yellow; "
+    "contrasting pastel; earthy). Tag each idea with a `palette_family`. A "
+    "blue + warm-amber-light contrast is striking but use it at most twice, and a "
+    "red accent must NOT appear in every picture.\n"
+    "- RENDERING TECHNIQUE comes from each picture's art STYLE (clean graphic flat "
+    "art, print/poster, naturalistic painting, loose brushwork, cel animation, "
+    "geometric vector, line art). Do NOT turn every idea into an ornamental "
+    "decorated postcard; let calmer, cleaner treatments appear too.\n"
     "HARD LIMITS (App Store): NO text, letters, logos, brand names or badges. NO "
     "existing copyrighted characters, mascots or celebrity likenesses — ORIGINAL "
     "characters only (describe their looks/clothes/props, never a named hero). "
@@ -135,53 +213,87 @@ def brainstorm(themes: list[tuple], n_needed: int, existing_titles: list[str],
 
 
 def select_diverse(ideas: list[Idea], n_needed: int, *, winter: bool) -> None:
-    """Mark `chosen` on the best n_needed ideas while enforcing batch diversity
-    (recipe v3): a composition profile appears at most twice, snow is at most half
-    of a winter batch, vehicles at most ~1 per 10, and repeated motifs are capped.
-    `ideas` must already be sorted best-first. A second relaxed pass fills any
-    shortfall so we always reach n_needed when enough ideas exist."""
+    """Mark `chosen` on the best n_needed ideas while enforcing batch diversity.
+
+    Recipe v3 caps: a composition profile appears at most twice, snow is at most
+    half of a winter batch, vehicles at most ~1 per 10, repeated motifs capped.
+    Recipe v3.1 adds WORLD and PALETTE balance: architecture at most ~3/8 of the
+    batch, water/reflections at most ~2/8, a "blue + amber light" contrast at
+    most 2, a red accent not in every picture, and no single palette family
+    dominating. `ideas` must be sorted best-first. Constraints relax in tiers so
+    we always reach n_needed when enough ideas exist; the hard App-Store-ish
+    limits (vehicles, winter snow) hold until the very last tier."""
+    n = n_needed
     profile_cap = 2
-    car_cap = max(1, round(n_needed / 10))
-    snow_cap = n_needed // 2 if winter else n_needed
+    car_cap = max(1, round(n / 10))
+    snow_cap = n // 2 if winter else n
     motif_cap = 2
+    arch_cap = max(1, round(n * 3 / 8))        # architecture ≤ ~3 of 8
+    water_cap = max(1, round(n * 2 / 8))       # water/reflections ≤ ~2 of 8
+    blue_amber_cap = max(2, round(n * 2 / 8))  # blue+amber contrast ≤ 2 of 8
+    red_cap = max(1, round(n * 0.6))           # red accent not in every picture
+    family_cap = max(2, round(n * 3 / 8))      # one palette family ≤ ~3 of 8
 
     prof_n: dict[str, int] = {}
     motif_n: dict[str, int] = {}
-    cars = snow = chosen = 0
+    fam_n: dict[str, int] = {}
+    cars = snow = arch = water = blue_amber = red = chosen = 0
 
     def take(it: Idea) -> None:
-        nonlocal cars, snow, chosen
+        nonlocal cars, snow, arch, water, blue_amber, red, chosen
         it.chosen = True
         chosen += 1
         prof_n[it.composition_profile] = prof_n.get(it.composition_profile, 0) + 1
         for m in it.motifs:
-            mk = slugify(str(m))
-            motif_n[mk] = motif_n.get(mk, 0) + 1
+            motif_n[slugify(str(m))] = motif_n.get(slugify(str(m)), 0) + 1
+        if it.palette_family:
+            fam = slugify(it.palette_family)
+            fam_n[fam] = fam_n.get(fam, 0) + 1
         cars += 1 if it.is_vehicle else 0
         snow += 1 if it.is_snow else 0
+        arch += 1 if it.is_architecture else 0
+        water += 1 if it.is_water else 0
+        blue_amber += 1 if it.is_blue_amber else 0
+        red += 1 if it.has_red_accent else 0
 
-    for it in ideas:
-        if chosen >= n_needed:
-            break
-        if it.composition_profile and prof_n.get(it.composition_profile, 0) >= profile_cap:
-            continue
-        if it.is_vehicle and cars >= car_cap:
-            continue
-        if it.is_snow and snow >= snow_cap:
-            continue
-        if any(motif_n.get(slugify(str(m)), 0) >= motif_cap for m in it.motifs):
-            continue
-        take(it)
-    # Relaxed fill (keep only the hard car/snow caps) if constraints left a gap.
-    if chosen < n_needed:
+    # `active` names the constraints enforced in a tier; later tiers drop the
+    # softer ones so a shortfall still fills. Vehicles+snow stay until tier 4.
+    def blocked(it: Idea, active: set) -> bool:
+        if "profile" in active and it.composition_profile and \
+                prof_n.get(it.composition_profile, 0) >= profile_cap:
+            return True
+        if "motif" in active and \
+                any(motif_n.get(slugify(str(m)), 0) >= motif_cap for m in it.motifs):
+            return True
+        if "family" in active and it.palette_family and \
+                fam_n.get(slugify(it.palette_family), 0) >= family_cap:
+            return True
+        if "blue_amber" in active and it.is_blue_amber and blue_amber >= blue_amber_cap:
+            return True
+        if "red" in active and it.has_red_accent and red >= red_cap:
+            return True
+        if "arch" in active and it.is_architecture and arch >= arch_cap:
+            return True
+        if "water" in active and it.is_water and water >= water_cap:
+            return True
+        if "car" in active and it.is_vehicle and cars >= car_cap:
+            return True
+        if "snow" in active and it.is_snow and snow >= snow_cap:
+            return True
+        return False
+
+    tiers = [
+        {"profile", "motif", "family", "blue_amber", "red", "arch", "water",
+         "car", "snow"},
+        {"arch", "water", "car", "snow"},   # keep the firm world + hard limits
+        {"car", "snow"},                    # keep only hard App-Store-ish limits
+        set(),                              # last resort: fill the batch
+    ]
+    for active in tiers:
         for it in ideas:
-            if chosen >= n_needed:
-                break
-            if it.chosen:
-                continue
-            if it.is_vehicle and cars >= car_cap:
-                continue
-            if it.is_snow and snow >= snow_cap:
+            if chosen >= n:
+                return
+            if it.chosen or blocked(it, active):
                 continue
             take(it)
 
@@ -202,11 +314,15 @@ def _ask_model(themes, n_ideas, existing_titles, cat_of) -> list[Idea]:
         f"{theme_lines}\n\n"
         "For EACH idea choose, by subject, a composition_profile (one of: "
         f"{profiles}) and a viewpoint that genuinely fit it — do NOT reuse one "
-        "profile for everything. Vary the motifs and colour combinations across "
-        "the set. Return STRICT JSON: {\"ideas\":[{"
+        "profile for everything. Vary the WORLDS, palette families, motifs and "
+        "colour combinations across the set (at most ~3 architecture and ~2 "
+        "water/reflection scenes per eight; a red accent not in every idea; a "
+        "blue+amber contrast at most twice). Return STRICT JSON: {\"ideas\":[{"
         "\"subject\": one concrete scene in a short sentence, "
         "\"theme\": one of the theme keys above, "
         f"\"composition_profile\": one of ({profiles}), "
+        f"\"world\": one of ({', '.join(WORLD_TYPES)}), "
+        f"\"palette_family\": a short colour-family label (e.g. {', '.join(PALETTE_FAMILIES[:7])}), "
         "\"viewpoint\": a short viewpoint phrase, "
         "\"lighting\": a short lighting phrase, "
         "\"weather\": a short weather/environment phrase, "
@@ -235,7 +351,9 @@ def _ask_model(themes, n_ideas, existing_titles, cat_of) -> list[Idea]:
             lighting=str(d.get("lighting", "")).strip(),
             weather=str(d.get("weather", "")).strip(),
             dominant_colors=[str(c).lower() for c in d.get("dominant_colors", [])][:3],
-            motifs=[str(m).lower() for m in d.get("motifs", [])][:4]))
+            motifs=[str(m).lower() for m in d.get("motifs", [])][:4],
+            palette_family=str(d.get("palette_family", "")).strip().lower(),
+            world=str(d.get("world", "")).strip().lower()))
     return [i for i in out if i.subject]
 
 
@@ -243,29 +361,37 @@ def _stub(themes, n_ideas, seed) -> list[Idea]:
     """Deterministic offline ideas: expand the calendar subjects with varied
     profiles/viewpoints and pseudo-scores so --dry-run exercises selection +
     reporting (incl. the diversity pass)."""
-    pool = []
-    for k, t, _ in themes:
-        for s in t.get("subjects", []):
-            pool.append((k, s))
     views = ["top-down overhead composition", "extreme close-up",
              "cosy interior looking out", "wide panoramic landscape",
              "low-angle perspective"]
     lights = ["clear cold daylight", "overcast soft light", "interior lamplight",
               "blue-hour dusk", "bright midday"]
     weathers = ["snow", "clear", "frost", "overcast", "dry cold"]
+    colorsets = [["blue", "white", "grey"], ["green", "moss", "slate"],
+                 ["sand", "terracotta", "ochre"], ["turquoise", "coral", "cream"],
+                 ["red", "black", "gold"], ["violet", "yellow", "navy"],
+                 ["blue", "amber", "charcoal"]]
+    # Pool = every (theme, subject) × viewpoint, so there are plenty of DISTINCT
+    # base ideas even when a theme has few calendar subjects (otherwise, with all
+    # attributes keyed to i mod N, combinations would repeat and dedup would
+    # collapse the set — leaving select_diverse too little to fill a batch).
+    pool = [(k, s, v) for k, t, _ in themes
+            for s in t.get("subjects", []) for v in views]
     out = []
     i = 0
     while len(out) < n_ideas and pool:
-        k, s = pool[i % len(pool)]
-        h = int(hashlib.sha256(f"{s}{i}{seed}".encode()).hexdigest(), 16)
+        k, s, v = pool[(i + seed) % len(pool)]
+        h = int(hashlib.sha256(f"{s}{v}{i}{seed}".encode()).hexdigest(), 16)
         out.append(Idea(
-            subject=f"{s} ({views[(i + seed) % len(views)]})",
-            theme=k, category="", viewpoint=views[(i + seed) % len(views)],
+            subject=f"{s} ({v})",
+            theme=k, category="", viewpoint=v,
             wow=5 + h % 6, puzzle=5 + (h // 7) % 6, note="stub idea",
             composition_profile=COMPOSITION_KEYS[(i + seed) % len(COMPOSITION_KEYS)],
             lighting=lights[(i + seed) % len(lights)],
             weather=weathers[(i + seed) % len(weathers)],
-            dominant_colors=["blue", "white", "grey"],
-            motifs=[f"motif{(i + seed) % 5}", f"motif{(i + seed + 2) % 5}"]))
+            dominant_colors=colorsets[(i + seed) % len(colorsets)],
+            motifs=[f"motif{(i + seed) % 5}", f"motif{(i + seed + 2) % 5}"],
+            palette_family=PALETTE_FAMILIES[(i + seed) % len(PALETTE_FAMILIES)],
+            world=WORLD_TYPES[(i + seed) % len(WORLD_TYPES)]))
         i += 1
     return out

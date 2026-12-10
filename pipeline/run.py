@@ -42,6 +42,35 @@ def _existing_titles() -> list[str]:
     return titles
 
 
+def _load_subjects(path: str):
+    """Load a curated idea list (YAML) for a targeted pilot: each item has a
+    `subject` and optional theme/composition_profile/viewpoint/lighting/weather/
+    world/palette_family. Returns Idea objects (all marked chosen) that feed the
+    normal pipeline in place of the creative-director brainstorm."""
+    import yaml
+    from . import creative_director as cd
+    with open(path, encoding="utf-8") as f:
+        raw = yaml.safe_load(f) or []
+    ideas = []
+    for d in raw:
+        it = cd.Idea(
+            subject=str(d["subject"]).strip(),
+            theme=str(d.get("theme", "winter")),
+            category="", viewpoint=(d.get("viewpoint") or None),
+            wow=int(d.get("wow", 8)), puzzle=int(d.get("puzzle", 8)),
+            note=str(d.get("note", "curated pilot subject")),
+            composition_profile=str(d.get("composition_profile", "")).strip(),
+            lighting=str(d.get("lighting", "")).strip(),
+            weather=str(d.get("weather", "")).strip(),
+            dominant_colors=[str(c).lower() for c in d.get("dominant_colors", [])],
+            motifs=[str(m).lower() for m in d.get("motifs", [])],
+            palette_family=str(d.get("palette_family", "")).strip().lower(),
+            world=str(d.get("world", "")).strip().lower())
+        it.chosen = True
+        ideas.append(it)
+    return ideas
+
+
 def _enforce_diversity(accepted: list[dict]) -> tuple[list[dict], list[dict]]:
     """Measured-warmth backstop → RESERVE (never reject). If more than the cap came
     out warm, the warmest extras are moved to a reserve (not published) for manual
@@ -116,8 +145,15 @@ def run(args) -> dict:
 
         # Creative-director step: brainstorm ~3-4x ideas, score (wow + puzzle),
         # pick the best n_subjects. Disabled with --no-ideas or CREATIVE_DIRECTOR=0.
+        # --subjects-file bypasses the brainstorm with a CURATED idea list (still
+        # the full normal pipeline: build_batch → judge → pricing → warm cap),
+        # used for a targeted pilot of specific worlds.
         ideas = None
-        if config.CREATIVE_DIRECTOR and not args.no_ideas:
+        if args.subjects_file:
+            cd_ideas = _load_subjects(args.subjects_file)
+            n_subjects = len(cd_ideas)
+            ideas = cd_ideas
+        elif config.CREATIVE_DIRECTOR and not args.no_ideas:
             from . import creative_director as cd
             from .prompts import active_themes, load_calendar
             themes = active_themes(load_calendar(), when, args.themes)
@@ -244,6 +280,8 @@ def run(args) -> dict:
                        "chosen": i.chosen, "note": i.note,
                        "composition_profile": getattr(i, "composition_profile", ""),
                        "viewpoint": i.viewpoint,
+                       "palette_family": getattr(i, "palette_family", ""),
+                       "world": getattr(i, "world", ""),
                        "motifs": getattr(i, "motifs", [])} for i in cd_ideas],
         },
         "per_image": [{"id": e["id"], "quality": e.get("quality"),
@@ -257,21 +295,25 @@ def run(args) -> dict:
                        "lighting": e.get("_lighting"), "weather": e.get("_weather"),
                        "style": e["style"], "palette": e["palette"],
                        "season": e["_qc"].get("season"),
+                       "max_pieces": e["_qc"].get("max_pieces"),
+                       "max_pieces_reason": e["_qc"].get("max_pieces_reason"),
                        "dark_warning": (e["_puzzle"].get("warnings") or [None])[0],
                        "puzzle": {k: e["_puzzle"].get(k) for k in
                                   ("sharpness", "flat_fraction", "color_zones",
-                                   "twin_fraction", "dominant_tone",
-                                   "dark_fraction")}}
+                                   "twin_fraction", "twin_fraction_fine",
+                                   "dominant_tone", "dark_fraction")}}
                       for e in accepted],
         "rejected_items": rejected,
         "reserved_items": [{"id": e["id"], "style": e.get("style"),
                             "palette": e.get("palette"), "warmth": e.get("warmth"),
                             "category": e.get("category"),
                             "score": e.get("_qc", {}).get("score"),
+                            "max_pieces": e.get("_qc", {}).get("max_pieces"),
                             "thumb": e.get("_reserve_thumb"),
                             "puzzle": {k: (e.get("_puzzle") or {}).get(k) for k in
                                        ("sharpness", "flat_fraction", "color_zones",
-                                        "twin_fraction", "dominant_tone")}}
+                                        "twin_fraction", "twin_fraction_fine",
+                                        "dominant_tone")}}
                            for e in reserved],
     }
 
@@ -344,6 +386,9 @@ def main():
                    help="comma qualities to pair per subject, e.g. 'medium,high'")
     p.add_argument("--no-ideas", action="store_true",
                    help="skip the creative-director idea step")
+    p.add_argument("--subjects-file", default=None,
+                   help="YAML list of curated subjects to generate (bypasses the "
+                        "creative-director brainstorm; used for targeted pilots)")
     p.add_argument("--styles", nargs="*", default=None,
                    help="style pilot: one picture per listed style key "
                         "(e.g. cinematic_photo anime_scenic ...); implies "

@@ -1,0 +1,118 @@
+# Recipe v3.1 pilot — 8 deliberately different winter / season-neutral worlds,
+# one per brief, to stress-test the v3.1 fixes (no uniform zones, no mirror
+# symmetry, world + palette diversity, winter != autumn). Fed to the NORMAL
+# pipeline via `--subjects-file` (full judge + pricing + warm cap), not the
+# style-showcase pilot. Styles are assigned by the normal weighted rotation.
+
+# 1. Asymmetric architecture (explicitly NOT symmetric)
+- subject: >-
+    an asymmetric hillside old town of mismatched leaning houses, crooked
+    staircases and little bridges at different heights under cold clear winter
+    light, each side of the view different
+  theme: winter
+  world: architecture
+  composition_profile: diagonal
+  viewpoint: a three-quarter elevated view across the rooftops
+  lighting: crisp cold winter daylight
+  weather: frost, light snow on the roofs
+  palette_family: cold blue grey
+  dominant_colors: [slate, blue, stone]
+  motifs: [rooftops, staircases, chimneys]
+
+# 2. Nature without water
+- subject: >-
+    the floor of a dense snow-dusted pine and birch forest with ferns, mossy
+    rocks, roots and fallen logs, no rivers lakes or sea
+  theme: winter
+  world: nature
+  composition_profile: environmental
+  viewpoint: an immersive eye-level view into the undergrowth
+  lighting: cold overcast forest light
+  weather: light frost, patchy snow
+  palette_family: green monochrome
+  dominant_colors: [green, moss, grey]
+  motifs: [pines, ferns, logs, rocks]
+
+# 3. Bright object world (season-neutral)
+- subject: >-
+    a tabletop crowded with brightly coloured vintage toys — spinning tops,
+    marbles, tin robots, wooden blocks and paper boats
+  theme: winter
+  world: objects
+  composition_profile: object_collection
+  viewpoint: a slightly raised view across the tabletop
+  lighting: even bright indoor light
+  weather: indoors
+  palette_family: turquoise and coral
+  dominant_colors: [turquoise, coral, cream]
+  motifs: [toys, marbles, robots, blocks]
+
+# 4. Animals in their natural habitat
+- subject: >-
+    a family of arctic foxes and a snowy owl among frosted rocks, tundra grass
+    and low shrubs in the cold daylight
+  theme: winter
+  world: animals
+  composition_profile: close_up
+  viewpoint: a low close view near the animals
+  lighting: bright cold daylight
+  weather: frost, thin snow
+  palette_family: contrasting pastel
+  dominant_colors: [white, blue, sand]
+  motifs: [foxes, owl, tundra, rocks]
+
+# 5. Daytime city WITHOUT night lighting
+- subject: >-
+    a busy midday winter city square with market stalls, a tram, shop fronts and
+    crowds of people in winter coats under a clear bright sky, full daylight
+  theme: winter
+  world: architecture
+  composition_profile: architectural
+  viewpoint: a street-level architectural perspective down the square
+  lighting: bright clear midday sun, no artificial night light
+  weather: cold, dry, trodden snow
+  palette_family: sand terracotta ochre
+  dominant_colors: [terracotta, ochre, cream]
+  motifs: [market stalls, tram, crowd, facades]
+
+# 6. Interior packed with objects (season-neutral)
+- subject: >-
+    a cluttered clockmaker's workshop interior packed with tools, brass gears,
+    glass jars, drawings and dozens of clocks on crowded shelves
+  theme: winter
+  world: interior
+  composition_profile: isometric
+  viewpoint: an isometric cut-away of the workshop
+  lighting: warm interior lamplight
+  weather: indoors
+  palette_family: earthy
+  dominant_colors: [brown, brass, amber]
+  motifs: [clocks, gears, tools, shelves]
+
+# 7. Fantastical landscape WITHOUT architecture
+- subject: >-
+    a surreal frozen valley of giant translucent crystal formations and floating
+    islands of ice, no buildings or structures anywhere
+  theme: winter
+  world: fantasy_landscape
+  composition_profile: panoramic
+  viewpoint: a wide panoramic sweep across the valley
+  lighting: cold glowing twilight
+  weather: frozen, icy mist low on the ground
+  palette_family: violet and yellow
+  dominant_colors: [violet, cyan, pale yellow]
+  motifs: [crystals, floating ice, chasms]
+
+# 8. Unusual mechanism (season-neutral)
+- subject: >-
+    an intricate fantastical brass-and-copper machine of interlocking gears,
+    pipes, pistons and dials, seen in detail
+  theme: winter
+  world: mechanics
+  composition_profile: top_down
+  viewpoint: a top-down overhead view of the machine
+  lighting: focused workshop light
+  weather: indoors
+  palette_family: red and black
+  dominant_colors: [red, black, copper]
+  motifs: [gears, pistons, pipes, dials]

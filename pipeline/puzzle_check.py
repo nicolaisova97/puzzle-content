@@ -131,6 +131,9 @@ def metrics(image_bytes: bytes) -> dict:
         "color_zones": color_zones(img),
         "min_cell_detail": round(min(cell_vars), 1),
         "twin_fraction": round(twin_fraction(img, rows, cols), 3),
+        # Recipe v3.1: twins on a finer 12x16 grid too (data only, never rejects).
+        "twin_fraction_fine": round(twin_fraction(
+            img, config.PUZZLE_FINE_GRID_ROWS, config.PUZZLE_FINE_GRID_COLS), 3),
         "dominant_tone": round(dominant_tone_fraction(img), 3),
         "dark_fraction": round(dark_fraction(img), 3),
     }
@@ -145,7 +148,8 @@ def assess_puzzle(image_bytes: bytes, *, dry_run: bool = False) -> dict:
                 "flat_fraction": 0.0, "flat_cells": 0,
                 "cells": config.PUZZLE_GRID_ROWS * config.PUZZLE_GRID_COLS,
                 "color_zones": 8, "min_cell_detail": 0.0,
-                "twin_fraction": 0.0, "dominant_tone": 0.0, "dark_fraction": 0.0,
+                "twin_fraction": 0.0, "twin_fraction_fine": 0.0,
+                "dominant_tone": 0.0, "dark_fraction": 0.0,
                 "ok": True, "reasons": ["dry-run: puzzle check skipped"],
                 "warnings": []}
     m = metrics(image_bytes)

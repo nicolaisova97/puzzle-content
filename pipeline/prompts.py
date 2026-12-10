@@ -41,7 +41,10 @@ NEGATIVE_BASE = (
     "no blood, no gore, no horror, no fog, no haze, no mist, no blur, no bokeh, "
     "no collage, no split screen, no UI, no frames, no borders, no captions, "
     "no distorted anatomy, no extra limbs or fingers, no large featureless "
-    "regions, no washed out low-contrast areas"
+    "regions, no washed out low-contrast areas, "
+    "no large empty dark sky, no blank open water, no smooth featureless "
+    "reflections, no large expanse of uniform ice or snow, "
+    "no mirror symmetry, no duplicated identical left and right halves"
 )
 NEGATIVE_WARM_ONLY = "oversaturated yellow"
 
@@ -80,7 +83,14 @@ PUZZLE_DIRECTIVE = (
     "calmer, provided they contain enough texture, tonal variation or "
     "recognizable structure. Adjacent regions should contain distinguishable "
     "shapes, textures or color relationships. Avoid repeating the same small "
-    "decorative elements throughout the composition."
+    "decorative elements throughout the composition. "
+    "Avoid large visually uniform areas in particular: a plain dark sky, open "
+    "water, smooth reflective surfaces, blank snowfields or large expanses of "
+    "repeating ice. If such a region is unavoidable it must still carry "
+    "distinguishable shapes, surface texture and varied light so the pieces "
+    "there differ from one another. Do not build the image around mirror "
+    "symmetry: the left and right halves must contain different details rather "
+    "than one being a reflection of the other."
 )
 
 # Appended ONLY to vehicle subjects (recipe v3 §6): force a fully original
@@ -110,7 +120,11 @@ SEASONAL_ADAPTATION = (
     "architecture, icy coastlines, winter cities, indoor winter scenes, mountain "
     "villages and clear cold landscapes. Choose only the seasonal elements that "
     "naturally belong to the requested scene; do not repeat the same seasonal "
-    "decoration across images."
+    "decoration across images. "
+    "When the requested season is winter, keep genuine cold-season cues such as "
+    "frost, ice, cold directional light, bare or snow-dusted branches and warm "
+    "winter clothing, and do NOT use golden autumn foliage, red or orange maple "
+    "leaves or warm autumn colour schemes; snow itself remains optional."
 )
 
 # 10 composition profiles (recipe v3 §7). The creative director assigns one per

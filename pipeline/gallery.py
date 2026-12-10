@@ -43,8 +43,8 @@ def render_gallery(accepted: list[dict], rejected: list[dict], summary: dict,
          "## Reject from your phone\n",
          "Comment on this PR with, e.g. `reject: id1, id2` to drop those pictures. "
          "**Merge = approve the rest.**\n",
-         "| preview | id (copy to reject) | title | style (asked→seen) · profile · time | quality | AI | assemble | puzzle (sharp·flat·zones·twin·tone·dark) | warmth |",
-         "|---|---|---|---|---|---|---|---|---|"]
+         "| preview | id (copy to reject) | title | style (asked→seen) · profile · time | quality | AI | assemble | max◆ | puzzle (sharp·flat·zones·twin·twin12×16·tone·dark) | warmth |",
+         "|---|---|---|---|---|---|---|---|---|---|"]
     for it in accepted:
         # GALLERY.md lives at the repo root; previews live under site/, so the
         # rendered path must be site/previews/... for GitHub (web + mobile).
@@ -63,8 +63,10 @@ def render_gallery(accepted: list[dict], rejected: list[dict], summary: dict,
             f"{style_cell} · {profile} · {it.get('time_of_day')} | "
             f"**{it.get('quality')}** | {qc.get('score','?')}/10 | "
             f"{qc.get('assemble_interest','?')}/10 | "
+            f"{qc.get('max_pieces','?')} | "
             f"{pz.get('sharpness','?')}·{pz.get('flat_fraction','?')}·"
             f"{pz.get('color_zones','?')}·{pz.get('twin_fraction','?')}·"
+            f"{pz.get('twin_fraction_fine','?')}·"
             f"{pz.get('dominant_tone','?')}·{dark} | "
             f"{it.get('warmth')} |")
     if reserved:
@@ -98,12 +100,14 @@ def render_gallery(accepted: list[dict], rejected: list[dict], summary: dict,
     if cd.get("ideas"):
         L.append(f"\n## Creative director — {cd['chosen']}/{cd['brainstormed']} "
                  f"ideas chosen (`{cd.get('model')}`)\n")
-        L.append("| ✓ | idea | theme | wow | puzzle | note |")
-        L.append("|---|---|---|---|---|---|")
+        L.append("| ✓ | idea | theme | world | palette family | profile | wow | puzzle |")
+        L.append("|---|---|---|---|---|---|---|---|")
         for it in sorted(cd["ideas"], key=lambda x: x["score"], reverse=True):
             L.append(f"| {'✅' if it['chosen'] else ''} | {it['subject']} | "
-                     f"{it['theme']} | {it['wow']} | {it['puzzle']} | "
-                     f"{it.get('note','')} |")
+                     f"{it['theme']} | {it.get('world','')} | "
+                     f"{it.get('palette_family','')} | "
+                     f"{it.get('composition_profile','')} | "
+                     f"{it['wow']} | {it['puzzle']} |")
     return "\n".join(L) + "\n"
 
 

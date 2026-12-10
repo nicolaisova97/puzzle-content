@@ -88,6 +88,12 @@ def _instruction(spec) -> str:
         "style_match (0-10 vs requested style), theme_match (0-10 vs subject), "
         "title_ru (<=22 chars, no quotes), title_en (<=22 chars), "
         "tags (array of 5-8 lowercase english keywords), "
+        "max_pieces (one of 48, 96, 150, 280, 500 — the HIGHEST jigsaw piece "
+        "count at which this picture is still enjoyable AND feasible to assemble, "
+        "judged from how finely and evenly distinguishable detail is spread: a "
+        "picture with large calm areas gets a low cap, one richly detailed edge "
+        "to edge gets a high cap), "
+        "max_pieces_reason (<=80 chars, why that cap), "
         # Detect these FROM THE IMAGE as it actually looks (not from the request):
         "style (one of: cinematic_photo, anime_scenic, detailed_cartoon, "
         "ukiyo_poster, epic_fantasy_paint, synthwave_retro, popart_comic, "
@@ -109,6 +115,18 @@ VALID_STYLE = {
 VALID_PALETTE = {"cold_blue", "green", "pastel", "night", "snow_white", "warm"}
 VALID_TIME = {"morning", "day", "evening", "night", "fog", "snow"}
 VALID_SEASON = {"winter", "spring", "summer", "autumn", "none"}
+# Recipe v3.1: the judge recommends the highest sensible piece count. Surfaced
+# into the catalogue (field `max_pieces`); the app is NOT wired to it yet.
+VALID_MAX_PIECES = (48, 96, 150, 280, 500)
+DEFAULT_MAX_PIECES = 150
+
+
+def _pick_pieces(value) -> int:
+    try:
+        v = int(value)
+    except (TypeError, ValueError):
+        return DEFAULT_MAX_PIECES
+    return v if v in VALID_MAX_PIECES else DEFAULT_MAX_PIECES
 
 
 def assess(image_bytes: bytes, spec, *, dry_run: bool = False) -> dict:
@@ -161,6 +179,8 @@ def _stub(image_bytes: bytes, spec) -> dict:
         "title_ru": f"{spec.category_ru}"[:22],
         "title_en": " ".join(words[:3]).title()[:22] or "Puzzle",
         "tags": words or [spec.category],
+        "max_pieces": VALID_MAX_PIECES[seed % len(VALID_MAX_PIECES)],
+        "max_pieces_reason": "dry-run stub cap",
         "season": THEME_SEASON.get(spec.theme, "none"),
     }, spec)
 
@@ -194,6 +214,8 @@ def _normalise(d: dict, spec) -> dict:
         "title_ru": str(d.get("title_ru", ""))[:22].strip(),
         "title_en": str(d.get("title_en", ""))[:22].strip(),
         "tags": [str(t).lower() for t in d.get("tags", [])][:8],
+        "max_pieces": _pick_pieces(d.get("max_pieces")),
+        "max_pieces_reason": str(d.get("max_pieces_reason", ""))[:80].strip(),
         # Detected-from-image metadata (fall back to the plan if unrecognised).
         "style": _pick(d.get("style"), VALID_STYLE, spec.style["key"]),
         "palette": _pick(d.get("palette"), VALID_PALETTE, spec.palette["key"]),
