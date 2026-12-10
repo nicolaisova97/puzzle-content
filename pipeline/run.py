@@ -16,6 +16,7 @@ import os
 
 from . import catalog_writer, config, gallery, pricing, puzzle_check
 from .generate import Budget, BudgetExceeded, generate_image
+from .providers import ProviderRefused
 from .prompts import build_batch, build_pilot
 from .providers import get_provider
 from .quality_check import assess, passed
@@ -201,6 +202,19 @@ def run(args) -> dict:
         except BudgetExceeded as e:
             stopped = str(e)
             break
+        except ProviderRefused as e:
+            # The provider declined THIS prompt (e.g. an OpenAI safety 400, often
+            # a false positive). Skip the subject and keep going — never crash the
+            # whole batch over one image. No cost was charged for a refused call.
+            reason = str(e).split(". If you believe")[0][:200]
+            rejected.append({"id": eid, "puzzle": None, "thumb": None,
+                             "requested_style": spec.style["key"],
+                             "profile": getattr(spec, "composition_profile", ""),
+                             "viewpoint": spec.viewpoint,
+                             "qc": {"score": None,
+                                    "reasons": ["provider refused (safety): " + reason],
+                                    "flaws": {"provider_refused": True}}})
+            continue
 
         if pz is None or not pz["ok"]:
             rejected.append({"id": eid, "puzzle": pz, "thumb": _save_rejected(eid, res),

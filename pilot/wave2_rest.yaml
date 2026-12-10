@@ -15,11 +15,11 @@
 - { subject: "a corgi and a ginger cat dozing by a hearth in a cottage kitchen of crockery, hanging herbs and copper pots", theme: pets, style: detailed_cartoon, world: interior }
 - { subject: "a green parrot and a tabby cat sharing a sunny veranda of hanging plants, cushions and a laden tea tray", theme: pets, style: watercolor, world: interior }
 # ---- myths 5 ----------------------------------------------------------------
-- { subject: "an original jackal-headed deity in a torchlit temple of carved pillars, offerings and glyph-like patterns, no readable text", theme: myths, style: epic_fantasy_paint, world: architecture }
+- { subject: "an original jackal-headed deity figure fully robed in layered ceremonial linen, standing in a torchlit temple of carved pillars, offerings and glyph-like patterns, no readable text", theme: myths, style: epic_fantasy_paint, world: architecture }
 - { subject: "a fox-spirit shrine among stone lanterns, red torii gates and evergreen woods under a pale moon", theme: myths, style: ukiyo_poster, world: architecture }
 - { subject: "a viking longship crew of original design among steep fjord cliffs under a stormy green aurora sky", theme: myths, style: epic_fantasy_paint, world: water }
 - { subject: "a phoenix of original design rising over an ancient ruined colonnade, embers, feathers and climbing vines", theme: myths, style: stained_glass, world: fantasy }
-- { subject: "a thunder deity of invented design striding through storm clouds above a terraced temple city", theme: myths, style: epic_fantasy_paint, world: fantasy }
+- { subject: "a thunder deity of invented design, fully armoured and robed, striding through storm clouds above a terraced temple city", theme: myths, style: epic_fantasy_paint, world: fantasy }
 # ---- japan 5 ----------------------------------------------------------------
 - { subject: "a landscaped Japanese garden with a koi pond, arched red bridge, stone lanterns and raked gravel among maples", theme: japan, style: ukiyo_poster, world: nature }
 - { subject: "a steaming outdoor onsen bath among snowy rocks, maples and a wooden pavilion, winter steam rising", theme: japan, style: detailed_cartoon, world: nature }

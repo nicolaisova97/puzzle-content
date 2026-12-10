@@ -10,6 +10,12 @@ import abc
 from dataclasses import dataclass
 
 
+class ProviderRefused(Exception):
+    """The provider declined to generate this ONE image (e.g. an OpenAI safety
+    400, often a false positive). Not a bug and not a budget stop — the run skips
+    this subject and carries on, so a single refusal never loses a whole batch."""
+
+
 @dataclass
 class GenResult:
     image_bytes: bytes

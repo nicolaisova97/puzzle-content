@@ -9,7 +9,7 @@ from __future__ import annotations
 import base64
 import os
 
-from .base import GenResult, ImageProvider
+from .base import GenResult, ImageProvider, ProviderRefused
 from .. import config
 
 
@@ -35,9 +35,19 @@ class OpenAIImageProvider(ImageProvider):
         if negative:
             full = f"{prompt}\n\nAvoid: {negative}."
         client = self._client_or_raise()
-        resp = client.images.generate(
-            model=self.model, prompt=full, size=size, quality=quality, n=1,
-        )
+        try:
+            resp = client.images.generate(
+                model=self.model, prompt=full, size=size, quality=quality, n=1,
+            )
+        except Exception as e:  # noqa: BLE001 — classify by type below
+            from openai import BadRequestError
+            # A 400 means this ONE prompt was refused (usually the safety
+            # system, often a false positive). Turn it into ProviderRefused so
+            # the run skips this subject and keeps its other images, instead of
+            # crashing and losing the whole batch. Other errors still propagate.
+            if isinstance(e, BadRequestError):
+                raise ProviderRefused(str(e)) from e
+            raise
         b64 = resp.data[0].b64_json  # GPT-image models always return base64
         img = base64.b64decode(b64)
         return GenResult(
