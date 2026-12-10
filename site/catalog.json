@@ -1,7 +1,7 @@
 {
   "schema": "snappuzzle.catalog/1",
   "base_url": "https://nicolaisova97.github.io/puzzle-content/",
-  "count": 44,
+  "count": 56,
   "items": [
     {
       "id": "winter_snowy_forest_01",
@@ -1764,6 +1764,487 @@
       "quality": "high",
       "warmth": 0.096,
       "theme": "winter"
+    },
+    {
+      "id": "nature_golden_grotto_01",
+      "category": "nature",
+      "category_label": {
+        "ru": "Природа",
+        "en": "Nature"
+      },
+      "title": {
+        "ru": "Золотой грот",
+        "en": "Golden Grotto"
+      },
+      "tags": [
+        "cavern",
+        "limestone",
+        "stalactites",
+        "mineral",
+        "water",
+        "plants",
+        "fantasy"
+      ],
+      "difficulty": "hard",
+      "price": 150,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": true,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/nature_golden_grotto_01.webp",
+        "thumb": "previews/nature_golden_grotto_01.webp"
+      },
+      "style": "epic_fantasy_paint",
+      "max_pieces": 500,
+      "max_pieces_reason": "honest cap (user): lynx<=150, ice coast<=280, rest by judge/metrics",
+      "quality": "high",
+      "warmth": 0.256,
+      "theme": "wild_nature"
+    },
+    {
+      "id": "animals_golden_monkeys_01",
+      "category": "animals",
+      "category_label": {
+        "ru": "Животные",
+        "en": "Animals"
+      },
+      "title": {
+        "ru": "Золотые обезьяны",
+        "en": "Golden Monkeys"
+      },
+      "tags": [
+        "monkeys",
+        "forest",
+        "wildlife",
+        "mountains",
+        "autumn",
+        "waterfall",
+        "family"
+      ],
+      "difficulty": "hard",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/animals_golden_monkeys_01.webp",
+        "thumb": "previews/animals_golden_monkeys_01.webp"
+      },
+      "style": "detailed_cartoon",
+      "max_pieces": 500,
+      "max_pieces_reason": "honest cap (user): lynx<=150, ice coast<=280, rest by judge/metrics",
+      "quality": "high",
+      "warmth": 0.271,
+      "theme": "wildlife"
+    },
+    {
+      "id": "sea_coral_glide_01",
+      "category": "sea",
+      "category_label": {
+        "ru": "Море",
+        "en": "Sea"
+      },
+      "title": {
+        "ru": "Коралловый полёт",
+        "en": "Coral Glide"
+      },
+      "tags": [
+        "manta ray",
+        "coral reef",
+        "underwater",
+        "tropical fish",
+        "sea turtle",
+        "ocean",
+        "marine life"
+      ],
+      "difficulty": "hard",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/sea_coral_glide_01.webp",
+        "thumb": "previews/sea_coral_glide_01.webp"
+      },
+      "style": "vintage_book",
+      "max_pieces": 500,
+      "max_pieces_reason": "honest cap (user): lynx<=150, ice coast<=280, rest by judge/metrics",
+      "quality": "high",
+      "warmth": -0.045,
+      "theme": "far_seas"
+    },
+    {
+      "id": "nature_frozen_cascade_01",
+      "category": "nature",
+      "category_label": {
+        "ru": "Природа",
+        "en": "Nature"
+      },
+      "title": {
+        "ru": "Ледяной водопад",
+        "en": "Frozen Cascade"
+      },
+      "tags": [
+        "waterfall",
+        "ice",
+        "cliff",
+        "maple",
+        "temple",
+        "woodblock",
+        "winter"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/nature_frozen_cascade_01.webp",
+        "thumb": "previews/nature_frozen_cascade_01.webp"
+      },
+      "style": "ukiyo_poster",
+      "max_pieces": 280,
+      "max_pieces_reason": "honest cap (user): lynx<=150, ice coast<=280, rest by judge/metrics",
+      "quality": "high",
+      "warmth": -0.025,
+      "theme": "wild_nature"
+    },
+    {
+      "id": "future_neon_atrium_01",
+      "category": "future",
+      "category_label": {
+        "ru": "Будущее",
+        "en": "Future"
+      },
+      "title": {
+        "ru": "Неоновый атриум",
+        "en": "Neon Atrium"
+      },
+      "tags": [
+        "cyberpunk",
+        "atrium",
+        "transit",
+        "neon",
+        "architecture",
+        "waterfall",
+        "garden",
+        "evening"
+      ],
+      "difficulty": "hard",
+      "price": 150,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": true,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/future_neon_atrium_01.webp",
+        "thumb": "previews/future_neon_atrium_01.webp"
+      },
+      "style": "cyberpunk_neon",
+      "max_pieces": 500,
+      "max_pieces_reason": "honest cap (user): lynx<=150, ice coast<=280, rest by judge/metrics",
+      "quality": "high",
+      "warmth": -0.087,
+      "theme": "cyberpunk"
+    },
+    {
+      "id": "future_city_spires_01",
+      "category": "future",
+      "category_label": {
+        "ru": "Будущее",
+        "en": "Future"
+      },
+      "title": {
+        "ru": "Город среди скал",
+        "en": "City of Spires"
+      },
+      "tags": [
+        "futuristic",
+        "city",
+        "sandstone",
+        "spires",
+        "neon",
+        "transit",
+        "crowds"
+      ],
+      "difficulty": "hard",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/future_city_spires_01.webp",
+        "thumb": "previews/future_city_spires_01.webp"
+      },
+      "style": "cyberpunk_neon",
+      "max_pieces": 500,
+      "max_pieces_reason": "honest cap (user): lynx<=150, ice coast<=280, rest by judge/metrics",
+      "quality": "high",
+      "warmth": 0.067,
+      "theme": "cyberpunk"
+    },
+    {
+      "id": "nature_glacier_valley_01",
+      "category": "nature",
+      "category_label": {
+        "ru": "Природа",
+        "en": "Nature"
+      },
+      "title": {
+        "ru": "Ледниковая долина",
+        "en": "Glacier Valley"
+      },
+      "tags": [
+        "glacier",
+        "mountains",
+        "ice",
+        "hikers",
+        "autumn",
+        "flowers",
+        "valley"
+      ],
+      "difficulty": "hard",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/nature_glacier_valley_01.webp",
+        "thumb": "previews/nature_glacier_valley_01.webp"
+      },
+      "style": "anime_scenic",
+      "max_pieces": 500,
+      "max_pieces_reason": "honest cap (user): lynx<=150, ice coast<=280, rest by judge/metrics",
+      "quality": "high",
+      "warmth": -0.025,
+      "theme": "wild_nature"
+    },
+    {
+      "id": "animals_lynx_birches_01",
+      "category": "animals",
+      "category_label": {
+        "ru": "Животные",
+        "en": "Animals"
+      },
+      "title": {
+        "ru": "Рыси в берёзах",
+        "en": "Lynx in Birches"
+      },
+      "tags": [
+        "lynx",
+        "birch",
+        "forest",
+        "winter",
+        "snow",
+        "berries",
+        "wildlife"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/animals_lynx_birches_01.webp",
+        "thumb": "previews/animals_lynx_birches_01.webp"
+      },
+      "style": "epic_fantasy_paint",
+      "max_pieces": 150,
+      "max_pieces_reason": "honest cap (user): lynx<=150, ice coast<=280, rest by judge/metrics",
+      "quality": "high",
+      "warmth": 0.068,
+      "theme": "wildlife"
+    },
+    {
+      "id": "nature_ice_coast_01",
+      "category": "nature",
+      "category_label": {
+        "ru": "Природа",
+        "en": "Nature"
+      },
+      "title": {
+        "ru": "Ледяной берег",
+        "en": "Shattered Ice Coast"
+      },
+      "tags": [
+        "ice",
+        "coast",
+        "winter",
+        "shards",
+        "waves",
+        "cliffs",
+        "landscape"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/nature_ice_coast_01.webp",
+        "thumb": "previews/nature_ice_coast_01.webp"
+      },
+      "style": "layered_vector",
+      "max_pieces": 280,
+      "max_pieces_reason": "honest cap (user): lynx<=150, ice coast<=280, rest by judge/metrics",
+      "quality": "high",
+      "warmth": -0.169,
+      "theme": "wild_nature"
+    },
+    {
+      "id": "future_fern_gorge_01",
+      "category": "future",
+      "category_label": {
+        "ru": "Будущее",
+        "en": "Future"
+      },
+      "title": {
+        "ru": "Неоновое ущелье",
+        "en": "Neon Fern Gorge"
+      },
+      "tags": [
+        "ferns",
+        "gorge",
+        "waterfall",
+        "moss",
+        "cyberpunk",
+        "neon",
+        "jungle"
+      ],
+      "difficulty": "hard",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/future_fern_gorge_01.webp",
+        "thumb": "previews/future_fern_gorge_01.webp"
+      },
+      "style": "cyberpunk_neon",
+      "max_pieces": 500,
+      "max_pieces_reason": "honest cap (user): lynx<=150, ice coast<=280, rest by judge/metrics",
+      "quality": "high",
+      "warmth": 0.102,
+      "theme": "cyberpunk"
+    },
+    {
+      "id": "japan_swordsmith_forge_01",
+      "category": "japan",
+      "category_label": {
+        "ru": "Япония",
+        "en": "Japan"
+      },
+      "title": {
+        "ru": "Кузница самурая",
+        "en": "Swordsmith Forge"
+      },
+      "tags": [
+        "japan",
+        "swordsmith",
+        "forge",
+        "anvil",
+        "katana",
+        "autumn",
+        "castle"
+      ],
+      "difficulty": "hard",
+      "price": 150,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": true,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/japan_swordsmith_forge_01.webp",
+        "thumb": "previews/japan_swordsmith_forge_01.webp"
+      },
+      "style": "detailed_cartoon",
+      "max_pieces": 500,
+      "max_pieces_reason": "honest cap (user): lynx<=150, ice coast<=280, rest by judge/metrics",
+      "quality": "high",
+      "warmth": 0.197,
+      "theme": "japan"
+    },
+    {
+      "id": "myths_green_phoenix_01",
+      "category": "myths",
+      "category_label": {
+        "ru": "Мифы и легенды",
+        "en": "Myths & Legends"
+      },
+      "title": {
+        "ru": "Зелёный феникс",
+        "en": "Green Phoenix"
+      },
+      "tags": [
+        "phoenix",
+        "myth",
+        "cliff",
+        "waterfall",
+        "valley",
+        "traveller",
+        "bird"
+      ],
+      "difficulty": "hard",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/myths_green_phoenix_01.webp",
+        "thumb": "previews/myths_green_phoenix_01.webp"
+      },
+      "style": "detailed_cartoon",
+      "max_pieces": 500,
+      "max_pieces_reason": "honest cap (user): lynx<=150, ice coast<=280, rest by judge/metrics",
+      "quality": "high",
+      "warmth": 0.085,
+      "theme": "myths"
     }
   ]
 }
