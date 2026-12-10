@@ -31,8 +31,7 @@ _SYSTEM = (
     "fine. Return STRICT JSON only."
 )
 
-# Which season a theme implies; used to reject off-season scenes (e.g. a summer
-# harbour in a winter batch). Themes not listed impose no season constraint.
+# Which season a theme implies; used only to report the expected season.
 THEME_SEASON = {
     "winter": "winter", "new_year": "winter", "christmas": "winter",
     "spring": "spring", "easter": "spring",
@@ -40,34 +39,25 @@ THEME_SEASON = {
     "autumn": "autumn", "halloween": "autumn",
 }
 
-# Season-neutral categories that must still never read as a particular season.
-# Flowers & Food are meant to be winter/neutral here — a summery scene (a sunny
-# lavender field, a beach picnic) is rejected even though no single season is
-# required. Maps theme -> set of seasons the SCENE must NOT depict.
-THEME_FORBID_SEASONS = {
-    "flowers": {"summer"},
-    "food": {"summer"},
-}
+# Recipe v3.1++ SOFTER JUDGE: a season mismatch only rejects for an EXPLICITLY
+# seasonal (holiday / deep-winter) theme, and only when the scene reads clearly
+# WARM (summer/autumn foliage) against a cold brief. Everything else — year-round
+# pools, spring thaw, "none" — passes. Year-round themes are never season-gated.
+SEASON_GATED = {"winter", "new_year", "christmas"}
+SEASON_MISMATCH_REJECT = {"summer", "autumn"}
 
 
 def _instruction(spec) -> str:
     expected = THEME_SEASON.get(spec.theme)
-    forbidden = THEME_FORBID_SEASONS.get(spec.theme, set())
-    if expected:
+    if spec.theme in SEASON_GATED:
         season_line = (
             f"season (one of: winter, spring, summer, autumn, none — the season "
             f"the SCENE ACTUALLY DEPICTS; the batch theme is {spec.theme!r} which "
             f"expects '{expected}', so flag a mismatch honestly). ")
-    elif forbidden:
-        season_line = (
-            f"season (one of: winter, spring, summer, autumn, none — the season "
-            f"the SCENE ACTUALLY DEPICTS; the batch theme is {spec.theme!r} and "
-            f"must read as winter or season-neutral, NEVER {'/'.join(sorted(forbidden))} "
-            f"— report the depicted season honestly). ")
     else:
         season_line = (
             "season (one of: winter, spring, summer, autumn, none — the season "
-            "actually depicted). ")
+            "actually depicted; this theme is year-round, so any season is fine). ")
     return (
         "Assess this image and return JSON with keys: "
         "score (integer 1-10 overall suitability as a detailed puzzle), "
@@ -189,12 +179,11 @@ def _normalise(d: dict, spec) -> dict:
     flaws = d.get("flaws", {}) or {}
     season = _pick(d.get("season"), VALID_SEASON, "none")
     expected = THEME_SEASON.get(spec.theme)
-    forbidden = THEME_FORBID_SEASONS.get(spec.theme, set())
-    # Off-season: the scene depicts a real season that contradicts the batch's
-    # expected season, OR one the theme explicitly forbids (e.g. summer flowers).
+    # Softer, holiday-only season gate: reject only when a deep-winter/holiday
+    # brief comes back clearly WARM (summer or autumn). Year-round themes and
+    # spring/none never trip it.
     season_mismatch = bool(
-        (expected and season not in ("none", expected))
-        or season in forbidden)
+        spec.theme in SEASON_GATED and season in SEASON_MISMATCH_REJECT)
     return {
         "score": int(d.get("score", 0)),
         "assemble_interest": int(d.get("assemble_interest",
@@ -250,15 +239,17 @@ def _soft_pass(spec, err: str) -> dict:
 
 
 def passed(assessment: dict) -> bool:
-    """Reject on a hard flaw (text/logo, IP/known character or real car marque,
-    gore, collage, anatomy, big flat zones), an off-season scene, a low
-    assemble-interest, or a score below threshold."""
+    """Recipe v3.1++ SOFTER JUDGE. Hard-reject ONLY on a genuine defect:
+    text/logo, IP (known character or real car marque), gore, anatomy,
+    collage/splice, or an off-season holiday scene (summer/autumn in a winter
+    brief). "Soft" problems — twin halves, flat zones, a dominant tone, a calm
+    but low score — no longer reject; they lower `max_pieces` instead (see
+    puzzle_check.pieces_cap_from_metrics). A score at or below QC_REJECT_SCORE is
+    treated as obvious junk and still rejected."""
     f = assessment["flaws"]
-    if (f["text"] or f["collage"] or f["anatomy"] or f["flat_zones"]
+    if (f["text"] or f["collage"] or f["anatomy"]
             or f.get("ip") or f.get("gore")):
         return False
     if assessment.get("season_mismatch"):
         return False
-    if assessment.get("assemble_interest", 10) < config.PUZZLE_MIN_ASSEMBLE_INTEREST:
-        return False
-    return assessment["score"] >= config.QC_THRESHOLD
+    return assessment["score"] > config.QC_REJECT_SCORE

@@ -41,6 +41,14 @@ categories:
       - flower shop corner with potted cyclamen and poinsettias under soft indoor light
       - dense pressed-botanical pattern of interlocking petals and leaves, no empty space
   fantasy:  { ru: "Фэнтези",  en: "Fantasy" }
+  # New keys (v3.1++): the app shows any key that carries a category_label, so
+  # these need no app change. `seasonal` is now reserved for HOLIDAY pictures
+  # (New Year, Christmas); other winter scenes are categorised by their subject.
+  japan:     { ru: "Япония",          en: "Japan" }
+  cars:      { ru: "Машины",          en: "Cars" }
+  future:    { ru: "Будущее",         en: "Future" }
+  myths:     { ru: "Мифы и легенды",  en: "Myths & Legends" }
+  workshops: { ru: "Мастерские",      en: "Workshops" }
   seasonal: { ru: "Сезонное", en: "Seasonal" }
 
 # ---- Seasonal themes (by month) ---------------------------------------------
@@ -121,12 +129,12 @@ holidays:
 # ---- Year-round theme pools (recipe v3.1) -----------------------------------
 # The creative director draws on these ALL YEAR, alongside the current season, so
 # a batch is ~1/3 seasonal + ~2/3 year-round (enforced in select_diverse). Each
-# pool maps to an EXISTING app category key (`category`); the pool name itself is
-# the `theme` (goes into the entry's theme field + tags), never a new category
-# key. These themes are season-neutral, so the season judge does not gate them.
+# pool maps to an app category `category` (the pool name is the `theme`, written
+# into the entry's theme field + tags). These themes are season-neutral, so the
+# season judge does not gate them.
 pools:
   japan:
-    category: cities
+    category: japan
     subjects:
       - a stone temple complex with pagodas, lanterns and mossy steps among cedars
       - a quiet old townhouse alley with wooden shopfronts and noren curtains
@@ -134,7 +142,7 @@ pools:
       - a steaming outdoor onsen bath among rocks and maples
       - a covered market street of food stalls, baskets and paper lanterns
   cars:
-    category: cities
+    category: cars
     subjects:
       - a completely original fictional sports car on a mountain switchback road
       - an invented classic roadster parked outside a neon diner at night
@@ -155,25 +163,34 @@ pools:
       - a herd of deer and foxes in a frosted birch wood at dawn
       - tropical birds and lizards crowding a rainforest waterfall ledge
   cyberpunk:
-    category: cities
+    category: future
     subjects:
       - a rain-soaked multi-level future city street under holographic signs
       - a neon night market crammed into a cyberpunk undercity with skybridges
       - a towering arcology interior of walkways, screens, cables and drones
       - a flooded neon canal district of stacked habitats and reflective water
-  cozy_den:
-    category: cozy
+  workshops:
+    category: workshops
     subjects:
       - a cluttered inventor's workshop interior packed with tools and contraptions
       - a crowded curiosity-shop interior of shelves, jars, instruments and clocks
       - a tabletop still life of toys, games, models and small mechanical objects
-      - a snug reading nook stuffed with books, maps, lamps and oddments
+      - a forge interior of anvils, glowing metal, hammers and racked tools
+      - an intricate brass-and-copper machine of interlocking gears, pipes and dials
   far_seas:
     category: sea
     subjects:
       - a bustling harbour of boats, nets, crates and gulls under a grey sky
       - a cross-section of a coral reef teeming with fish, full-frame, no sky
       - a rocky tide-pool coast crowded with shells, crabs and seaweed, overhead
+  myths:
+    category: myths
+    subjects:
+      - an original jackal-headed deity in a torchlit temple of carved pillars
+      - a great coiling dragon over a misty mountain gorge, scales and clouds
+      - a fox-spirit shrine among lanterns and autumnless evergreen woods
+      - a viking longship crew among fjord cliffs under a stormy sky
+      - a phoenix rising over an ancient ruined colonnade, embers and feathers
   realms:
     category: fantasy
     subjects:

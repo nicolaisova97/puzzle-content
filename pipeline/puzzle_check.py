@@ -139,47 +139,75 @@ def metrics(image_bytes: bytes) -> dict:
     }
 
 
+def pieces_cap_from_metrics(m: dict) -> int:
+    """Recipe v3.1++ SOFTER JUDGE: map "soft" puzzle-ability problems (twin halves,
+    flat zones, a single dominant tone) to the HIGHEST max-pieces tier the picture
+    can still carry, instead of rejecting it. A clean, varied image keeps the top
+    tier (500); the more repetitive / flatter / more monochrome it is, the lower
+    the cap steps down through 280 / 150 / 96 / 48. (A truly broken image — blurry
+    or near-monochrome — is still hard-rejected in assess_puzzle, never sold at 48.)
+    """
+    twin = max(m.get("twin_fraction", 0.0), m.get("twin_fraction_fine", 0.0))
+    dom = m.get("dominant_tone", 0.0)
+    flat = m.get("flat_fraction", 0.0)
+    cap = 500
+    if twin > 0.50 or dom > 0.62 or flat > 0.12:
+        cap = 280
+    if twin > 0.65 or dom > 0.72 or flat > 0.20:
+        cap = 150
+    if twin > 0.78 or dom > 0.80 or flat > 0.28:   # old reject thresholds
+        cap = 96
+    if twin > 0.90 or dom > 0.90 or flat > 0.40:
+        cap = 48
+    return cap
+
+
 def assess_puzzle(image_bytes: bytes, *, dry_run: bool = False) -> dict:
-    """Metrics + a pass/fail verdict with human-readable reasons. In --dry-run the
-    synthetic stub images aren't real renders, so skip the gate (pass) — the gate
-    is only meaningful on genuine generated images."""
+    """Metrics + a pass/fail verdict with human-readable reasons. Recipe v3.1++
+    SOFTER JUDGE: the LOCAL gate hard-rejects ONLY genuine junk — a blurry/hazy
+    render or a near-monochrome frame. "Soft" problems (twin halves, flat zones,
+    a dominant tone) no longer reject; they are reported and feed `pieces_cap`
+    (the recommended max-pieces tier). In --dry-run the synthetic stub images
+    aren't real renders, so skip the gate (pass)."""
     if dry_run:
         return {"sharpness": round(config.PUZZLE_MIN_SHARPNESS * 2, 1),
                 "flat_fraction": 0.0, "flat_cells": 0,
                 "cells": config.PUZZLE_GRID_ROWS * config.PUZZLE_GRID_COLS,
                 "color_zones": 8, "min_cell_detail": 0.0,
                 "twin_fraction": 0.0, "twin_fraction_fine": 0.0,
-                "dominant_tone": 0.0, "dark_fraction": 0.0,
+                "dominant_tone": 0.0, "dark_fraction": 0.0, "pieces_cap": 500,
                 "ok": True, "reasons": ["dry-run: puzzle check skipped"],
                 "warnings": []}
     m = metrics(image_bytes)
+    # Hard LOCAL rejects — obvious defects only.
     reasons = []
     if m["sharpness"] < config.PUZZLE_MIN_SHARPNESS:
         reasons.append(
             f"too soft/hazy (sharpness {m['sharpness']} < "
             f"{config.PUZZLE_MIN_SHARPNESS:g})")
-    if m["flat_fraction"] > config.PUZZLE_MAX_FLAT_FRACTION:
-        reasons.append(
-            f"big flat zones ({m['flat_cells']}/{m['cells']} cells flat, "
-            f"{m['flat_fraction']:.0%} > {config.PUZZLE_MAX_FLAT_FRACTION:.0%})")
     if m["color_zones"] < config.PUZZLE_MIN_COLOR_ZONES:
         reasons.append(
             f"near-monochrome ({m['color_zones']} colour zones < "
             f"{config.PUZZLE_MIN_COLOR_ZONES})")
-    if m["twin_fraction"] > config.PUZZLE_MAX_TWIN_FRACTION:
-        reasons.append(
-            f"pieces look alike ({m['twin_fraction']:.0%} of cells have a "
-            f"near-twin > {config.PUZZLE_MAX_TWIN_FRACTION:.0%})")
-    if m["dominant_tone"] > config.PUZZLE_MAX_DOMINANT_TONE:
-        reasons.append(
-            f"one tone dominates ({m['dominant_tone']:.0%} of the frame > "
-            f"{config.PUZZLE_MAX_DOMINANT_TONE:.0%})")
-    # Dark zones are a FLAG, not a reject (recipe v2: dark <= ~25% of the frame).
+    # Soft problems — warnings only now; they lower pieces_cap, never reject.
     warnings = []
+    if m["flat_fraction"] > config.PUZZLE_MAX_FLAT_FRACTION:
+        warnings.append(
+            f"flat zones ({m['flat_cells']}/{m['cells']} cells flat, "
+            f"{m['flat_fraction']:.0%}) — lowers max_pieces")
+    if m["twin_fraction"] > config.PUZZLE_MAX_TWIN_FRACTION:
+        warnings.append(
+            f"pieces look alike ({m['twin_fraction']:.0%} of cells have a "
+            f"near-twin) — lowers max_pieces")
+    if m["dominant_tone"] > config.PUZZLE_MAX_DOMINANT_TONE:
+        warnings.append(
+            f"one tone dominates ({m['dominant_tone']:.0%} of the frame) "
+            f"— lowers max_pieces")
     if m["dark_fraction"] > config.PUZZLE_MAX_DARK_FRACTION:
         warnings.append(
             f"dark-heavy ({m['dark_fraction']:.0%} of the frame near-black > "
             f"{config.PUZZLE_MAX_DARK_FRACTION:.0%})")
+    m["pieces_cap"] = pieces_cap_from_metrics(m)
     m["ok"] = not reasons
     m["reasons"] = reasons
     m["warnings"] = warnings
