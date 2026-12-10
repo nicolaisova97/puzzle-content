@@ -1,7 +1,7 @@
 {
   "schema": "snappuzzle.catalog/1",
   "base_url": "https://nicolaisova97.github.io/puzzle-content/",
-  "count": 30,
+  "count": 35,
   "items": [
     {
       "id": "winter_snowy_forest_01",
@@ -1174,6 +1174,211 @@
       "palette": "warm",
       "warmth": 0.082,
       "theme": "flowers"
+    },
+    {
+      "id": "winter_frozen_waterfall_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Ледяное ущелье",
+        "en": "Frozen Gorge"
+      },
+      "tags": [
+        "waterfall",
+        "ice",
+        "gorge",
+        "basalt",
+        "snow",
+        "stream",
+        "maple"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/winter_frozen_waterfall_01.webp",
+        "thumb": "previews/winter_frozen_waterfall_01.webp"
+      },
+      "style": "ukiyo_poster",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "composition_profile": "environmental",
+      "quality": "high",
+      "warmth": 0.06,
+      "theme": "winter"
+    },
+    {
+      "id": "new_year_sweeping_papier_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Парад дракона",
+        "en": "Dragon Parade"
+      },
+      "tags": [
+        "dragon",
+        "parade",
+        "festival",
+        "lanterns",
+        "costumes",
+        "night",
+        "fantasy"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/new_year_sweeping_papier_01.webp",
+        "thumb": "previews/new_year_sweeping_papier_01.webp"
+      },
+      "style": "epic_fantasy_paint",
+      "palette": "warm",
+      "time_of_day": "night",
+      "composition_profile": "diagonal",
+      "quality": "high",
+      "warmth": 0.24,
+      "theme": "new_year"
+    },
+    {
+      "id": "winter_perfectly_ordered_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Ледяной дворец",
+        "en": "Palace of Ice"
+      },
+      "tags": [
+        "winter",
+        "palace",
+        "ice",
+        "sculptures",
+        "reflecting-pool",
+        "courtyard",
+        "snow"
+      ],
+      "difficulty": "medium",
+      "price": 150,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/winter_perfectly_ordered_01.webp",
+        "thumb": "previews/winter_perfectly_ordered_01.webp"
+      },
+      "style": "popart_comic",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "composition_profile": "symmetrical",
+      "quality": "high",
+      "warmth": -0.096,
+      "theme": "winter"
+    },
+    {
+      "id": "new_year_stone_bell_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Звон над снегом",
+        "en": "Bell Over Snow"
+      },
+      "tags": [
+        "bell",
+        "tower",
+        "winter",
+        "snow",
+        "village",
+        "timber",
+        "sunset"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/new_year_stone_bell_01.webp",
+        "thumb": "previews/new_year_stone_bell_01.webp"
+      },
+      "style": "epic_fantasy_paint",
+      "palette": "warm",
+      "time_of_day": "evening",
+      "composition_profile": "architectural",
+      "quality": "high",
+      "warmth": 0.182,
+      "theme": "new_year"
+    },
+    {
+      "id": "new_year_mountain_observat_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Рассвет в обсерватории",
+        "en": "Dawn Observatory"
+      },
+      "tags": [
+        "observatory",
+        "telescope",
+        "snow",
+        "dawn",
+        "mountains",
+        "crew",
+        "winter"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/new_year_mountain_observat_01.webp",
+        "thumb": "previews/new_year_mountain_observat_01.webp"
+      },
+      "style": "detailed_cartoon",
+      "palette": "cold_blue",
+      "time_of_day": "morning",
+      "composition_profile": "architectural",
+      "quality": "high",
+      "warmth": -0.127,
+      "theme": "new_year"
     }
   ]
 }

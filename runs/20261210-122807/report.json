@@ -1,0 +1,844 @@
+{
+  "generated_at": "2026-12-10T12:28:07",
+  "provider": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "quality": "high",
+  "size": "1024x1536",
+  "qc_model": "gpt-6-luna",
+  "cost_usd": 0.3339,
+  "image_cost_usd": 0.3293,
+  "qc_cost_usd": 0.0046,
+  "qc_tokens": {
+    "in": 19784,
+    "out": 5288
+  },
+  "cost_cap": 2.0,
+  "images": 8,
+  "image_cap": 8,
+  "stopped": null,
+  "accepted": 5,
+  "rejected": 2,
+  "reserved": 1,
+  "diversity": {
+    "count": 5,
+    "warm": 2,
+    "warm_fraction": 0.4,
+    "warm_cap": 0.333,
+    "warm_ok": false,
+    "by_style": {
+      "ukiyo_poster": 1,
+      "epic_fantasy_paint": 2,
+      "popart_comic": 1,
+      "detailed_cartoon": 1
+    },
+    "by_palette": {
+      "cold_blue": 3,
+      "warm": 2
+    },
+    "by_time": {
+      "day": 2,
+      "night": 1,
+      "evening": 1,
+      "morning": 1
+    },
+    "mean_warmth": 0.052
+  },
+  "creative_director": {
+    "model": "gpt-6-luna",
+    "brainstormed": 30,
+    "chosen": 8,
+    "ideas": [
+      {
+        "subject": "A frozen waterfall descends through a deep basalt gorge, its layered ice catching the light above a narrow stream.",
+        "theme": "winter",
+        "wow": 9,
+        "puzzle": 9,
+        "score": 9.0,
+        "chosen": true,
+        "note": "Contrasting rock strata and translucent ice create varied textures across the full image.",
+        "composition_profile": "environmental",
+        "viewpoint": "from the gorge floor looking toward the falls",
+        "motifs": [
+          "ice curtains",
+          "dark rock",
+          "narrow stream"
+        ]
+      },
+      {
+        "subject": "A sweeping papier-mâché dragon carried by costumed performers winds through a crowded city avenue for a new-year celebration.",
+        "theme": "new_year",
+        "wow": 9,
+        "puzzle": 9,
+        "score": 9.0,
+        "chosen": true,
+        "note": "The dragon's long curve and dense costume details create a dramatic, intricately connected image.",
+        "composition_profile": "diagonal",
+        "viewpoint": "street-level view along the dragon's winding path",
+        "motifs": [
+          "dragon head",
+          "silk scales",
+          "handheld lanterns",
+          "hidden cat"
+        ]
+      },
+      {
+        "subject": "A cutaway view reveals several neighbors preparing for the new year in separate rooms of a narrow snowbound apartment building.",
+        "theme": "new_year",
+        "wow": 8,
+        "puzzle": 10,
+        "score": 9.0,
+        "chosen": true,
+        "note": "Distinct rooms form natural puzzle zones, each with its own small story and objects.",
+        "composition_profile": "isometric",
+        "viewpoint": "elevated isometric view through the open facade",
+        "motifs": [
+          "open rooms",
+          "shared dishes",
+          "paper decorations",
+          "hidden cat"
+        ]
+      },
+      {
+        "subject": "An elevated old-city courtyard hosts an intimate new-year dance, its patterned floor radiating around the musicians.",
+        "theme": "new_year",
+        "wow": 8,
+        "puzzle": 10,
+        "score": 9.0,
+        "chosen": false,
+        "note": "The patterned floor and distributed figures give the scene strong structure and abundant small details.",
+        "composition_profile": "isometric",
+        "viewpoint": "high three-quarter view into the courtyard",
+        "motifs": [
+          "geometric floor",
+          "musicians",
+          "dancers",
+          "hidden cat"
+        ]
+      },
+      {
+        "subject": "An isometric hillside hamlet steps down toward a frozen stream, with smoke rising from a few stone chimneys.",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "The stepped roofs and varied house shapes make a dense, readable puzzle with many small landmarks.",
+        "composition_profile": "isometric",
+        "viewpoint": "elevated three-quarter view of the whole hillside",
+        "motifs": [
+          "stepped rooftops",
+          "frozen stream",
+          "chimney smoke",
+          "hidden cat"
+        ]
+      },
+      {
+        "subject": "A perfectly ordered courtyard of ice sculptures surrounds a still reflecting pool in a northern palace garden.",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": true,
+        "note": "Balanced structure gives the eye a clear route while each sculpture and reflection adds detail.",
+        "composition_profile": "symmetrical",
+        "viewpoint": "centered view from the courtyard entrance",
+        "motifs": [
+          "ice sculptures",
+          "reflecting pool",
+          "formal paths"
+        ]
+      },
+      {
+        "subject": "Warm mineral water steams inside a stone bathhouse courtyard while frost gathers on its tiled roof and garden rocks.",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "Steam, stone, tile, and water create a layered scene full of distinct puzzle textures.",
+        "composition_profile": "architectural",
+        "viewpoint": "view from a covered walkway into the courtyard",
+        "motifs": [
+          "steaming pool",
+          "roof tiles",
+          "garden stones",
+          "hidden cat"
+        ]
+      },
+      {
+        "subject": "An old stone bell tower opens onto its timber frame as a great bronze bell is prepared to ring in the new year.",
+        "theme": "new_year",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": true,
+        "note": "The tower's beams, masonry, and bell provide bold shapes and fine structural detail.",
+        "composition_profile": "architectural",
+        "viewpoint": "low angle from inside the tower looking upward",
+        "motifs": [
+          "bronze bell",
+          "timber beams",
+          "stonework"
+        ]
+      },
+      {
+        "subject": "A winding riverfront promenade glows with floating candle cups as families watch the first new-year lights across the water.",
+        "theme": "new_year",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": true,
+        "note": "Curving reflections and small points of candlelight create a rich pattern across the water.",
+        "composition_profile": "environmental",
+        "viewpoint": "from a low bank looking along the curving river",
+        "motifs": [
+          "floating candle cups",
+          "curving riverbank",
+          "distant windows"
+        ]
+      },
+      {
+        "subject": "An artisan shapes a towering translucent ice lantern in a crowded workshop, surrounded by chips and carved panels.",
+        "theme": "new_year",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "Intricate ice patterns and scattered tools offer a strong mix of fine detail and bold form.",
+        "composition_profile": "close_up",
+        "viewpoint": "near eye-level beside the ice lantern",
+        "motifs": [
+          "carved ice",
+          "shavings",
+          "chisels",
+          "hidden cat"
+        ]
+      },
+      {
+        "subject": "A neighborhood square circles around a broad communal brazier while residents share steaming bowls at the turn of the year.",
+        "theme": "new_year",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "The brazier anchors the square while paving, faces, bowls, and facades supply many distinct details.",
+        "composition_profile": "panoramic",
+        "viewpoint": "raised view across the square and surrounding facades",
+        "motifs": [
+          "communal brazier",
+          "steam trails",
+          "stone paving",
+          "hidden cat"
+        ]
+      },
+      {
+        "subject": "A mountain observatory opens its dome to the first clear dawn of the new year, with a small crew gathered on the snow-packed platform.",
+        "theme": "new_year",
+        "wow": 9,
+        "puzzle": 8,
+        "score": 8.5,
+        "chosen": true,
+        "note": "The dome's geometry frames a dramatic change in light across the landscape and equipment.",
+        "composition_profile": "architectural",
+        "viewpoint": "low view from the platform toward the open dome",
+        "motifs": [
+          "open observatory dome",
+          "telescope",
+          "snow ridges"
+        ]
+      },
+      {
+        "subject": "A coastal village welcomes the new year at dawn as residents carry bright woven sails down to a sheltered stone beach.",
+        "theme": "new_year",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "The descending path links detailed village textures to a richly patterned shoreline.",
+        "composition_profile": "diagonal",
+        "viewpoint": "descending view from the village lane toward the beach",
+        "motifs": [
+          "woven sails",
+          "stone steps",
+          "tide pools",
+          "hidden cat"
+        ]
+      },
+      {
+        "subject": "New-year fireworks bloom above a broad river gorge while dark cliffs and a distant settlement hold the lower half of the view.",
+        "theme": "new_year",
+        "wow": 9,
+        "puzzle": 8,
+        "score": 8.5,
+        "chosen": true,
+        "note": "Layered cliffs and contrasting bursts of light balance open dark space with intricate detail.",
+        "composition_profile": "panoramic",
+        "viewpoint": "from a high overlook across the gorge",
+        "motifs": [
+          "firework blooms",
+          "river gorge",
+          "distant settlement"
+        ]
+      },
+      {
+        "subject": "A lone ice fisherman tends a tiny shelter on a vast frozen salt basin, its wind-scoured surface etched with dark fissures.",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Broad bands of ice and intricate cracks create satisfying shifts between large and small pieces.",
+        "composition_profile": "panoramic",
+        "viewpoint": "high, distant overlook across the basin",
+        "motifs": [
+          "ice fissures",
+          "fishing shelter",
+          "distant ridges"
+        ]
+      },
+      {
+        "subject": "Frost has silvered the glass panes and dense winter plants of a sprawling botanical conservatory.",
+        "theme": "winter",
+        "wow": 7,
+        "puzzle": 9,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Repeating panes, layered foliage, and delicate frost patterns offer rich piece-to-piece detail.",
+        "composition_profile": "architectural",
+        "viewpoint": "eye-level view down the central greenhouse aisle",
+        "motifs": [
+          "frosted panes",
+          "fern fronds",
+          "iron framework",
+          "hidden cat"
+        ]
+      },
+      {
+        "subject": "A directly overhead view finds three ice-fishing shelters and their scattered gear arranged across a dark frozen lake.",
+        "theme": "winter",
+        "wow": 7,
+        "puzzle": 9,
+        "score": 8.0,
+        "chosen": false,
+        "note": "The graphic contrast between circular holes, tracks, and open ice makes an engaging assembly.",
+        "composition_profile": "top_down",
+        "viewpoint": "straight down from high above the lake",
+        "motifs": [
+          "round fishing holes",
+          "shelters",
+          "footprints"
+        ]
+      },
+      {
+        "subject": "A bundled sculptor carves a towering abstract snow figure in a quiet city square after fresh snowfall.",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "The sculptor, tools, and evolving form provide a clear focal point surrounded by fine snow detail.",
+        "composition_profile": "character_scene",
+        "viewpoint": "slightly low view across the sculptor's work",
+        "motifs": [
+          "snow sculpture",
+          "carving tools",
+          "boot prints",
+          "hidden cat"
+        ]
+      },
+      {
+        "subject": "A winter sea presses against a black-rock headland where seabirds balance on ledges above foaming water.",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Strong diagonal rock forms and intricate surf keep the composition energetic and varied.",
+        "composition_profile": "diagonal",
+        "viewpoint": "oblique view along the sloping coastline",
+        "motifs": [
+          "rock ledges",
+          "seabirds",
+          "breaking waves"
+        ]
+      },
+      {
+        "subject": "A solitary mountain refuge stands on a wind-carved ridge above a wide basin of untouched snow.",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Large quiet snowfields are balanced by the precise textures of the ridge and refuge.",
+        "composition_profile": "panoramic",
+        "viewpoint": "distant view from across the basin",
+        "motifs": [
+          "ridge lines",
+          "refuge",
+          "wind-carved snow"
+        ]
+      },
+      {
+        "subject": "A potter works beside a small wood stove in a winter studio, with glazed bowls cooling on frost-edged shelves.",
+        "theme": "winter",
+        "wow": 7,
+        "puzzle": 9,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Tools, pottery, shelves, and contrasting light make the compact interior rewarding to assemble.",
+        "composition_profile": "character_scene",
+        "viewpoint": "three-quarter view across the workbench",
+        "motifs": [
+          "turning wheel",
+          "glazed bowls",
+          "wood stove",
+          "hidden cat"
+        ]
+      },
+      {
+        "subject": "A riverfront neighborhood gathers around a tall evergreen sculpture of woven branches as the new year begins.",
+        "theme": "new_year",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "The central form anchors a broad city scene filled with repeating windows and textured reflections.",
+        "composition_profile": "symmetrical",
+        "viewpoint": "centered view from across the river",
+        "motifs": [
+          "woven evergreen sculpture",
+          "river reflections",
+          "row houses"
+        ]
+      },
+      {
+        "subject": "A festive midnight supper is arranged on a long table with citrus, dark bread, brass dishes, and folded linen napkins.",
+        "theme": "new_year",
+        "wow": 7,
+        "puzzle": 9,
+        "score": 8.0,
+        "chosen": false,
+        "note": "The overhead layout turns varied foods, vessels, and cloth patterns into a lively object puzzle.",
+        "composition_profile": "top_down",
+        "viewpoint": "directly overhead across the full table",
+        "motifs": [
+          "citrus slices",
+          "brass dishes",
+          "folded linen",
+          "hidden cat"
+        ]
+      },
+      {
+        "subject": "Friends gather around a high desert fire bowl beneath a broad, dark winter sky on the first night of the year.",
+        "theme": "new_year",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "The circular gathering creates a strong focal arrangement surrounded by richly textured desert ground.",
+        "composition_profile": "character_scene",
+        "viewpoint": "slightly elevated view around the circle",
+        "motifs": [
+          "fire bowl",
+          "woven blankets",
+          "desert stones"
+        ]
+      },
+      {
+        "subject": "A family of lantern makers tests a row of sculptural paper lanterns in a quiet riverside courtyard before the new-year gathering.",
+        "theme": "new_year",
+        "wow": 7,
+        "puzzle": 9,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Layered lantern shapes and their translucent surfaces make a luminous, highly textured scene.",
+        "composition_profile": "character_scene",
+        "viewpoint": "eye-level view through the lantern display",
+        "motifs": [
+          "paper lanterns",
+          "wooden frames",
+          "river stones",
+          "hidden cat"
+        ]
+      },
+      {
+        "subject": "A new-year craft table is covered with carved wooden charms, braided cords, folded paper shapes, and bowls of colored thread.",
+        "theme": "new_year",
+        "wow": 7,
+        "puzzle": 9,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Small handmade objects create a dense arrangement of varied shapes, fibers, and wood grain.",
+        "composition_profile": "top_down",
+        "viewpoint": "straight overhead across the crowded work surface",
+        "motifs": [
+          "wooden charms",
+          "braided cords",
+          "colored thread",
+          "hidden cat"
+        ]
+      },
+      {
+        "subject": "A narrow footbridge crosses a snowbound ravine beneath tall evergreens whose trunks are striped with old ice.",
+        "theme": "winter",
+        "wow": 7,
+        "puzzle": 8,
+        "score": 7.5,
+        "chosen": false,
+        "note": "The vertical trunks and crossing bridge break up the snowy terrain into satisfying sections.",
+        "composition_profile": "environmental",
+        "viewpoint": "from the ravine floor looking up toward the bridge",
+        "motifs": [
+          "footbridge",
+          "ice-striped trunks",
+          "ravine walls"
+        ]
+      },
+      {
+        "subject": "A rooftop table is set with small celebratory sweets, dried fruit, and ceramic cups beneath a canopy of winter-bare branches.",
+        "theme": "new_year",
+        "wow": 7,
+        "puzzle": 8,
+        "score": 7.5,
+        "chosen": false,
+        "note": "Distinct food shapes, ceramics, and branch shadows make the intimate arrangement pleasingly intricate.",
+        "composition_profile": "object_collection",
+        "viewpoint": "angled overhead view across the tabletop",
+        "motifs": [
+          "ceramic cups",
+          "sweets",
+          "bare branches",
+          "hidden cat"
+        ]
+      },
+      {
+        "subject": "A frost-encrusted window ledge holds a pair of skates, a wool scarf, and a small bowl of sugared plums.",
+        "theme": "winter",
+        "wow": 6,
+        "puzzle": 8,
+        "score": 7.0,
+        "chosen": false,
+        "note": "Distinct materials and fine frost details reward close inspection without crowding the scene.",
+        "composition_profile": "close_up",
+        "viewpoint": "intimate view from just above the ledge",
+        "motifs": [
+          "frost crystals",
+          "ice skates",
+          "wool weave",
+          "hidden cat paw"
+        ]
+      },
+      {
+        "subject": "A pair of hand-knit mittens, a carved wooden sled, and a tin cup of tea rest on a weathered bench dusted with snow.",
+        "theme": "winter",
+        "wow": 6,
+        "puzzle": 8,
+        "score": 7.0,
+        "chosen": false,
+        "note": "The varied shapes and tactile surfaces make a cozy, detail-rich arrangement.",
+        "composition_profile": "object_collection",
+        "viewpoint": "close overhead view of the bench",
+        "motifs": [
+          "knit patterns",
+          "wood grain",
+          "tea steam",
+          "snow dust"
+        ]
+      }
+    ]
+  },
+  "per_image": [
+    {
+      "id": "winter_frozen_waterfall_01",
+      "quality": "high",
+      "score": 8,
+      "assemble_interest": 8,
+      "reasons": [
+        "Layered ice, basalt columns, snow-covered rocks, foliage, and architecture provide detail throughout.",
+        "The waterfall and narrow stream make a clear focal path through the gorge.",
+        "Bright autumn leaves contrast with the snowy winter scene, creating a slight seasonal mismatch."
+      ],
+      "cost_usd": 0.0412,
+      "warmth": 0.06,
+      "requested_style": "ukiyo_poster",
+      "composition_profile": "environmental",
+      "viewpoint": "from the gorge floor looking toward the falls",
+      "lighting": "soft side light along translucent ice",
+      "weather": "cold and windless beneath an overcast sky",
+      "style": "ukiyo_poster",
+      "palette": "cold_blue",
+      "season": "winter",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 334.1,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.292,
+        "dominant_tone": 0.63,
+        "dark_fraction": 0.003
+      }
+    },
+    {
+      "id": "new_year_sweeping_papier_01",
+      "quality": "high",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Dense, varied detail across the frame makes the parade and dragon engaging to assemble.",
+        "The starry sky is relatively open but has enough stars and constellation detail to remain distinguishable.",
+        "A festive dragon procession fills a crowded nighttime avenue, closely matching the requested subject.",
+        "No readable text, logos, recognizable characters, or identifiable real vehicles are visible."
+      ],
+      "cost_usd": 0.0412,
+      "warmth": 0.24,
+      "requested_style": "epic_fantasy_paint",
+      "composition_profile": "diagonal",
+      "viewpoint": "street-level view along the dragon's winding path",
+      "lighting": "warm lantern light against the dark street",
+      "weather": "crisp night with clear air",
+      "style": "epic_fantasy_paint",
+      "palette": "warm",
+      "season": "none",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 277.9,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.375,
+        "dominant_tone": 0.619,
+        "dark_fraction": 0.031
+      }
+    },
+    {
+      "id": "winter_perfectly_ordered_01",
+      "quality": "high",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Intricate palace, ice sculptures, patterned paving, and pool reflections provide detail across the frame.",
+        "Strong colors and architectural symmetry make the scene engaging, though repeated motifs may add some difficulty.",
+        "The upper-center sky is comparatively uniform but still has halftone texture and clouds."
+      ],
+      "cost_usd": 0.0412,
+      "warmth": -0.096,
+      "requested_style": "popart_comic",
+      "composition_profile": "symmetrical",
+      "viewpoint": "centered view from the courtyard entrance",
+      "lighting": "flat pearl daylight with cool reflected light",
+      "weather": "dry frost under a high gray sky",
+      "style": "popart_comic",
+      "palette": "cold_blue",
+      "season": "winter",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 803.5,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.042,
+        "dominant_tone": 0.336,
+        "dark_fraction": 0.025
+      }
+    },
+    {
+      "id": "new_year_stone_bell_01",
+      "quality": "high",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Rich wood grain, stonework, bell patina, rope, and snow provide distinct detail across the frame.",
+        "The large bell and timber structure create strong shapes that should be rewarding to assemble.",
+        "The winter village and sunset sky clearly support the new-year bell-tower theme."
+      ],
+      "cost_usd": 0.0412,
+      "warmth": 0.182,
+      "requested_style": "layered_vector",
+      "composition_profile": "architectural",
+      "viewpoint": "low angle from inside the tower looking upward",
+      "lighting": "side light through narrow arches",
+      "weather": "cold clear air beyond the tower openings",
+      "style": "epic_fantasy_paint",
+      "palette": "warm",
+      "season": "winter",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 211.4,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.375,
+        "dominant_tone": 0.495,
+        "dark_fraction": 0.111
+      }
+    },
+    {
+      "id": "new_year_mountain_observat_01",
+      "quality": "high",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Intricate observatory architecture, patterned details, crew, snowy steps, and stone paving provide strong piece-to-piece variation.",
+        "The open dome, telescope, mountain backdrop, and bundled crew closely match the requested scene.",
+        "The upper sky is comparatively open, but its cloud texture and dawn colors provide some visual variation."
+      ],
+      "cost_usd": 0.0412,
+      "warmth": -0.127,
+      "requested_style": "folk",
+      "composition_profile": "architectural",
+      "viewpoint": "low view from the platform toward the open dome",
+      "lighting": "first pale sunrise light",
+      "weather": "clear and bitterly cold",
+      "style": "detailed_cartoon",
+      "palette": "cold_blue",
+      "season": "winter",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 402.8,
+        "flat_fraction": 0.021,
+        "color_zones": 8,
+        "twin_fraction": 0.25,
+        "dominant_tone": 0.329,
+        "dark_fraction": 0.007
+      }
+    }
+  ],
+  "rejected_items": [
+    {
+      "id": "new_year_winding_riverfron_01",
+      "puzzle": {
+        "sharpness": 277.3,
+        "flat_fraction": 0.0,
+        "flat_cells": 0,
+        "cells": 48,
+        "color_zones": 8,
+        "min_cell_detail": 114.9,
+        "twin_fraction": 0.604,
+        "dominant_tone": 0.542,
+        "dark_fraction": 0.025,
+        "ok": true,
+        "reasons": [],
+        "warnings": []
+      },
+      "thumb": "pool/rejected/previews/new_year_winding_riverfron_01.webp",
+      "requested_style": "vintage_book",
+      "profile": "environmental",
+      "viewpoint": "from a low bank looking along the curving river",
+      "qc": {
+        "score": 9,
+        "assemble_interest": 9,
+        "indistinct_zones": [],
+        "reasons": [
+          "Rich, varied detail spans the whole frame: people, architecture, foliage, fireworks, and candlelit water.",
+          "The water has enough ripples and reflections to remain engaging despite occupying a large area.",
+          "Families watching fireworks and floating candle cups closely match the requested scene.",
+          "Golden foliage and warm clothing suggest autumn rather than the expected winter new-year setting."
+        ],
+        "flaws": {
+          "anatomy": false,
+          "text": false,
+          "ip": false,
+          "gore": false,
+          "collage": false,
+          "flat_zones": false
+        },
+        "style_match": 8,
+        "theme_match": 9,
+        "title_ru": "Свечи на реке",
+        "title_en": "Candles on the River",
+        "tags": [
+          "fireworks",
+          "river",
+          "candles",
+          "families",
+          "festival",
+          "night",
+          "autumn"
+        ],
+        "style": "vintage_book",
+        "palette": "warm",
+        "time_of_day": "night",
+        "season": "autumn",
+        "season_expected": "winter",
+        "season_mismatch": true,
+        "qc_in": 2473,
+        "qc_out": 821
+      }
+    },
+    {
+      "id": "new_year_year_fireworks_01",
+      "puzzle": {
+        "sharpness": 401.6,
+        "flat_fraction": 0.0,
+        "flat_cells": 0,
+        "cells": 48,
+        "color_zones": 8,
+        "min_cell_detail": 130.4,
+        "twin_fraction": 0.771,
+        "dominant_tone": 0.208,
+        "dark_fraction": 0.132,
+        "ok": true,
+        "reasons": [],
+        "warnings": []
+      },
+      "thumb": "pool/rejected/previews/new_year_year_fireworks_01.webp",
+      "requested_style": "cinematic_photo",
+      "profile": "panoramic",
+      "viewpoint": "from a high overlook across the gorge",
+      "qc": {
+        "score": 9,
+        "assemble_interest": 9,
+        "indistinct_zones": [],
+        "reasons": [
+          "Fireworks, mountain ridges, settlement lights, textured cliffs, foliage, and river reflections provide detail throughout.",
+          "The river and patches of night sky are darker, but reflections and fireworks keep them visually varied.",
+          "The gorge and fireworks fit the requested subject, though the foliage depicts autumn rather than winter."
+        ],
+        "flaws": {
+          "anatomy": false,
+          "text": false,
+          "ip": false,
+          "gore": false,
+          "collage": false,
+          "flat_zones": false
+        },
+        "style_match": 8,
+        "theme_match": 8,
+        "title_ru": "Фейерверк над ущельем",
+        "title_en": "Gorge Fireworks",
+        "tags": [
+          "fireworks",
+          "river",
+          "gorge",
+          "mountains",
+          "village",
+          "night",
+          "autumn"
+        ],
+        "style": "cinematic_photo",
+        "palette": "night",
+        "time_of_day": "night",
+        "season": "autumn",
+        "season_expected": "winter",
+        "season_mismatch": true,
+        "qc_in": 2474,
+        "qc_out": 780
+      }
+    }
+  ],
+  "reserved_items": [
+    {
+      "id": "new_year_cutaway_view_01",
+      "style": "synthwave_retro",
+      "palette": "night",
+      "warmth": 0.088,
+      "category": "seasonal",
+      "score": 9,
+      "thumb": "pool/reserve/previews/new_year_cutaway_view_01.webp",
+      "puzzle": {
+        "sharpness": 333.5,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.104,
+        "dominant_tone": 0.244
+      }
+    }
+  ]
+}
