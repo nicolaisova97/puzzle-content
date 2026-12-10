@@ -28,8 +28,11 @@ def test_vehicle_directive_only_for_vehicle_subjects():
     assert "original fictional industrial design" not in pos_forest
 
 
-def _idea(subject, profile, *, score=8, weather="clear", motifs=None):
-    return Idea(subject=subject, theme="winter", category="seasonal",
+def _idea(subject, profile, *, score=8, weather="clear", motifs=None,
+          category="nature"):
+    # Default category is year-round so these profile/vehicle/snow tests are not
+    # also constrained by the ~1/3-seasonal batch-mix cap (tested separately).
+    return Idea(subject=subject, theme="nature", category=category,
                 viewpoint="wide", wow=score, puzzle=score, note="",
                 composition_profile=profile, lighting="daylight",
                 weather=weather, motifs=motifs or [])

@@ -10,8 +10,8 @@ from pipeline.creative_director import Idea, select_diverse
 
 
 def _idea(subject, *, world="nature", family="earthy", colors=None,
-          profile="panoramic", score=8, weather="clear"):
-    return Idea(subject=subject, theme="winter", category="seasonal",
+          profile="panoramic", score=8, weather="clear", category="nature"):
+    return Idea(subject=subject, theme="nature", category=category,
                 viewpoint="wide", wow=score, puzzle=score, note="",
                 composition_profile=profile, lighting="daylight", weather=weather,
                 dominant_colors=colors or ["grey", "white"],
@@ -76,6 +76,62 @@ def test_blue_amber_and_red_caps():
     assert len(chosen) == 8
     assert sum(i.is_blue_amber for i in chosen) <= 2
     assert sum(i.has_red_accent for i in chosen) < 8   # not in every picture
+
+
+def test_seasonal_mix_about_one_third():
+    # 8 seasonal + 12 year-round ideas; batch of 12 should keep seasonal ~1/3.
+    ideas = [_idea(f"snowy seasonal {i}", category="seasonal",
+                   profile=prompts.COMPOSITION_KEYS[i % 10], score=10)
+             for i in range(8)]
+    ideas += [_idea(f"year-round world {i}", category="nature", world="nature",
+                    profile=prompts.COMPOSITION_KEYS[i % 10], score=9)
+              for i in range(12)]
+    ideas.sort(key=lambda x: x.score, reverse=True)
+    select_diverse(ideas, 12, winter=True)
+    chosen = [i for i in ideas if i.chosen]
+    assert len(chosen) == 12
+    seasonal = sum(1 for i in chosen if i.is_seasonal)
+    assert seasonal <= 5          # ~1/3 of 12 (round(12/3)=4, small slack)
+
+
+def test_overused_motifs_capped_to_one():
+    ideas = [_idea(f"a frosty scene with red berries {i}", category="nature",
+                   profile=prompts.COMPOSITION_KEYS[i % 10], score=10)
+             for i in range(6)]
+    ideas += [_idea(f"a hidden cat by the hearth {i}", category="cozy",
+                    profile=prompts.COMPOSITION_KEYS[i % 10], score=9)
+              for i in range(6)]
+    ideas += [_idea(f"a plain workshop {i}", category="cozy", world="objects",
+                    profile=prompts.COMPOSITION_KEYS[i % 10], score=4)
+              for i in range(8)]
+    ideas.sort(key=lambda x: x.score, reverse=True)
+    select_diverse(ideas, 8, winter=False)
+    chosen = [i for i in ideas if i.chosen]
+    assert len(chosen) == 8
+    assert sum(1 for i in chosen if "berries" in i.overused_keys) <= 1
+    assert sum(1 for i in chosen if "cat" in i.overused_keys) <= 1
+
+
+# --- item 3: new themes + S9 style -------------------------------------------
+def test_year_round_pools_in_active_themes():
+    import datetime as dt
+    cal = prompts.load_calendar()
+    keys = [k for k, _, _ in prompts.active_themes(cal, dt.date(2026, 12, 10), None)]
+    for pool in ("japan", "cars", "wild_nature", "wildlife", "cyberpunk"):
+        assert pool in keys, (pool, keys)
+    # forced resolution of a pool key works too
+    forced = prompts.active_themes(cal, dt.date(2026, 7, 1), ["cyberpunk"])
+    assert forced and forced[0][0] == "cyberpunk"
+    assert forced[0][1]["category"] == "cities"   # maps to an existing key
+
+
+def test_cyberpunk_style_registered():
+    styles = prompts.styles_by_key(prompts.load_styles())
+    assert "cyberpunk_neon" in styles
+    s = styles["cyberpunk_neon"]
+    assert s.get("weight") == 2 and s.get("own_palette") is True
+    assert s.get("pilot_subject")
+    assert "cyberpunk_neon" in quality_check.VALID_STYLE
 
 
 # --- item 4: judge max_pieces ------------------------------------------------

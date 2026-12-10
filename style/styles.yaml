@@ -151,6 +151,25 @@ styles:
       grain texture, strong overlapping layers of depth; the subject may be a
       landscape, city, seascape, architecture or object arrangement — overlapping
       mountains, a cliff animal and a sun disc are optional, not required
+  # S9 — cyberpunk neon (futuristic city; big share ×2).
+  - key: cyberpunk_neon
+    label_ru: "Киберпанк"
+    label_en: "Cyberpunk neon"
+    weight: 2
+    own_palette: true
+    pilot_theme: cities
+    pilot_subject: >-
+      a dense multi-level future city street in cold winter rain, glowing neon
+      and holographic symbol-only signs, bundled-up crowds, skybridges and
+      cables overhead, reflections on wet pavement
+    prompt: >-
+      detailed cyberpunk illustration of a futuristic city, dense multi-level
+      streets and skybridges, saturated neon accents against deep shadow,
+      holographic signs and symbols with NO readable text or letters, cables,
+      pipes, screens and signage packed across the frame, light rain and wet
+      reflective surfaces (never fog, haze or mist); keep the whole frame rich in
+      small distinguishable detail with strong local contrast; vary the viewpoint
+      and the dominant neon hue, do not default to a single pink-and-cyan wash
   # --- Retained older styles (rotating palette, ×1) ---------------------------
   - key: vintage_book
     label_ru: "Книжная"

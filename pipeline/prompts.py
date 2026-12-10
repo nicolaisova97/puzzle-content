@@ -283,6 +283,10 @@ def active_themes(cal: dict, when: dt.date, forced: list[str] | None):
             elif key in cal.get("holidays", {}):
                 h = cal["holidays"][key]
                 out.append((key, h, h.get("available")))
+            elif key in cal.get("pools", {}):
+                p = cal["pools"][key]
+                out.append((key, {"category": p["category"],
+                                  "subjects": p.get("subjects", [])}, None))
             elif key in cal.get("categories", {}):
                 # A permanent category: use its calendar subject seeds if it
                 # defines any (keeps a forced category on-season, e.g. winter /
@@ -300,6 +304,12 @@ def active_themes(cal: dict, when: dt.date, forced: list[str] | None):
     for key, h in cal.get("holidays", {}).items():
         if _in_window(when, h["window"]):
             out.append((key, h, h.get("available")))
+    # Year-round pools (recipe v3.1): always available to the director alongside
+    # the season, so a batch is ~1/3 seasonal + ~2/3 year-round (the proportion
+    # itself is enforced in creative_director.select_diverse).
+    for key, p in cal.get("pools", {}).items():
+        out.append((key, {"category": p["category"],
+                          "subjects": p.get("subjects", [])}, None))
     return out
 
 

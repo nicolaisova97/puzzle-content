@@ -117,4 +117,67 @@ holidays:
     subjects:
       - misty pumpkin patch at dusk, muted purple and grey
       - old lantern-lit cottage in a foggy wood, cool palette
+
+# ---- Year-round theme pools (recipe v3.1) -----------------------------------
+# The creative director draws on these ALL YEAR, alongside the current season, so
+# a batch is ~1/3 seasonal + ~2/3 year-round (enforced in select_diverse). Each
+# pool maps to an EXISTING app category key (`category`); the pool name itself is
+# the `theme` (goes into the entry's theme field + tags), never a new category
+# key. These themes are season-neutral, so the season judge does not gate them.
+pools:
+  japan:
+    category: cities
+    subjects:
+      - a stone temple complex with pagodas, lanterns and mossy steps among cedars
+      - a quiet old townhouse alley with wooden shopfronts and noren curtains
+      - a landscaped garden with a koi pond, arched bridge and raked gravel
+      - a steaming outdoor onsen bath among rocks and maples
+      - a covered market street of food stalls, baskets and paper lanterns
+  cars:
+    category: cities
+    subjects:
+      - a completely original fictional sports car on a mountain switchback road
+      - an invented classic roadster parked outside a neon diner at night
+      - a fictional off-road expedition truck of original design crossing a desert
+      - a made-up futuristic city car on a rain-slick multi-level street
+  wild_nature:
+    category: nature
+    subjects:
+      - a dense fern-and-moss gorge with a rope bridge and no people
+      - a volcanic black-sand coastline with basalt columns under a cold sky
+      - a towering redwood forest interior with shafts of light, no figures
+      - a layered canyon of red rock striations and dry riverbeds
+  wildlife:
+    category: animals
+    subjects:
+      - a troop of monkeys in a misty jungle canopy among vines and fruit
+      - a pod of whales and fish over a sunlit coral reef, full-frame, no sky
+      - a herd of deer and foxes in a frosted birch wood at dawn
+      - tropical birds and lizards crowding a rainforest waterfall ledge
+  cyberpunk:
+    category: cities
+    subjects:
+      - a rain-soaked multi-level future city street under holographic signs
+      - a neon night market crammed into a cyberpunk undercity with skybridges
+      - a towering arcology interior of walkways, screens, cables and drones
+      - a flooded neon canal district of stacked habitats and reflective water
+  cozy_den:
+    category: cozy
+    subjects:
+      - a cluttered inventor's workshop interior packed with tools and contraptions
+      - a crowded curiosity-shop interior of shelves, jars, instruments and clocks
+      - a tabletop still life of toys, games, models and small mechanical objects
+      - a snug reading nook stuffed with books, maps, lamps and oddments
+  far_seas:
+    category: sea
+    subjects:
+      - a bustling harbour of boats, nets, crates and gulls under a grey sky
+      - a cross-section of a coral reef teeming with fish, full-frame, no sky
+      - a rocky tide-pool coast crowded with shells, crabs and seaweed, overhead
+  realms:
+    category: fantasy
+    subjects:
+      - a floating archipelago of islands linked by waterfalls and rope bridges
+      - a giant tree-city of carved dwellings, ladders and lantern-lit walkways
+      - a vast underground crystal cavern of bridges, mushrooms and glowing pools
       - full moon over a bare autumn forest, deep blue night

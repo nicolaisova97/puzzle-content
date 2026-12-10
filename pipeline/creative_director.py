@@ -118,6 +118,25 @@ class Idea:
         return bool((self._colors | {slugify(str(m)) for m in self.motifs})
                     & _RED_WORDS)
 
+    @property
+    def is_seasonal(self) -> bool:
+        return self.category == "seasonal"
+
+    @property
+    def overused_keys(self) -> set:
+        """Overused winter-cliché / easter-egg motifs that must appear at most
+        once per batch (recipe v3.1): red berries, camellia, the hidden cat."""
+        text = (self.subject + " " + " ".join(str(m) for m in self.motifs)).lower()
+        words = set(text.replace(",", " ").replace(".", " ").split())
+        keys = set()
+        if "berr" in text:
+            keys.add("berries")
+        if "camellia" in text:
+            keys.add("camellia")
+        if {"cat", "cats", "kitten", "kitty"} & words:
+            keys.add("cat")
+        return keys
+
 
 _SYSTEM = (
     "You are the creative director for a jigsaw-PUZZLE app. The look is striking, "
@@ -169,17 +188,27 @@ _SYSTEM = (
     "VEHICLES must be ENTIRELY ORIGINAL fictional designs: never write a real "
     "class or era cue such as 'Japanese sports coupe', '1990s', 'retro supercar', "
     "'muscle car' or any make/model — describe an invented silhouette instead, and "
-    "use at most ONE vehicle per ten pictures. Public-domain MYTHOLOGY is allowed "
+    "use at most about TWO vehicles per twelve pictures. Public-domain MYTHOLOGY is allowed "
     "(Anubis, dragons, kitsune, vikings, samurai, phoenixes). No blood, gore or "
     "horror (dark and dramatic is fine, scary is not).\n"
     "Composition ideas to draw on as TECHNIQUES (do not copy literally): a house "
     "in an isometric cut-away; a workshop seen from directly overhead; a coral "
     "reef filling the whole frame with no sky; a crowded medieval market.\n"
-    "Favour varied subject worlds mapped to the given theme keys (do NOT invent "
-    "categories): Japan; myths & legends; funny animals; cities and markets; "
-    "nature and seascapes; cosy interiors; imaginative landscapes. NEVER splice "
-    "incompatible things (e.g. a village AND an underwater scene). Give each idea a "
-    "small easter egg where it fits (a hidden cat)."
+    "THEME POOLS to draw on (each maps to an existing app category — do NOT invent "
+    "categories; put the pool name in the idea's theme): Japan (temples, gardens, "
+    "alleys, onsen, markets — year-round); vehicles (ONLY original fictional "
+    "designs, the IP rules above still apply); nature without people; animals in "
+    "their natural habitat; cyberpunk cities; plus the older worlds (cosy "
+    "interiors, cities and markets, seascapes, imaginative/fantasy landscapes).\n"
+    "BATCH MIX: only about ONE THIRD of the batch should be the current SEASON "
+    "(now winter); the other two thirds are YEAR-ROUND themes. OBJECT, INTERIOR "
+    "and MECHANISM scenes are season-neutral — give them a year-round theme (cosy, "
+    "cities, fantasy, …), NEVER a winter/seasonal theme, so the season judge does "
+    "not gate them.\n"
+    "NEVER splice incompatible things (e.g. a village AND an underwater scene). "
+    "You MAY hide a single cat easter egg in AT MOST ONE idea of the batch — not "
+    "in every picture; likewise do NOT fall back on red berries or camellia "
+    "flowers as default decoration (at most once across the whole batch)."
 )
 
 
@@ -219,13 +248,15 @@ def select_diverse(ideas: list[Idea], n_needed: int, *, winter: bool) -> None:
     half of a winter batch, vehicles at most ~1 per 10, repeated motifs capped.
     Recipe v3.1 adds WORLD and PALETTE balance: architecture at most ~3/8 of the
     batch, water/reflections at most ~2/8, a "blue + amber light" contrast at
-    most 2, a red accent not in every picture, and no single palette family
-    dominating. `ideas` must be sorted best-first. Constraints relax in tiers so
+    most 2, a red accent not in every picture, no single palette family
+    dominating, ~1/3 of the batch seasonal (the rest year-round), vehicles at
+    most ~2/12, and the red-berries / camellia / hidden-cat clichés at most once.
+    `ideas` must be sorted best-first. Constraints relax in tiers so
     we always reach n_needed when enough ideas exist; the hard App-Store-ish
     limits (vehicles, winter snow) hold until the very last tier."""
     n = n_needed
     profile_cap = 2
-    car_cap = max(1, round(n / 10))
+    car_cap = max(1, round(n * 2 / 12))        # ≤ ~2 vehicles per 12 (v3.1)
     snow_cap = n // 2 if winter else n
     motif_cap = 2
     arch_cap = max(1, round(n * 3 / 8))        # architecture ≤ ~3 of 8
@@ -233,19 +264,24 @@ def select_diverse(ideas: list[Idea], n_needed: int, *, winter: bool) -> None:
     blue_amber_cap = max(2, round(n * 2 / 8))  # blue+amber contrast ≤ 2 of 8
     red_cap = max(1, round(n * 0.6))           # red accent not in every picture
     family_cap = max(2, round(n * 3 / 8))      # one palette family ≤ ~3 of 8
+    seasonal_cap = max(1, round(n / 3))        # ~1/3 seasonal, ~2/3 year-round
+    overused_cap = 1                           # red berries / camellia / cat ≤1
 
     prof_n: dict[str, int] = {}
     motif_n: dict[str, int] = {}
     fam_n: dict[str, int] = {}
-    cars = snow = arch = water = blue_amber = red = chosen = 0
+    over_n: dict[str, int] = {}
+    cars = snow = arch = water = blue_amber = red = seasonal = chosen = 0
 
     def take(it: Idea) -> None:
-        nonlocal cars, snow, arch, water, blue_amber, red, chosen
+        nonlocal cars, snow, arch, water, blue_amber, red, seasonal, chosen
         it.chosen = True
         chosen += 1
         prof_n[it.composition_profile] = prof_n.get(it.composition_profile, 0) + 1
         for m in it.motifs:
             motif_n[slugify(str(m))] = motif_n.get(slugify(str(m)), 0) + 1
+        for ok in it.overused_keys:
+            over_n[ok] = over_n.get(ok, 0) + 1
         if it.palette_family:
             fam = slugify(it.palette_family)
             fam_n[fam] = fam_n.get(fam, 0) + 1
@@ -255,6 +291,7 @@ def select_diverse(ideas: list[Idea], n_needed: int, *, winter: bool) -> None:
         water += 1 if it.is_water else 0
         blue_amber += 1 if it.is_blue_amber else 0
         red += 1 if it.has_red_accent else 0
+        seasonal += 1 if it.is_seasonal else 0
 
     # `active` names the constraints enforced in a tier; later tiers drop the
     # softer ones so a shortfall still fills. Vehicles+snow stay until tier 4.
@@ -272,6 +309,11 @@ def select_diverse(ideas: list[Idea], n_needed: int, *, winter: bool) -> None:
             return True
         if "red" in active and it.has_red_accent and red >= red_cap:
             return True
+        if "seasonal" in active and it.is_seasonal and seasonal >= seasonal_cap:
+            return True
+        if "overused" in active and \
+                any(over_n.get(k, 0) >= overused_cap for k in it.overused_keys):
+            return True
         if "arch" in active and it.is_architecture and arch >= arch_cap:
             return True
         if "water" in active and it.is_water and water >= water_cap:
@@ -283,10 +325,10 @@ def select_diverse(ideas: list[Idea], n_needed: int, *, winter: bool) -> None:
         return False
 
     tiers = [
-        {"profile", "motif", "family", "blue_amber", "red", "arch", "water",
-         "car", "snow"},
-        {"arch", "water", "car", "snow"},   # keep the firm world + hard limits
-        {"car", "snow"},                    # keep only hard App-Store-ish limits
+        {"profile", "motif", "family", "blue_amber", "red", "seasonal",
+         "overused", "arch", "water", "car", "snow"},
+        {"seasonal", "overused", "arch", "water", "car", "snow"},  # firm limits
+        {"overused", "car", "snow"},        # keep hard + no-repeat-cliché
         set(),                              # last resort: fill the batch
     ]
     for active in tiers:
@@ -317,7 +359,9 @@ def _ask_model(themes, n_ideas, existing_titles, cat_of) -> list[Idea]:
         "profile for everything. Vary the WORLDS, palette families, motifs and "
         "colour combinations across the set (at most ~3 architecture and ~2 "
         "water/reflection scenes per eight; a red accent not in every idea; a "
-        "blue+amber contrast at most twice). Return STRICT JSON: {\"ideas\":[{"
+        "blue+amber contrast at most twice; only ~1/3 of the set seasonal/winter, "
+        "the rest year-round themes; object/interior/mechanism scenes use a "
+        "year-round theme, never winter). Return STRICT JSON: {\"ideas\":[{"
         "\"subject\": one concrete scene in a short sentence, "
         "\"theme\": one of the theme keys above, "
         f"\"composition_profile\": one of ({profiles}), "
@@ -371,16 +415,17 @@ def _stub(themes, n_ideas, seed) -> list[Idea]:
                  ["sand", "terracotta", "ochre"], ["turquoise", "coral", "cream"],
                  ["red", "black", "gold"], ["violet", "yellow", "navy"],
                  ["blue", "amber", "charcoal"]]
-    # Pool = every (theme, subject) × viewpoint, so there are plenty of DISTINCT
-    # base ideas even when a theme has few calendar subjects (otherwise, with all
-    # attributes keyed to i mod N, combinations would repeat and dedup would
-    # collapse the set — leaving select_diverse too little to fill a batch).
-    pool = [(k, s, v) for k, t, _ in themes
-            for s in t.get("subjects", []) for v in views]
+    # Distinct (theme, subject) list, iterated SUBJECT-FIRST so each step lands on
+    # a different subject (viewpoint only rotates). If the pool were subject-major
+    # — all viewpoints of one subject consecutive — a run of n_ideas indices would
+    # cover only n_ideas/len(views) subjects, and the dedup (first 40 chars, which
+    # drops the trailing viewpoint) would collapse them, starving select_diverse.
+    subs = [(k, s) for k, t, _ in themes for s in t.get("subjects", [])]
     out = []
     i = 0
-    while len(out) < n_ideas and pool:
-        k, s, v = pool[(i + seed) % len(pool)]
+    while len(out) < n_ideas and subs:
+        k, s = subs[(i * 7 + seed) % len(subs)]
+        v = views[(i + seed) % len(views)]
         h = int(hashlib.sha256(f"{s}{v}{i}{seed}".encode()).hexdigest(), 16)
         out.append(Idea(
             subject=f"{s} ({v})",

@@ -101,6 +101,7 @@ street, etc.) and invite the model to vary subject, palette and composition.
 | `synthwave_retro` | ×1 | palms/sunset/wet street optional |
 | `popart_comic` | ×1 | vary comic treatment & layout |
 | `layered_vector` | ×1 | allow city/architecture/sea/object subjects |
+| `cyberpunk_neon` | ×2 | **v3.1 S9** — future city, neon, holographic symbols (no text), multi-level streets, rain not fog |
 | `vintage_book`, `folk` | ×1 | retained; rotating palette |
 
 Retired (weight 0, kept only for QC back-classification): `painterly`,
@@ -109,10 +110,21 @@ Retired (weight 0, kept only for QC back-classification): `painterly`,
 ## Batch diversity (creative director)
 
 The director tags each idea with `composition_profile`, `viewpoint`, `lighting`,
-`weather`, `dominant_colors`, `motifs`, and the selection enforces: each profile
-≤ 2, snow ≤ half (winter), vehicles ≤ ~1/10, and repeated motifs capped — so a
-batch is a *varied collection*, not eight variations of one look. (No image
-embeddings yet.)
+`weather`, `dominant_colors`, `motifs`, `world`, `palette_family`, and the
+selection enforces: each profile ≤ 2, snow ≤ half (winter), repeated motifs
+capped — so a batch is a *varied collection*, not eight variations of one look.
+(No image embeddings yet.)
+
+**v3.1 batch balance.** The director draws on year-round **theme pools**
+(`themes/calendar.yaml` → `pools`: Japan, vehicles, nature-without-people,
+wildlife, cyberpunk, cosy interiors, seascapes, fantasy realms) alongside the
+current season, and the selection targets **~1/3 seasonal + ~2/3 year-round**.
+World caps: architecture ≤ ~3/8, water/reflections ≤ ~2/8. Palette caps: a
+blue+amber contrast ≤ 2, a red accent not in every picture, one palette family
+≤ ~3/8. Vehicles ≤ ~2/12 (original fictional designs only). The red-berries /
+camellia / hidden-cat clichés appear at most once per batch. Object, interior
+and mechanism scenes are routed to a **year-round** theme so the season judge
+does not gate them.
 
 ## Checks (unchanged — kept as a safety net)
 

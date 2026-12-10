@@ -97,7 +97,7 @@ def _instruction(spec) -> str:
         # Detect these FROM THE IMAGE as it actually looks (not from the request):
         "style (one of: cinematic_photo, anime_scenic, detailed_cartoon, "
         "ukiyo_poster, epic_fantasy_paint, synthwave_retro, popart_comic, "
-        "layered_vector, vintage_book, folk), "
+        "layered_vector, cyberpunk_neon, vintage_book, folk), "
         "palette (one of: cold_blue, green, pastel, night, snow_white, warm), "
         "time_of_day (one of: morning, day, evening, night, fog, snow), "
         + season_line +
@@ -109,7 +109,7 @@ VALID_STYLE = {
     # Recipe v2 styles:
     "cinematic_photo", "anime_scenic", "detailed_cartoon", "ukiyo_poster",
     "epic_fantasy_paint", "synthwave_retro", "popart_comic", "layered_vector",
-    "vintage_book", "folk",
+    "cyberpunk_neon", "vintage_book", "folk",
     # Legacy keys kept so older images still classify:
     "painterly", "watercolor", "photo", "stained_glass", "ukiyoe"}
 VALID_PALETTE = {"cold_blue", "green", "pastel", "night", "snow_white", "warm"}
