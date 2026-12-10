@@ -71,6 +71,14 @@ QC_MODEL = os.environ.get("QC_MODEL", "gpt-6-luna")
 QC_IN_PRICE = 0.10 / 1_000_000   # USD per input token
 QC_OUT_PRICE = 0.50 / 1_000_000  # USD per output token
 QC_THRESHOLD = float(os.environ.get("QC_THRESHOLD", "7"))  # 1..10, below = reject
+# Recipe v3.1++ SOFTER JUDGE: a calm-but-fine picture no longer rejects on score
+# alone — a low score lowers max_pieces instead. Only an image AT OR BELOW this
+# score is treated as obvious junk and hard-rejected.
+QC_REJECT_SCORE = float(os.environ.get("QC_REJECT_SCORE", "3"))  # <=, hard reject
+# Max-pieces tiers the puzzle can be sold at (48 small .. 500 expert). A "soft"
+# puzzle-ability problem (twin halves / flat / dominant tone) caps the piece
+# count at one of these rather than rejecting the picture.
+VALID_MAX_PIECES = (48, 96, 150, 280, 500)
 
 # ---- Puzzle-ability (cheap LOCAL pre-check, no API) -------------------------
 # Criterion #1: a picture must be INTERESTING TO ASSEMBLE. puzzle_check.py runs

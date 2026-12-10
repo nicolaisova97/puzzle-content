@@ -194,17 +194,22 @@ _SYSTEM = (
     "Composition ideas to draw on as TECHNIQUES (do not copy literally): a house "
     "in an isometric cut-away; a workshop seen from directly overhead; a coral "
     "reef filling the whole frame with no sky; a crowded medieval market.\n"
-    "THEME POOLS to draw on (each maps to an existing app category — do NOT invent "
-    "categories; put the pool name in the idea's theme): Japan (temples, gardens, "
-    "alleys, onsen, markets — year-round); vehicles (ONLY original fictional "
-    "designs, the IP rules above still apply); nature without people; animals in "
-    "their natural habitat; cyberpunk cities; plus the older worlds (cosy "
-    "interiors, cities and markets, seascapes, imaginative/fantasy landscapes).\n"
+    "THEME POOLS to draw on (put the POOL NAME in the idea's theme; it maps to an "
+    "app category automatically — do NOT output a category): japan (temples, "
+    "gardens, alleys, onsen, markets — year-round); cars (ONLY original fictional "
+    "designs, the IP rules above still apply); wild_nature (nature without people); "
+    "wildlife (animals in their natural habitat); cyberpunk (neon multi-level "
+    "future cities → the Future category); workshops (inventor's workshops, forges, "
+    "curiosity shops, brass machines, tabletops of mechanical objects); myths "
+    "(original mythology & legend scenes — jackal-headed gods, dragons, fox-spirits, "
+    "vikings, phoenixes); plus the older worlds (seascapes, imaginative/fantasy "
+    "landscapes, cities, cosy interiors).\n"
     "BATCH MIX: only about ONE THIRD of the batch should be the current SEASON "
-    "(now winter); the other two thirds are YEAR-ROUND themes. OBJECT, INTERIOR "
-    "and MECHANISM scenes are season-neutral — give them a year-round theme (cosy, "
-    "cities, fantasy, …), NEVER a winter/seasonal theme, so the season judge does "
-    "not gate them.\n"
+    "(now winter); the other two thirds are YEAR-ROUND themes, spread ACROSS the "
+    "pools so japan, cars, wildlife, wild_nature, cyberpunk and myths each appear. "
+    "OBJECT, INTERIOR and MECHANISM scenes are season-neutral — give them a "
+    "year-round theme (workshops, myths, fantasy, …), NEVER a winter/seasonal "
+    "theme, so the season judge does not gate them.\n"
     "NEVER splice incompatible things (e.g. a village AND an underwater scene). "
     "You MAY hide a single cat easter egg in AT MOST ONE idea of the batch — not "
     "in every picture; likewise do NOT fall back on red berries or camellia "
@@ -323,6 +328,23 @@ def select_diverse(ideas: list[Idea], n_needed: int, *, winter: bool) -> None:
         if "snow" in active and it.is_snow and snow >= snow_cap:
             return True
         return False
+
+    # THEME MINIMUMS (v3.1++): before the diversity fill, guarantee that EVERY
+    # theme present in the batch contributes at least one picture — so Japan,
+    # cars, cyberpunk/future, animals and nature are never crowded out by the
+    # world/palette caps. We take the best (ideas are best-first) idea of each
+    # theme, still honouring the hard limits (vehicles, winter snow, seasonal
+    # share). The tiered diversity fill below then completes the batch to n.
+    hard = {"car", "snow", "seasonal"}
+    covered: set[str] = set()
+    for it in ideas:
+        if chosen >= n:
+            return
+        t = getattr(it, "theme", "") or ""
+        if not t or t in covered or it.chosen or blocked(it, hard):
+            continue
+        take(it)
+        covered.add(t)
 
     tiers = [
         {"profile", "motif", "family", "blue_amber", "red", "seasonal",

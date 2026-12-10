@@ -226,6 +226,16 @@ def run(args) -> dict:
         else:
             subject_title[spec.pid] = (qc["title_ru"], qc["title_en"], qc["tags"])
 
+        # SOFTER JUDGE (v3.1++): final max_pieces is the LOWER of the judge's call
+        # and the tier the local puzzle metrics (twin/flat/dominant tone) support.
+        cap = pz.get("pieces_cap", 500)
+        jp = int(qc.get("max_pieces", 150))
+        if cap < jp:
+            qc = {**qc, "max_pieces": cap,
+                  "max_pieces_reason": (
+                      (qc.get("max_pieces_reason", "") +
+                       f" · capped to {cap} by puzzle metrics").strip(" ·"))}
+
         img = load_image(res.image_bytes)
         w = warmth(img)
         full_bytes, ext = encode_full(img)
@@ -301,7 +311,7 @@ def run(args) -> dict:
                        "puzzle": {k: e["_puzzle"].get(k) for k in
                                   ("sharpness", "flat_fraction", "color_zones",
                                    "twin_fraction", "twin_fraction_fine",
-                                   "dominant_tone", "dark_fraction")}}
+                                   "dominant_tone", "dark_fraction", "pieces_cap")}}
                       for e in accepted],
         "rejected_items": rejected,
         "reserved_items": [{"id": e["id"], "style": e.get("style"),

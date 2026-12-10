@@ -10,12 +10,22 @@ from pipeline.creative_director import Idea, select_diverse
 
 
 def _idea(subject, *, world="nature", family="earthy", colors=None,
-          profile="panoramic", score=8, weather="clear", category="nature"):
-    return Idea(subject=subject, theme="nature", category=category,
+          profile="panoramic", score=8, weather="clear", category="nature",
+          theme="nature"):
+    return Idea(subject=subject, theme=theme, category=category,
                 viewpoint="wide", wow=score, puzzle=score, note="",
                 composition_profile=profile, lighting="daylight", weather=weather,
                 dominant_colors=colors or ["grey", "white"],
                 palette_family=family, world=world)
+
+
+def _spec(theme="nature"):
+    class _S:
+        style = {"key": "folk"}; palette = {"key": "snow_white"}
+        time = {"key": "day"}; composition_profile = "panoramic"
+    s = _S()
+    s.theme = theme
+    return s
 
 
 def _png(color=(120, 90, 60)):
@@ -117,12 +127,69 @@ def test_year_round_pools_in_active_themes():
     import datetime as dt
     cal = prompts.load_calendar()
     keys = [k for k, _, _ in prompts.active_themes(cal, dt.date(2026, 12, 10), None)]
-    for pool in ("japan", "cars", "wild_nature", "wildlife", "cyberpunk"):
+    for pool in ("japan", "cars", "wild_nature", "wildlife", "cyberpunk",
+                 "workshops", "myths"):
         assert pool in keys, (pool, keys)
     # forced resolution of a pool key works too
     forced = prompts.active_themes(cal, dt.date(2026, 7, 1), ["cyberpunk"])
     assert forced and forced[0][0] == "cyberpunk"
-    assert forced[0][1]["category"] == "cities"   # maps to an existing key
+    assert forced[0][1]["category"] == "future"   # cyberpunk -> Future category
+
+
+def test_new_category_keys_are_valid():
+    """The new category keys carry display labels and validate in the catalogue."""
+    from pipeline import validate_catalog
+    cats = validate_catalog.valid_categories()
+    for k in ("japan", "cars", "future", "myths", "workshops"):
+        assert k in cats, (k, sorted(cats))
+    # pools route to the intended categories
+    cal = prompts.load_calendar()
+    want = {"japan": "japan", "cars": "cars", "cyberpunk": "future",
+            "workshops": "workshops", "myths": "myths",
+            "wild_nature": "nature", "wildlife": "animals", "far_seas": "sea"}
+    for pool, cat in want.items():
+        assert cal["pools"][pool]["category"] == cat, (pool, cal["pools"][pool])
+
+
+def test_softer_judge_year_round_not_season_gated():
+    """A summer scene under a YEAR-ROUND theme passes; a summer/autumn scene under
+    a winter theme is the only season reject (spring/none still pass)."""
+    from pipeline import quality_check as qc
+    spec_nature = _spec(theme="wild_nature")
+    out = qc._normalise({"score": 8, "season": "summer", "flaws": {}}, spec_nature)
+    assert not out["season_mismatch"] and qc.passed(out)
+    spec_winter = _spec(theme="winter")
+    summer = qc._normalise({"score": 8, "season": "summer", "flaws": {}}, spec_winter)
+    assert summer["season_mismatch"] and not qc.passed(summer)
+    spring = qc._normalise({"score": 8, "season": "spring", "flaws": {}}, spec_winter)
+    assert not spring["season_mismatch"] and qc.passed(spring)
+
+
+def test_softer_judge_soft_flaws_lower_pieces_not_reject():
+    """Twin/flat/dominant no longer reject; they cap max_pieces via puzzle_check."""
+    from pipeline import quality_check as qc, puzzle_check as pz
+    out = qc._normalise({"score": 8, "season": "none",
+                         "flaws": {"flat_zones": True}}, _spec(theme="wild_nature"))
+    assert qc.passed(out)   # flat_zones is no longer a hard reject
+    assert pz.pieces_cap_from_metrics({"twin_fraction": 0.85}) == 96
+    assert pz.pieces_cap_from_metrics({"twin_fraction": 0.0, "dominant_tone": 0.0,
+                                       "flat_fraction": 0.0}) == 500
+
+
+def test_theme_minimums_cover_every_theme():
+    """select_diverse gives each batch theme at least one slot."""
+    from pipeline import creative_director as cd
+    themes = ["japan", "cars", "cyberpunk", "wildlife", "wild_nature", "winter"]
+    ideas = []
+    for i, t in enumerate(themes * 3):   # 18 ideas, best-first
+        ideas.append(_idea(f"{t} scene {i}", theme=t, category="nature",
+                           profile=prompts.COMPOSITION_KEYS[i % 10],
+                           score=9 - i * 0.1))
+    ideas.sort(key=lambda x: x.score, reverse=True)
+    cd.select_diverse(ideas, 12, winter=True)
+    chosen_themes = {i.theme for i in ideas if i.chosen}
+    for t in themes:
+        assert t in chosen_themes, (t, chosen_themes)
 
 
 def test_cyberpunk_style_registered():
