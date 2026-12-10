@@ -1,7 +1,7 @@
 {
   "schema": "snappuzzle.catalog/1",
   "base_url": "https://nicolaisova97.github.io/puzzle-content/",
-  "count": 30,
+  "count": 33,
   "items": [
     {
       "id": "winter_snowy_forest_01",
@@ -1174,6 +1174,136 @@
       "palette": "warm",
       "warmth": 0.082,
       "theme": "flowers"
+    },
+    {
+      "id": "winter_asymmetric_hillside_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Зимний город на склоне",
+        "en": "Winter Hilltown"
+      },
+      "tags": [
+        "winter",
+        "hilltown",
+        "snow",
+        "stairways",
+        "bridges",
+        "waterwheel",
+        "anime"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/winter_asymmetric_hillside_01.webp",
+        "thumb": "previews/winter_asymmetric_hillside_01.webp"
+      },
+      "style": "anime_scenic",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "composition_profile": "diagonal",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied detail is spread across the frame with few calm areas.",
+      "quality": "high",
+      "warmth": 0.002,
+      "theme": "winter"
+    },
+    {
+      "id": "winter_busy_midday_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Зимний рынок",
+        "en": "Winter Market"
+      },
+      "tags": [
+        "winter",
+        "market",
+        "tram",
+        "city",
+        "snow",
+        "crowd",
+        "stalls",
+        "illustration"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/winter_busy_midday_01.webp",
+        "thumb": "previews/winter_busy_midday_01.webp"
+      },
+      "style": "ukiyo_poster",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "composition_profile": "architectural",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied detail and distinct edges cover nearly the entire image.",
+      "quality": "high",
+      "warmth": 0.039,
+      "theme": "winter"
+    },
+    {
+      "id": "winter_intricate_fantastic_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Мастерская шестерён",
+        "en": "Gearwright's Workshop"
+      },
+      "tags": [
+        "steampunk",
+        "gears",
+        "workshop",
+        "clockwork",
+        "inventor",
+        "brass",
+        "illustration"
+      ],
+      "difficulty": "medium",
+      "price": 150,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/winter_intricate_fantastic_01.webp",
+        "thumb": "previews/winter_intricate_fantastic_01.webp"
+      },
+      "style": "detailed_cartoon",
+      "palette": "warm",
+      "time_of_day": "day",
+      "composition_profile": "top_down",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied detail covers nearly the entire image.",
+      "quality": "high",
+      "warmth": 0.285,
+      "theme": "winter"
     }
   ]
 }

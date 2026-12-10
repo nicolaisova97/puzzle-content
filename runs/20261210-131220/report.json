@@ -1,0 +1,535 @@
+{
+  "generated_at": "2026-12-10T13:12:20",
+  "provider": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "quality": "high",
+  "size": "1024x1536",
+  "qc_model": "gpt-6-luna",
+  "cost_usd": 0.3348,
+  "image_cost_usd": 0.3293,
+  "qc_cost_usd": 0.0055,
+  "qc_tokens": {
+    "in": 20509,
+    "out": 6885
+  },
+  "cost_cap": 2.0,
+  "images": 8,
+  "image_cap": 8,
+  "stopped": null,
+  "accepted": 3,
+  "rejected": 3,
+  "reserved": 2,
+  "diversity": {
+    "count": 3,
+    "warm": 1,
+    "warm_fraction": 0.333,
+    "warm_cap": 0.333,
+    "warm_ok": true,
+    "by_style": {
+      "anime_scenic": 1,
+      "ukiyo_poster": 1,
+      "detailed_cartoon": 1
+    },
+    "by_palette": {
+      "cold_blue": 2,
+      "warm": 1
+    },
+    "by_time": {
+      "day": 3
+    },
+    "mean_warmth": 0.109
+  },
+  "creative_director": {
+    "model": "gpt-6-luna",
+    "brainstormed": 8,
+    "chosen": 8,
+    "ideas": [
+      {
+        "subject": "an asymmetric hillside old town of mismatched leaning houses, crooked staircases and little bridges at different heights under cold clear winter light, each side of the view different",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": true,
+        "note": "curated pilot subject",
+        "composition_profile": "diagonal",
+        "viewpoint": "a three-quarter elevated view across the rooftops",
+        "palette_family": "cold blue grey",
+        "world": "architecture",
+        "motifs": [
+          "rooftops",
+          "staircases",
+          "chimneys"
+        ]
+      },
+      {
+        "subject": "the floor of a dense snow-dusted pine and birch forest with ferns, mossy rocks, roots and fallen logs, no rivers lakes or sea",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": true,
+        "note": "curated pilot subject",
+        "composition_profile": "environmental",
+        "viewpoint": "an immersive eye-level view into the undergrowth",
+        "palette_family": "green monochrome",
+        "world": "nature",
+        "motifs": [
+          "pines",
+          "ferns",
+          "logs",
+          "rocks"
+        ]
+      },
+      {
+        "subject": "a tabletop crowded with brightly coloured vintage toys — spinning tops, marbles, tin robots, wooden blocks and paper boats",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": true,
+        "note": "curated pilot subject",
+        "composition_profile": "object_collection",
+        "viewpoint": "a slightly raised view across the tabletop",
+        "palette_family": "turquoise and coral",
+        "world": "objects",
+        "motifs": [
+          "toys",
+          "marbles",
+          "robots",
+          "blocks"
+        ]
+      },
+      {
+        "subject": "a family of arctic foxes and a snowy owl among frosted rocks, tundra grass and low shrubs in the cold daylight",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": true,
+        "note": "curated pilot subject",
+        "composition_profile": "close_up",
+        "viewpoint": "a low close view near the animals",
+        "palette_family": "contrasting pastel",
+        "world": "animals",
+        "motifs": [
+          "foxes",
+          "owl",
+          "tundra",
+          "rocks"
+        ]
+      },
+      {
+        "subject": "a busy midday winter city square with market stalls, a tram, shop fronts and crowds of people in winter coats under a clear bright sky, full daylight",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": true,
+        "note": "curated pilot subject",
+        "composition_profile": "architectural",
+        "viewpoint": "a street-level architectural perspective down the square",
+        "palette_family": "sand terracotta ochre",
+        "world": "architecture",
+        "motifs": [
+          "market stalls",
+          "tram",
+          "crowd",
+          "facades"
+        ]
+      },
+      {
+        "subject": "a cluttered clockmaker's workshop interior packed with tools, brass gears, glass jars, drawings and dozens of clocks on crowded shelves",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": true,
+        "note": "curated pilot subject",
+        "composition_profile": "isometric",
+        "viewpoint": "an isometric cut-away of the workshop",
+        "palette_family": "earthy",
+        "world": "interior",
+        "motifs": [
+          "clocks",
+          "gears",
+          "tools",
+          "shelves"
+        ]
+      },
+      {
+        "subject": "a surreal frozen valley of giant translucent crystal formations and floating islands of ice, no buildings or structures anywhere",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": true,
+        "note": "curated pilot subject",
+        "composition_profile": "panoramic",
+        "viewpoint": "a wide panoramic sweep across the valley",
+        "palette_family": "violet and yellow",
+        "world": "fantasy_landscape",
+        "motifs": [
+          "crystals",
+          "floating ice",
+          "chasms"
+        ]
+      },
+      {
+        "subject": "an intricate fantastical brass-and-copper machine of interlocking gears, pipes, pistons and dials, seen in detail",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": true,
+        "note": "curated pilot subject",
+        "composition_profile": "top_down",
+        "viewpoint": "a top-down overhead view of the machine",
+        "palette_family": "red and black",
+        "world": "mechanics",
+        "motifs": [
+          "gears",
+          "pistons",
+          "pipes",
+          "dials"
+        ]
+      }
+    ]
+  },
+  "per_image": [
+    {
+      "id": "winter_asymmetric_hillside_01",
+      "quality": "high",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Dense architectural, foliage, stone, and snow detail spans nearly the entire frame.",
+        "Distinct roofs, stairs, bridges, shop displays, and the waterwheel make a varied, engaging puzzle.",
+        "The open sky is broken up by branches, clouds, and mountain detail."
+      ],
+      "cost_usd": 0.0412,
+      "warmth": 0.002,
+      "requested_style": "anime_scenic",
+      "composition_profile": "diagonal",
+      "viewpoint": "a three-quarter elevated view across the rooftops",
+      "lighting": "crisp cold winter daylight",
+      "weather": "frost, light snow on the roofs",
+      "style": "anime_scenic",
+      "palette": "cold_blue",
+      "season": "winter",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied detail is spread across the frame with few calm areas.",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 444.6,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.188,
+        "twin_fraction_fine": 0.068,
+        "dominant_tone": 0.508,
+        "dark_fraction": 0.004
+      }
+    },
+    {
+      "id": "winter_busy_midday_01",
+      "quality": "high",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Rich, varied detail spans the frame, from architecture and crowds to stalls and cobbled paving.",
+        "Snowy branches and textured clouds keep the bright sky visually varied.",
+        "The market, tram, winter clothing, and city square closely match the requested subject."
+      ],
+      "cost_usd": 0.0412,
+      "warmth": 0.039,
+      "requested_style": "ukiyo_poster",
+      "composition_profile": "architectural",
+      "viewpoint": "a street-level architectural perspective down the square",
+      "lighting": "bright clear midday sun, no artificial night light",
+      "weather": "cold, dry, trodden snow",
+      "style": "ukiyo_poster",
+      "palette": "cold_blue",
+      "season": "winter",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied detail and distinct edges cover nearly the entire image.",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 487.8,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.396,
+        "twin_fraction_fine": 0.266,
+        "dominant_tone": 0.428,
+        "dark_fraction": 0.0
+      }
+    },
+    {
+      "id": "winter_intricate_fantastic_01",
+      "quality": "high",
+      "score": 9,
+      "assemble_interest": 10,
+      "reasons": [
+        "Intricate gears, pipes, dials, figures, and workshop objects provide detail across the frame",
+        "Distinct colors, textures, and outlines make pieces easy to differentiate",
+        "The central machine strongly matches the requested subject"
+      ],
+      "cost_usd": 0.0412,
+      "warmth": 0.285,
+      "requested_style": "popart_comic",
+      "composition_profile": "top_down",
+      "viewpoint": "a top-down overhead view of the machine",
+      "lighting": "focused workshop light",
+      "weather": "indoors",
+      "style": "detailed_cartoon",
+      "palette": "warm",
+      "season": "none",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied detail covers nearly the entire image.",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 679.6,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.0,
+        "twin_fraction_fine": 0.073,
+        "dominant_tone": 0.387,
+        "dark_fraction": 0.062
+      }
+    }
+  ],
+  "rejected_items": [
+    {
+      "id": "winter_tabletop_crowded_01",
+      "puzzle": {
+        "sharpness": 485.0,
+        "flat_fraction": 0.0,
+        "flat_cells": 0,
+        "cells": 48,
+        "color_zones": 8,
+        "min_cell_detail": 309.0,
+        "twin_fraction": 0.0,
+        "twin_fraction_fine": 0.094,
+        "dominant_tone": 0.523,
+        "dark_fraction": 0.011,
+        "ok": true,
+        "reasons": [],
+        "warnings": []
+      },
+      "thumb": "pool/rejected/previews/winter_tabletop_crowded_01.webp",
+      "requested_style": "detailed_cartoon",
+      "profile": "object_collection",
+      "viewpoint": "a slightly raised view across the tabletop",
+      "qc": {
+        "score": 9,
+        "assemble_interest": 9,
+        "indistinct_zones": [],
+        "reasons": [
+          "Brightly colored toys and varied textures fill nearly the entire frame.",
+          "Clear object outlines and rich surface details make pieces engaging to sort.",
+          "The scene strongly matches the requested vintage-toy tabletop theme.",
+          "The visible outdoor view depicts spring rather than winter."
+        ],
+        "flaws": {
+          "anatomy": false,
+          "text": false,
+          "ip": false,
+          "gore": false,
+          "collage": false,
+          "flat_zones": false
+        },
+        "style_match": 8,
+        "theme_match": 10,
+        "title_ru": "Сокровища игрушек",
+        "title_en": "Toybox Treasures",
+        "tags": [
+          "toys",
+          "vintage",
+          "colorful",
+          "robots",
+          "marbles",
+          "wooden",
+          "nostalgia"
+        ],
+        "max_pieces": 500,
+        "max_pieces_reason": "Rich, varied details and distinct shapes extend across the whole image.",
+        "style": "detailed_cartoon",
+        "palette": "warm",
+        "time_of_day": "day",
+        "season": "spring",
+        "season_expected": "winter",
+        "season_mismatch": true,
+        "qc_in": 2560,
+        "qc_out": 673
+      }
+    },
+    {
+      "id": "winter_cluttered_clockmake_01",
+      "puzzle": {
+        "sharpness": 305.8,
+        "flat_fraction": 0.0,
+        "flat_cells": 0,
+        "cells": 48,
+        "color_zones": 8,
+        "min_cell_detail": 202.5,
+        "twin_fraction": 0.312,
+        "twin_fraction_fine": 0.448,
+        "dominant_tone": 0.55,
+        "dark_fraction": 0.008,
+        "ok": true,
+        "reasons": [],
+        "warnings": []
+      },
+      "thumb": "pool/rejected/previews/winter_cluttered_clockmake_01.webp",
+      "requested_style": "epic_fantasy_paint",
+      "profile": "isometric",
+      "viewpoint": "an isometric cut-away of the workshop",
+      "qc": {
+        "score": 9,
+        "assemble_interest": 9,
+        "indistinct_zones": [
+          "top-left sky"
+        ],
+        "reasons": [
+          "Clocks, gears, tools, stonework, plants, and furnishings provide abundant detail across nearly the whole frame.",
+          "A small patch of sky is calmer than the densely illustrated workshop areas.",
+          "The fantasy castle setting extends beyond the requested workshop interior."
+        ],
+        "flaws": {
+          "anatomy": false,
+          "text": false,
+          "ip": false,
+          "gore": false,
+          "collage": false,
+          "flat_zones": false
+        },
+        "style_match": 9,
+        "theme_match": 8,
+        "title_ru": "Мастерская времени",
+        "title_en": "Workshop of Time",
+        "tags": [
+          "clockwork",
+          "workshop",
+          "clocks",
+          "gears",
+          "fantasy",
+          "castle",
+          "artisan"
+        ],
+        "max_pieces": 500,
+        "max_pieces_reason": "Fine, varied detail is spread across nearly the entire image.",
+        "style": "epic_fantasy_paint",
+        "palette": "warm",
+        "time_of_day": "day",
+        "season": "summer",
+        "season_expected": "winter",
+        "season_mismatch": true,
+        "qc_in": 2563,
+        "qc_out": 946
+      }
+    },
+    {
+      "id": "winter_surreal_frozen_01",
+      "puzzle": {
+        "sharpness": 330.7,
+        "flat_fraction": 0.0,
+        "flat_cells": 0,
+        "cells": 48,
+        "color_zones": 8,
+        "min_cell_detail": 97.9,
+        "twin_fraction": 0.083,
+        "twin_fraction_fine": 0.208,
+        "dominant_tone": 0.42,
+        "dark_fraction": 0.001,
+        "ok": true,
+        "reasons": [],
+        "warnings": []
+      },
+      "thumb": "pool/rejected/previews/winter_surreal_frozen_01.webp",
+      "requested_style": "synthwave_retro",
+      "profile": "panoramic",
+      "viewpoint": "a wide panoramic sweep across the valley",
+      "qc": {
+        "score": 9,
+        "assemble_interest": 9,
+        "indistinct_zones": [
+          "upper-center blue sky",
+          "small patches of open sky around floating islands"
+        ],
+        "reasons": [
+          "Crystal formations, mountain ridges, icy cliffs, and reflective water provide rich detail throughout.",
+          "Floating ice islands closely match the surreal frozen-valley theme.",
+          "A few stretches of smooth sky are less distinctive; tropical-looking palms are an odd note in the winter scene."
+        ],
+        "flaws": {
+          "anatomy": false,
+          "text": false,
+          "ip": false,
+          "gore": false,
+          "collage": false,
+          "flat_zones": true
+        },
+        "style_match": 9,
+        "theme_match": 9,
+        "title_ru": "Ледяная долина",
+        "title_en": "Crystal Ice Valley",
+        "tags": [
+          "crystals",
+          "ice",
+          "mountains",
+          "fantasy",
+          "floating islands",
+          "sunset",
+          "winter"
+        ],
+        "max_pieces": 500,
+        "max_pieces_reason": "Dense crystalline and landscape detail offsets a few smooth sky patches.",
+        "style": "epic_fantasy_paint",
+        "palette": "cold_blue",
+        "time_of_day": "evening",
+        "season": "winter",
+        "season_expected": "winter",
+        "season_mismatch": false,
+        "qc_in": 2557,
+        "qc_out": 1050
+      }
+    }
+  ],
+  "reserved_items": [
+    {
+      "id": "winter_family_arctic_01",
+      "style": "vintage_book",
+      "palette": "cold_blue",
+      "warmth": 0.133,
+      "category": "seasonal",
+      "score": 8,
+      "max_pieces": 280,
+      "thumb": "pool/reserve/previews/winter_family_arctic_01.webp",
+      "puzzle": {
+        "sharpness": 417.8,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.396,
+        "twin_fraction_fine": 0.359,
+        "dominant_tone": 0.559
+      }
+    },
+    {
+      "id": "winter_floor_dense_01",
+      "style": "vintage_book",
+      "palette": "green",
+      "warmth": 0.096,
+      "category": "seasonal",
+      "score": 9,
+      "max_pieces": 500,
+      "thumb": "pool/reserve/previews/winter_floor_dense_01.webp",
+      "puzzle": {
+        "sharpness": 656.9,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.229,
+        "twin_fraction_fine": 0.172,
+        "dominant_tone": 0.441
+      }
+    }
+  ]
+}
