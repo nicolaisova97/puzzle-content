@@ -1,0 +1,651 @@
+{
+  "generated_at": "2026-12-10T15:49:33",
+  "provider": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "quality": "high",
+  "size": "1024x1536",
+  "qc_model": "gpt-6-luna",
+  "cost_usd": 0.5015,
+  "image_cost_usd": 0.4939,
+  "qc_cost_usd": 0.0076,
+  "qc_tokens": {
+    "in": 30669,
+    "out": 9065
+  },
+  "cost_cap": 2.0,
+  "images": 12,
+  "image_cap": 12,
+  "stopped": null,
+  "accepted": 7,
+  "rejected": 2,
+  "reserved": 3,
+  "diversity": {
+    "count": 7,
+    "warm": 3,
+    "warm_fraction": 0.429,
+    "warm_cap": 0.333,
+    "warm_ok": false,
+    "by_style": {
+      "vintage_book": 2,
+      "epic_fantasy_paint": 1,
+      "ukiyo_poster": 1,
+      "cinematic_photo": 1,
+      "cyberpunk_neon": 1,
+      "detailed_cartoon": 1
+    },
+    "by_palette": {
+      "warm": 4,
+      "cold_blue": 3
+    },
+    "by_time": {
+      "night": 3,
+      "day": 4
+    },
+    "mean_warmth": 0.103
+  },
+  "creative_director": {
+    "model": "gpt-6-luna",
+    "brainstormed": 12,
+    "chosen": 12,
+    "ideas": [
+      {
+        "subject": "a completely original fictional sports car of invented design on a rain-slick neon harbour road at dusk, reflections, crowds and stalls",
+        "theme": "transport",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": true,
+        "note": "curated pilot subject",
+        "composition_profile": "",
+        "viewpoint": null,
+        "palette_family": "",
+        "world": "vehicle",
+        "motifs": []
+      },
+      {
+        "subject": "an invented ornate airship with a brass-and-glass gondola moored above a crowded terraced hill town, rigging, flags and rooftops",
+        "theme": "transport",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": true,
+        "note": "curated pilot subject",
+        "composition_profile": "",
+        "viewpoint": null,
+        "palette_family": "",
+        "world": "vehicle",
+        "motifs": []
+      },
+      {
+        "subject": "a plump tabby cat asleep among potted herbs, teacups and books on a sunlit cluttered windowsill above a busy street",
+        "theme": "pets",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": true,
+        "note": "curated pilot subject",
+        "composition_profile": "",
+        "viewpoint": null,
+        "palette_family": "",
+        "world": "interior",
+        "motifs": []
+      },
+      {
+        "subject": "a great coiling eastern dragon of original design winding over a misty mountain gorge, fine scales, swirling clouds and tiny temples below",
+        "theme": "myths",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": true,
+        "note": "curated pilot subject",
+        "composition_profile": "",
+        "viewpoint": null,
+        "palette_family": "",
+        "world": "fantasy",
+        "motifs": []
+      },
+      {
+        "subject": "a bustling old Japanese market street of food stalls, hanging paper lanterns and noren curtains beneath maples, many small wares",
+        "theme": "japan",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": true,
+        "note": "curated pilot subject",
+        "composition_profile": "",
+        "viewpoint": null,
+        "palette_family": "",
+        "world": "architecture",
+        "motifs": []
+      },
+      {
+        "subject": "a vast ringed gas giant and its moons above a detailed rocky crater field with a tiny expedition rover, instruments and a dense starfield",
+        "theme": "space",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": true,
+        "note": "curated pilot subject",
+        "composition_profile": "",
+        "viewpoint": null,
+        "palette_family": "",
+        "world": "space",
+        "motifs": []
+      },
+      {
+        "subject": "a sun-washed Mediterranean cliffside town of stacked pastel houses, stone stairs, laundry lines and flower pots, invented, no signage",
+        "theme": "travel",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": true,
+        "note": "curated pilot subject",
+        "composition_profile": "",
+        "viewpoint": null,
+        "palette_family": "",
+        "world": "architecture",
+        "motifs": []
+      },
+      {
+        "subject": "an original impressionist flower garden with a parasol figure on a path, loose dappled broken brushwork, a new scene not a copied painting",
+        "theme": "art",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": true,
+        "note": "curated pilot subject",
+        "composition_profile": "",
+        "viewpoint": null,
+        "palette_family": "",
+        "world": "nature",
+        "motifs": []
+      },
+      {
+        "subject": "a rain-soaked multi-level neon future city street with holographic symbols and no readable text, skybridges, drones and crowds",
+        "theme": "future",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": true,
+        "note": "curated pilot subject",
+        "composition_profile": "",
+        "viewpoint": null,
+        "palette_family": "",
+        "world": "architecture",
+        "motifs": []
+      },
+      {
+        "subject": "a crowded tropical aviary ledge of parrots, toucans, finches and lizards among dripping jungle leaves beside a waterfall",
+        "theme": "wildlife",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": true,
+        "note": "curated pilot subject",
+        "composition_profile": "",
+        "viewpoint": null,
+        "palette_family": "",
+        "world": "nature",
+        "motifs": []
+      },
+      {
+        "subject": "a cluttered inventor's workshop packed with brass contraptions, gears, hand tools, jars, blueprints and hanging lamps",
+        "theme": "workshops",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": true,
+        "note": "curated pilot subject",
+        "composition_profile": "",
+        "viewpoint": null,
+        "palette_family": "",
+        "world": "interior",
+        "motifs": []
+      },
+      {
+        "subject": "a snug winter reading nook stuffed with books, quilts, a sleeping cat, lamps, mugs and a frost-edged window",
+        "theme": "cozy",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": true,
+        "note": "curated pilot subject",
+        "composition_profile": "",
+        "viewpoint": null,
+        "palette_family": "",
+        "world": "interior",
+        "motifs": []
+      }
+    ]
+  },
+  "per_image": [
+    {
+      "id": "pets_plump_tabby_01",
+      "quality": "high",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Rich, varied detail is distributed across the entire frame.",
+        "The cat, patterned blanket, plants, books, and teaware provide strong visual anchors.",
+        "The upper night sky is comparatively calm but still has stars, a moon, and building detail.",
+        "The scene closely matches the requested subject, though it is moonlit rather than sunlit."
+      ],
+      "cost_usd": 0.0412,
+      "warmth": 0.326,
+      "requested_style": "watercolor",
+      "composition_profile": "symmetrical",
+      "viewpoint": "top-down overhead composition",
+      "lighting": "night scene, crisp artificial or moon light, clear dark sky, no haze",
+      "weather": "",
+      "style": "vintage_book",
+      "palette": "warm",
+      "season": "none",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied detail covers nearly the whole image.",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 562.0,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.146,
+        "twin_fraction_fine": 0.109,
+        "dominant_tone": 0.551,
+        "dark_fraction": 0.019,
+        "pieces_cap": 500
+      }
+    },
+    {
+      "id": "myths_great_coiling_01",
+      "quality": "high",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Intricate dragon scales, ornate architecture, waterfalls, cliffs, and snow provide detail across nearly the whole frame.",
+        "A few blue sky patches are calmer, but they are broken up by clouds and other features.",
+        "The original fantasy dragon and snowy mountain temples closely match the requested subject."
+      ],
+      "cost_usd": 0.0412,
+      "warmth": -0.05,
+      "requested_style": "epic_fantasy_paint",
+      "composition_profile": "diagonal",
+      "viewpoint": "isometric view",
+      "lighting": "fresh snow lying on the ground, clear crisp cold daylight, clean air (no falling-snow blur, no mist)",
+      "weather": "",
+      "style": "epic_fantasy_paint",
+      "palette": "cold_blue",
+      "season": "winter",
+      "max_pieces": 280,
+      "max_pieces_reason": "Fine, varied detail fills nearly the entire image. · capped to 280 by puzzle metrics",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 388.4,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.521,
+        "twin_fraction_fine": 0.188,
+        "dominant_tone": 0.545,
+        "dark_fraction": 0.004,
+        "pieces_cap": 280
+      }
+    },
+    {
+      "id": "japan_bustling_japanese_01",
+      "quality": "high",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Rich detail and clear objects span nearly the entire frame",
+        "Market stalls, wares, figures, lanterns, and autumn maples make a compelling scene",
+        "Some paving and roof sections have repetitive patterns"
+      ],
+      "cost_usd": 0.0412,
+      "warmth": 0.244,
+      "requested_style": "ukiyo_poster",
+      "composition_profile": "top_down",
+      "viewpoint": "low-angle perspective",
+      "lighting": "early morning, soft directional light, long cool shadows",
+      "weather": "",
+      "style": "ukiyo_poster",
+      "palette": "warm",
+      "season": "autumn",
+      "max_pieces": 280,
+      "max_pieces_reason": "Detailed throughout, though paving and roof tiles repeat in broad areas.",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 315.8,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.417,
+        "twin_fraction_fine": 0.411,
+        "dominant_tone": 0.531,
+        "dark_fraction": 0.002,
+        "pieces_cap": 500
+      }
+    },
+    {
+      "id": "space_vast_ringed_01",
+      "quality": "high",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Rich, varied detail spans the full frame, from the starfield and planetary swirls to the rugged crater field.",
+        "The rover and instruments add distinctive focal details; some rocky terrain has repetitive textures."
+      ],
+      "cost_usd": 0.0412,
+      "warmth": 0.033,
+      "requested_style": "cinematic_photo",
+      "composition_profile": "close_up",
+      "viewpoint": "high-angle perspective",
+      "lighting": "bright midday, clear even light",
+      "weather": "",
+      "style": "cinematic_photo",
+      "palette": "warm",
+      "season": "none",
+      "max_pieces": 96,
+      "max_pieces_reason": "Detailed, varied textures fill the frame; terrain repetition adds some challenge · capped to 96 by puzzle metrics",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 334.9,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.583,
+        "twin_fraction_fine": 0.812,
+        "dominant_tone": 0.61,
+        "dark_fraction": 0.055,
+        "pieces_cap": 96
+      }
+    },
+    {
+      "id": "future_rain_soaked_01",
+      "quality": "high",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Dense architecture, crowds, holograms, and rain reflections provide detail throughout.",
+        "The central figure adds a strong focal point without obscuring the city.",
+        "A small patch of sky is calmer than the richly detailed surroundings."
+      ],
+      "cost_usd": 0.0412,
+      "warmth": 0.018,
+      "requested_style": "cyberpunk_neon",
+      "composition_profile": "character_scene",
+      "viewpoint": "interior cross-section",
+      "lighting": "early morning, soft directional light, long cool shadows",
+      "weather": "",
+      "style": "cyberpunk_neon",
+      "palette": "cold_blue",
+      "season": "none",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied detail and reflections cover nearly the entire image.",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 456.8,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.104,
+        "twin_fraction_fine": 0.193,
+        "dominant_tone": 0.261,
+        "dark_fraction": 0.108,
+        "pieces_cap": 500
+      }
+    },
+    {
+      "id": "workshops_cluttered_invent_01",
+      "quality": "high",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "The workshop is packed with varied tools, gears, jars, books, and instruments.",
+        "Distinctive objects and textures provide strong visual clues across the frame.",
+        "The night sky and blueprint areas are calmer but still contain enough detail."
+      ],
+      "cost_usd": 0.0412,
+      "warmth": -0.047,
+      "requested_style": "vintage_book",
+      "composition_profile": "panoramic",
+      "viewpoint": "symmetrical frontal view",
+      "lighting": "night scene, crisp artificial or moon light, clear dark sky, no haze",
+      "weather": "",
+      "style": "vintage_book",
+      "palette": "cold_blue",
+      "season": "none",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied detail fills nearly the entire frame.",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 365.4,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.271,
+        "twin_fraction_fine": 0.365,
+        "dominant_tone": 0.287,
+        "dark_fraction": 0.031,
+        "pieces_cap": 500
+      }
+    },
+    {
+      "id": "cozy_snug_winter_01",
+      "quality": "high",
+      "score": 10,
+      "assemble_interest": 10,
+      "reasons": [
+        "Rich, varied detail fills the frame from the bookshelves to the foreground quilts.",
+        "Quilt patterns, wood grain, books, plants, and winter scenery make pieces easy to distinguish.",
+        "The cozy reading nook closely matches the requested subject."
+      ],
+      "cost_usd": 0.0412,
+      "warmth": 0.2,
+      "requested_style": "detailed_cartoon",
+      "composition_profile": "architectural",
+      "viewpoint": "diagonal dynamic composition",
+      "lighting": "fresh snow lying on the ground, clear crisp cold daylight, clean air (no falling-snow blur, no mist)",
+      "weather": "",
+      "style": "detailed_cartoon",
+      "palette": "warm",
+      "season": "winter",
+      "max_pieces": 500,
+      "max_pieces_reason": "Dense, varied detail and texture make even a high piece count enjoyable.",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 508.1,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.146,
+        "twin_fraction_fine": 0.172,
+        "dominant_tone": 0.466,
+        "dark_fraction": 0.027,
+        "pieces_cap": 500
+      }
+    }
+  ],
+  "rejected_items": [
+    {
+      "id": "transport_completely_origi_01",
+      "puzzle": {
+        "sharpness": 450.3,
+        "flat_fraction": 0.0,
+        "flat_cells": 0,
+        "cells": 48,
+        "color_zones": 8,
+        "min_cell_detail": 42.2,
+        "twin_fraction": 0.188,
+        "twin_fraction_fine": 0.229,
+        "dominant_tone": 0.177,
+        "dark_fraction": 0.044,
+        "pieces_cap": 500,
+        "ok": true,
+        "reasons": [],
+        "warnings": []
+      },
+      "thumb": "pool/rejected/previews/transport_completely_origi_01.webp",
+      "requested_style": "synthwave_retro",
+      "profile": "panoramic",
+      "viewpoint": "wide panoramic landscape",
+      "qc": {
+        "score": 8,
+        "assemble_interest": 8,
+        "indistinct_zones": [
+          "upper-center and upper-right sky"
+        ],
+        "reasons": [
+          "Dense architectural, vehicle, crowd, stall, and reflection details span most of the frame.",
+          "The broad sky has some comparatively calm blue areas, but scattered clouds and color gradients add variation.",
+          "A small building sign appears to read HOTEL."
+        ],
+        "flaws": {
+          "anatomy": false,
+          "text": true,
+          "ip": false,
+          "gore": false,
+          "collage": false,
+          "flat_zones": true
+        },
+        "style_match": 9,
+        "theme_match": 9,
+        "title_ru": "Неоновая гавань",
+        "title_en": "Neon Harbor Drive",
+        "tags": [
+          "neon",
+          "harbor",
+          "sports-car",
+          "rain",
+          "market",
+          "reflections",
+          "dusk"
+        ],
+        "max_pieces": 500,
+        "max_pieces_reason": "Rich, varied details cover nearly all of the frame; the sky is the main calm are",
+        "style": "cyberpunk_neon",
+        "palette": "cold_blue",
+        "time_of_day": "evening",
+        "season": "summer",
+        "season_expected": null,
+        "season_mismatch": false,
+        "qc_in": 2554,
+        "qc_out": 900
+      }
+    },
+    {
+      "id": "travel_washed_mediterranea_01",
+      "puzzle": {
+        "sharpness": 464.0,
+        "flat_fraction": 0.0,
+        "flat_cells": 0,
+        "cells": 48,
+        "color_zones": 8,
+        "min_cell_detail": 160.9,
+        "twin_fraction": 0.042,
+        "twin_fraction_fine": 0.068,
+        "dominant_tone": 0.22,
+        "dark_fraction": 0.015,
+        "pieces_cap": 500,
+        "ok": true,
+        "reasons": [],
+        "warnings": []
+      },
+      "thumb": "pool/rejected/previews/travel_washed_mediterranea_01.webp",
+      "requested_style": "painterly",
+      "profile": "isometric",
+      "viewpoint": "side elevation",
+      "qc": {
+        "score": 6,
+        "assemble_interest": 8,
+        "indistinct_zones": [
+          "upper-right night sky"
+        ],
+        "reasons": [
+          "Rich architectural, floral, stone, and water detail covers most of the frame.",
+          "The many abruptly joined scenes create a noticeable patchwork collage.",
+          "The moonlit night setting differs from the requested sun-washed scene."
+        ],
+        "flaws": {
+          "anatomy": false,
+          "text": false,
+          "ip": false,
+          "gore": false,
+          "collage": true,
+          "flat_zones": false
+        },
+        "style_match": 7,
+        "theme_match": 7,
+        "title_ru": "Лунный городок",
+        "title_en": "Moonlit Cliff Town",
+        "tags": [
+          "mediterranean",
+          "cliffside",
+          "village",
+          "flowers",
+          "moonlight",
+          "sea",
+          "architecture"
+        ],
+        "max_pieces": 500,
+        "max_pieces_reason": "Fine, varied detail spans nearly the whole image.",
+        "style": "detailed_cartoon",
+        "palette": "night",
+        "time_of_day": "night",
+        "season": "none",
+        "season_expected": null,
+        "season_mismatch": false,
+        "qc_in": 2555,
+        "qc_out": 1191
+      }
+    }
+  ],
+  "reserved_items": [
+    {
+      "id": "wildlife_crowded_tropical_01",
+      "style": "detailed_cartoon",
+      "palette": "green",
+      "warmth": 0.156,
+      "category": "animals",
+      "score": 9,
+      "max_pieces": 500,
+      "thumb": "pool/reserve/previews/wildlife_crowded_tropical_01.webp",
+      "puzzle": {
+        "sharpness": 485.5,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.0,
+        "twin_fraction_fine": 0.026,
+        "dominant_tone": 0.263
+      }
+    },
+    {
+      "id": "transport_invented_ornate_01",
+      "style": "vintage_book",
+      "palette": "green",
+      "warmth": 0.138,
+      "category": "transport",
+      "score": 9,
+      "max_pieces": 500,
+      "thumb": "pool/reserve/previews/transport_invented_ornate_01.webp",
+      "puzzle": {
+        "sharpness": 477.5,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.0,
+        "twin_fraction_fine": 0.094,
+        "dominant_tone": 0.324
+      }
+    },
+    {
+      "id": "art_original_impressionist_01",
+      "style": "vintage_book",
+      "palette": "cold_blue",
+      "warmth": 0.085,
+      "category": "art",
+      "score": 9,
+      "max_pieces": 280,
+      "thumb": "pool/reserve/previews/art_original_impressionist_01.webp",
+      "puzzle": {
+        "sharpness": 294.8,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.583,
+        "twin_fraction_fine": 0.417,
+        "dominant_tone": 0.643
+      }
+    }
+  ]
+}

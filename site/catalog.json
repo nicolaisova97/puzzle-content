@@ -1,7 +1,7 @@
 {
   "schema": "snappuzzle.catalog/1",
   "base_url": "https://nicolaisova97.github.io/puzzle-content/",
-  "count": 56,
+  "count": 63,
   "items": [
     {
       "id": "winter_snowy_forest_01",
@@ -2249,6 +2249,307 @@
       "quality": "high",
       "warmth": 0.085,
       "theme": "myths"
+    },
+    {
+      "id": "pets_plump_tabby_01",
+      "category": "pets",
+      "category_label": {
+        "ru": "Питомцы",
+        "en": "Pets"
+      },
+      "title": {
+        "ru": "Кот у окна",
+        "en": "Window Cat"
+      },
+      "tags": [
+        "cat",
+        "herbs",
+        "teacup",
+        "books",
+        "windowsill",
+        "night",
+        "cozy"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/pets_plump_tabby_01.webp",
+        "thumb": "previews/pets_plump_tabby_01.webp"
+      },
+      "style": "vintage_book",
+      "palette": "warm",
+      "time_of_day": "night",
+      "composition_profile": "symmetrical",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied detail covers nearly the whole image.",
+      "quality": "high",
+      "warmth": 0.326,
+      "theme": "pets"
+    },
+    {
+      "id": "myths_great_coiling_01",
+      "category": "myths",
+      "category_label": {
+        "ru": "Мифы и легенды",
+        "en": "Myths & Legends"
+      },
+      "title": {
+        "ru": "Дракон снежных гор",
+        "en": "Dragon of Snowy Peaks"
+      },
+      "tags": [
+        "dragon",
+        "mountains",
+        "winter",
+        "temples",
+        "waterfall",
+        "fantasy",
+        "snow"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/myths_great_coiling_01.webp",
+        "thumb": "previews/myths_great_coiling_01.webp"
+      },
+      "style": "epic_fantasy_paint",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "composition_profile": "diagonal",
+      "max_pieces": 280,
+      "max_pieces_reason": "Fine, varied detail fills nearly the entire image. · capped to 280 by puzzle metrics",
+      "quality": "high",
+      "warmth": -0.05,
+      "theme": "myths"
+    },
+    {
+      "id": "japan_bustling_japanese_01",
+      "category": "japan",
+      "category_label": {
+        "ru": "Япония",
+        "en": "Japan"
+      },
+      "title": {
+        "ru": "Осенний рынок",
+        "en": "Maple Market Lane"
+      },
+      "tags": [
+        "japanese",
+        "market",
+        "autumn",
+        "maple",
+        "lanterns",
+        "street",
+        "ukiyo-e"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/japan_bustling_japanese_01.webp",
+        "thumb": "previews/japan_bustling_japanese_01.webp"
+      },
+      "style": "ukiyo_poster",
+      "palette": "warm",
+      "time_of_day": "day",
+      "composition_profile": "top_down",
+      "max_pieces": 280,
+      "max_pieces_reason": "Detailed throughout, though paving and roof tiles repeat in broad areas.",
+      "quality": "high",
+      "warmth": 0.244,
+      "theme": "japan"
+    },
+    {
+      "id": "space_vast_ringed_01",
+      "category": "space",
+      "category_label": {
+        "ru": "Космос",
+        "en": "Space"
+      },
+      "title": {
+        "ru": "Мир под кольцами",
+        "en": "Rings Over Craters"
+      },
+      "tags": [
+        "space",
+        "gas giant",
+        "moons",
+        "craters",
+        "rover",
+        "stars",
+        "planetary"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/space_vast_ringed_01.webp",
+        "thumb": "previews/space_vast_ringed_01.webp"
+      },
+      "style": "cinematic_photo",
+      "palette": "warm",
+      "time_of_day": "night",
+      "composition_profile": "close_up",
+      "max_pieces": 96,
+      "max_pieces_reason": "Detailed, varied textures fill the frame; terrain repetition adds some challenge · capped to 96 by puzzle metrics",
+      "quality": "high",
+      "warmth": 0.033,
+      "theme": "space"
+    },
+    {
+      "id": "future_rain_soaked_01",
+      "category": "future",
+      "category_label": {
+        "ru": "Будущее",
+        "en": "Future"
+      },
+      "title": {
+        "ru": "Неон под дождём",
+        "en": "Neon Rain City"
+      },
+      "tags": [
+        "cyberpunk",
+        "neon",
+        "rain",
+        "city",
+        "future",
+        "holograms",
+        "crowd"
+      ],
+      "difficulty": "medium",
+      "price": 150,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/future_rain_soaked_01.webp",
+        "thumb": "previews/future_rain_soaked_01.webp"
+      },
+      "style": "cyberpunk_neon",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "composition_profile": "character_scene",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied detail and reflections cover nearly the entire image.",
+      "quality": "high",
+      "warmth": 0.018,
+      "theme": "future"
+    },
+    {
+      "id": "workshops_cluttered_invent_01",
+      "category": "workshops",
+      "category_label": {
+        "ru": "Мастерские",
+        "en": "Workshops"
+      },
+      "title": {
+        "ru": "Часовая мастерская",
+        "en": "Inventor's Workshop"
+      },
+      "tags": [
+        "workshop",
+        "inventor",
+        "gears",
+        "brass",
+        "blueprints",
+        "steampunk",
+        "night"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/workshops_cluttered_invent_01.webp",
+        "thumb": "previews/workshops_cluttered_invent_01.webp"
+      },
+      "style": "vintage_book",
+      "palette": "cold_blue",
+      "time_of_day": "night",
+      "composition_profile": "panoramic",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied detail fills nearly the entire frame.",
+      "quality": "high",
+      "warmth": -0.047,
+      "theme": "workshops"
+    },
+    {
+      "id": "cozy_snug_winter_01",
+      "category": "cozy",
+      "category_label": {
+        "ru": "Уют",
+        "en": "Cozy"
+      },
+      "title": {
+        "ru": "Зимний уголок",
+        "en": "Winter Reading Nook"
+      },
+      "tags": [
+        "winter",
+        "reading",
+        "books",
+        "cat",
+        "quilts",
+        "cozy",
+        "snow"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/cozy_snug_winter_01.webp",
+        "thumb": "previews/cozy_snug_winter_01.webp"
+      },
+      "style": "detailed_cartoon",
+      "palette": "warm",
+      "time_of_day": "day",
+      "composition_profile": "architectural",
+      "max_pieces": 500,
+      "max_pieces_reason": "Dense, varied detail and texture make even a high piece count enjoyable.",
+      "quality": "high",
+      "warmth": 0.2,
+      "theme": "cozy"
     }
   ]
 }
