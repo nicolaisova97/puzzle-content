@@ -1,84 +1,47 @@
 # Batch review
 
-- Images: **7** accepted, **2** held in reserve (warm palette), 1 auto-rejected.
-- Run cost: **$0.500** (cap $1.50), provider `openai`, model `gpt-image-2.6-sunburst`.
-- Warm palettes: **3/7** (cap 33%) — ⚠️ too warm.
-- Styles: {'photo': 2, 'ukiyoe': 2, 'vintage_book': 2, 'folk': 1}
-- Palettes: {'cold_blue': 5, 'warm': 2} · Times: {'day': 4, 'night': 3}
+- Images: **6** accepted.
+- Run cost: **$0.208** (cap $3.00), provider `openai`, model `gpt-image-2.6-sunburst`.
+- Warm palettes: **2/6** (cap 33%) — ✅ balanced.
+- Styles: {'cyberpunk_neon': 1, 'cinematic_photo': 2, 'anime_scenic': 3}
+- Palettes: {'cold_blue': 3, 'green': 2, 'warm': 1} · Times: {'night': 1, 'day': 5}
 
 ## Reject from your phone
 
 Comment on this PR with, e.g. `reject: id1, id2` to drop those pictures. **Merge = approve the rest.**
 
-| preview | id (copy to reject) | title | style · palette · time | quality | AI | assemble | puzzle (sharp·flat·zones·twin·tone) | warmth |
-|---|---|---|---|---|---|---|---|---|
-| <img src="site/previews/winter_climbers_scale_01.webp" width="150"> | `winter_climbers_scale_01` | Ледяной маршрут / Frozen Ascent | photo · cold_blue · day | **high** | 9/10 | 8/10 | 309.6·0.0·8·0.438·0.523 | -0.181 |
-| <img src="site/previews/new_year_neighbors_gather_01.webp" width="150"> | `new_year_neighbors_gather_01` | Звёздная площадь / Winter Star Square | photo · cold_blue · day | **high** | 8/10 | 8/10 | 431.5·0.021·8·0.104·0.329 | 0.018 |
-| <img src="site/previews/new_year_fireworks_bloom_01.webp" width="150"> | `new_year_fireworks_bloom_01` | Зимний фейерверк / Winter Fireworks | ukiyoe · cold_blue · night | **high** | 9/10 | 9/10 | 641.0·0.0·8·0.188·0.453 | 0.198 |
-| <img src="site/previews/new_year_clockmaker_appren_01.webp" width="150"> | `new_year_clockmaker_appren_01` | Часовщик перед полуноч / Clockmaker at Midnight | ukiyoe · cold_blue · night | **high** | 9/10 | 9/10 | 761.2·0.0·8·0.146·0.263 | 0.035 |
-| <img src="site/previews/new_year_lantern_processio_01.webp" width="150"> | `new_year_lantern_processio_01` | Фонарный праздник / Lantern Procession | vintage_book · warm · day | **high** | 9/10 | 9/10 | 359.6·0.0·8·0.104·0.444 | 0.209 |
-| <img src="site/previews/new_year_harbor_leads_01.webp" width="150"> | `new_year_harbor_leads_01` | Праздник в гавани / Harbor of Lights | folk · cold_blue · night | **high** | 9/10 | 9/10 | 643.9·0.0·8·0.0·0.309 | 0.031 |
-| <img src="site/previews/winter_passenger_train_01.webp" width="150"> | `winter_passenger_train_01` | Снежная станция / Snowbound Station | vintage_book · warm · day | **high** | 9/10 | 9/10 | 392.7·0.0·8·0.062·0.523 | 0.201 |
+| preview | id (copy to reject) | title | style (asked→seen) · profile · time | quality | AI | assemble | max◆ | puzzle (sharp·flat·zones·twin·twin12×16·tone·dark) | warmth |
+|---|---|---|---|---|---|---|---|---|---|
+| <img src="site/previews/cyberpunk_stacked_walkways_01.webp" width="150"> | `cyberpunk_stacked_walkways_01` | Город-переход / Skyway City | cinematic_photo→cyberpunk_neon · isometric · night | **medium** | 9/10 | 9/10 | 500 | 286.0·0.0·8·0.042·0.229·0.278·0.062 | 0.045 |
+| <img src="site/previews/winter_blue_walls_01.webp" width="150"> | `winter_blue_walls_01` | Ледяная расселина / Glacier Crevasse | cinematic_photo · close_up · day | **medium** | 9/10 | 9/10 | 96 | 164.5·0.0·8·0.229·0.755·0.826·0.0⚠️ | -0.398 |
+| <img src="site/previews/cars_original_slung_01.webp" width="150"> | `cars_original_slung_01` | Соль и турбины / Saltflat Turbines | cinematic_photo · diagonal · day | **medium** | 8/10 | 8/10 | 280 | 278.2·0.042·8·0.292·0.547·0.616·0.034 | -0.038 |
+| <img src="site/previews/far_seas_rocky_tide_01.webp" width="150"> | `far_seas_rocky_tide_01` | Тайны отлива / Tidepool Treasures | anime_scenic · top_down · day | **medium** | 9/10 | 9/10 | 500 | 340.5·0.0·8·0.0·0.052·0.251·0.032 | 0.152 |
+| <img src="site/previews/myths_long_bodied_01.webp" width="150"> | `myths_long_bodied_01` | Дракон ущелья / Gorge Dragon | anime_scenic · panoramic · day | **medium** | 8/10 | 8/10 | 500 | 395.2·0.0·8·0.062·0.073·0.31·0.003 | 0.0 |
+| <img src="site/previews/realms_immense_underground_01.webp" width="150"> | `realms_immense_underground_01` | Хрустальный грот / Crystal Cavern Path | anime_scenic · environmental · day | **medium** | 8/10 | 9/10 | 500 | 253.9·0.0·8·0.042·0.161·0.445·0.006 | 0.083 |
 
-## Auto-rejected (puzzle pre-check or vision judge)
+## Creative director — 6/22 ideas chosen (`gpt-6-luna`)
 
-- `new_year_families_skate_01` — score 8/10: судья отметил большие плоские зоны (лёд и небо) — `flaws.flat_zones`. Оставлено отклонённым, как ты просил.
-
-## Резерв (тёплая палитра — НЕ публикуется; выбери отсюда вручную)
-
-Оба кадра прошли судью (AI 9/10) и были хороши, но тёплые — срезаны только
-diversity-бэкстопом, не по собираемости (twin/tone в норме). Перенесены в
-`pool/reserve/` (`images/<id>.webp` + `previews/`), в каталог не попадают. Назови
-id — верну в `site/` и опубликую.
-
-| preview | id | тема | сюжет |
-|---|---|---|---|
-| <img src="pool/reserve/previews/new_year_brass_band_01.webp" width="150"> | `new_year_brass_band_01` | new_year | brass band at midnight in a snow-dusted station concourse, garlands, glass roof |
-| <img src="pool/reserve/previews/winter_visitors_wander_01.webp" width="150"> | `winter_visitors_wander_01` | winter | visitors among citrus trees in a warmly lit conservatory on a snowy day |
-
-## Creative director — 12/42 ideas chosen (`gpt-6-luna`)
-
-| ✓ | idea | theme | wow | puzzle | note |
-|---|---|---|---|---|---|
-| ✅ | Ice climbers scale a frozen waterfall while a partner sorts ropes and carabiners on a ledge below. | winter | 9 | 9 | Icy ridges, climbing gear, and tiny figures create a dramatic maze of detail. |
-| ✅ | Neighbors gather around a tall illuminated fir in a snowy town square decorated with handmade star lanterns. | new_year | 9 | 9 | The tree, lanterns, bundled crowds, and surrounding façades distribute detail across the scene. |
-| ✅ | Fireworks bloom above a snowy river as rowers' boathouses and moored skiffs catch the colored reflections. | new_year | 10 | 8 | Reflections, boats, snow, and layered bursts make a striking scene without relying on empty sky. |
-| ✅ | A clockmaker and apprentices gather around a newly repaired clock mechanism as midnight approaches. | new_year | 9 | 9 | Tiny gears, tools, hands, and brass components offer wonderfully precise puzzle detail. |
-| ✅ | Families skate beneath strings of lanterns at a midnight rink bordered by food carts and bundled spectators. | new_year | 9 | 9 | Skate trails, lanterns, carts, and figures provide lots of small, connected details. |
-| ✅ | A lantern procession winds through a snowy old quarter as musicians lead families toward a riverside celebration. | new_year | 9 | 9 | The winding procession links detailed costumes, lanterns, doorways, and street decorations. |
-| ✅ | A brass band plays a midnight tune in a snow-dusted station concourse beneath garlands and a great glass roof. | new_year | 9 | 9 | Musicians, instruments, travelers, garlands, and roof framing provide abundant detail. |
-| ✅ | A harbor tug leads a string of festoon-lit boats through a midnight celebration among docks and stacked lobster pots. | new_year | 9 | 9 | Boats, ropes, dock gear, lights, and water reflections give the harbor a dense visual rhythm. |
-| ✅ | A red passenger train eases into a snowbound station where porters unload parcels beneath iron roof trusses. | winter | 8 | 9 | The train, roof structure, luggage, and passengers offer many distinct shapes. |
-| ✅ | Visitors wander among citrus trees and fern-filled paths inside a warmly lit conservatory on a snowy day. | winter | 8 | 9 | Leafy plants, glass panes, visitors, and snow beyond create detail throughout. |
-| ✅ | Astronomers adjust a brass telescope beneath the opened dome of a snow-dusted mountain observatory. | winter | 9 | 8 | Curved metal ribs, instruments, coats, and snowy glimpses make an unusual, detailed interior. |
-| ✅ | A village ice-carving contest fills the square with sculptors shaping swans, bears, and curling vines. | winter | 8 | 9 | Each sculpture and tool station offers a different pattern without leaving the single scene. |
-|  | A horse-drawn sleigh crosses a covered bridge where lanterns glow among snow-lined beams and wooden rails. | winter | 8 | 9 | Repeating beams frame the horses, lanterns, harness, and snowy approach. |
-|  | A canal lockkeeper guides a narrow boat through a snowy lock lined with ropes, gates, and old mechanisms. | winter | 8 | 9 | Lock hardware and boat details create a satisfying arrangement of interlocking shapes. |
-|  | Travelers in a warmly lit night train carriage share pastries and sparkling cider as snow slides past the windows. | new_year | 8 | 9 | Seat patterns, luggage, passengers, and window scenes create varied sections throughout. |
-|  | A pastry team decorates tiny iced cakes and fruit tarts in a bakery window glowing on New Year's Eve. | new_year | 8 | 9 | Pastries, piping bags, tins, and shop details offer color and fine-grained variety. |
-|  | Residents celebrate from a lively apartment courtyard filled with balcony plants, party dishes, and twinkling lights. | new_year | 8 | 9 | Balconies and courtyard tables create many little scenes while remaining one connected place. |
-|  | A countryside barn dance gathers fiddlers, dancers, and a sleepy farm dog beneath strings of warm bulbs. | new_year | 8 | 9 | Dance patterns, barn beams, instruments, and farm decorations make every area interesting. |
-|  | A ceramic studio hosts a New Year's gathering where guests paint small bowls among shelves of glazed pots and brushes. | new_year | 8 | 9 | Painted designs, tools, pottery shelves, and guests give the scene many satisfying pieces. |
-|  | A narrow winter stream tumbles between snow-covered rocks as a fox drinks beneath icicle-fringed roots. | winter | 8 | 8 | The winding waterline and textured stones contrast beautifully with snow and fur. |
-|  | A dog-sled team climbs a wooded pass while its musher checks a trail marker beside a drifted pine. | winter | 8 | 8 | Harnesses, dogs, trees, and trail gear make a strong sequence of small details. |
-|  | Scientists in bright parkas service weather instruments at a remote snow-buried mountain station. | winter | 8 | 8 | Equipment, cables, clothing, and wind-sculpted snow give the scene intricate structure. |
-|  | A family adds handmade ornaments to a fir tree in a snug parlor seen through an open doorway. | new_year | 8 | 8 | The doorway frames a busy room of ornaments, gifts, furniture, and family activity. |
-|  | Friends toast the turning year on a rooftop terrace ringed with potted evergreens, blankets, and glowing windows. | new_year | 8 | 8 | People, terrace objects, rooflines, and window patterns keep the night scene full. |
-|  | Neighbors fold dumplings together in a bustling kitchen before carrying steaming trays to the table. | new_year | 7 | 9 | Hands, dumplings, bowls, ingredients, and patterned cloth make an engaging tabletop puzzle. |
-|  | A couple raises sparklers on a snowy footbridge while bundled neighbors cross beneath strings of paper lanterns. | new_year | 8 | 8 | Bridge ironwork, reflections, lanterns, and small figures make the composition richly layered. |
-|  | A family of amateur astronomers celebrates midnight on a snowy hilltop beside telescopes, thermoses, and star charts. | new_year | 8 | 8 | The people and carefully arranged observing gear make the night setting detailed throughout. |
-|  | A snowshoe hare threads between red-berried branches and tiny animal tracks in a dense winter thicket. | winter | 7 | 8 | Interlaced twigs, tracks, and fur make a lively pattern across the frame. |
-|  | Skaters weave around a frozen pond while a bundled musician plays beside a ring of lanterns. | winter | 7 | 8 | Curving skate marks, reflections, and little groups create satisfying visual paths. |
-|  | Ice fishers tend colorful little huts and tip-up flags on a frozen lake scattered with gear. | winter | 7 | 8 | Hut details and branching cracks break up the ice into many puzzle-friendly areas. |
-|  | A chimney sweep balances on a snow-dusted roof as pigeons flutter around tiled chimneys and dormer windows. | winter | 7 | 8 | Roof tiles, chimney pots, birds, and clustered windows make every section distinctive. |
-|  | A baker carries a tiered tray of warm rolls through a snowy lane as neighbors sweep their doorsteps. | winter | 7 | 8 | Shopfront details, baskets, bundled figures, and footprints reward close looking. |
-|  | Cyclists wheel their decorated bicycles across an old stone bridge where snow gathers in the carved railings. | winter | 7 | 8 | Bicycle spokes, stonework, scarves, and snowy river edges make a finely varied composition. |
-|  | A bundled laundromat worker shakes snow from a rug outside a colorful row of steaming washer windows. | winter | 7 | 8 | Window circles, laundry, snowbanks, and neighboring doors build a busy street scene. |
-|  | A keeper feeds seals in a snowy harbor aquarium yard filled with nets, buckets, and frosted railings. | winter | 7 | 8 | Seals, rippling water, equipment, and icy railings provide varied shapes and surfaces. |
-|  | A potter glazes small bowls beside a frost-patterned studio window crowded with tools and drying pots. | winter | 7 | 8 | Clay shapes, brushes, shelves, and window frost make the cozy interior richly textured. |
-|  | A flock of waxwings feeds on frozen crabapples beside a cottage wall hung with skates and garden tools. | winter | 7 | 8 | Bird markings, berries, branches, and wall-hung objects form a dense tapestry. |
-|  | A night gardener arranges winter branches, seed pods, and tiny lights into a celebratory doorway wreath. | new_year | 7 | 8 | Hands, natural materials, ribbons, and gardening tools create tactile close-up detail. |
-|  | Gardeners prune a snow-covered apple orchard, stacking cut branches beside baskets of windfall fruit. | winter | 6 | 8 | Branch patterns, tools, baskets, and footprints fill the orchard with varied textures. |
-|  | Sheep nose through fresh snow in a farmyard dotted with hay bales, buckets, and a weathered red barn. | winter | 6 | 8 | Animal coats and farm objects keep the snowy ground from feeling empty. |
-|  | Chickadees, finches, and a red squirrel crowd a seed feeder tucked among snowy fir branches. | winter | 6 | 7 | Feathers, cones, seed, and layered boughs keep the small scene richly varied. |
-|  | A red squirrel stashes pinecones in a hollow tree while nuthatches pick at seeds on the bark nearby. | winter | 6 | 7 | Bark grooves, cones, birds, and the squirrel's curled tail create compact detail. |
+| ✓ | idea | theme | world | palette family | profile | wow | puzzle |
+|---|---|---|---|---|---|---|---|
+| ✅ | Stacked walkways and suspended platforms thread through a towering future-city interior lit by abstract, glyphless panels. | cyberpunk | architecture | violet and lime | isometric | 9 | 9 |
+| ✅ | Blue ice walls twist through a narrow glacier crevasse, revealing deep layers and suspended bubbles. | winter | nature | glacier blue | close_up | 9 | 8 |
+| ✅ | An original low-slung fictional vehicle with a split canopy and exposed rear turbines leans into a barren salt-flat curve. | cars | mechanics | turquoise and coral | diagonal | 9 | 8 |
+| ✅ | A rocky tide-pool shelf is crowded with anemones, crabs, shells and ribbons of kelp at low tide. | far_seas | water | turquoise and coral | top_down | 8 | 9 |
+| ✅ | A long-bodied jade dragon coils across a mistless mountain gorge, its ridged silhouette following the cliffs. | myths | fantasy_landscape | jade and limestone | panoramic | 9 | 8 |
+| ✅ | An immense underground cavern opens around natural crystal columns, shelf fungi and a winding path of pale stone. | realms | fantasy_landscape | violet and yellow | environmental | 9 | 8 |
+|  | A giant tree’s exposed root system bridges a fern-filled ravine, with tiny waterfalls threading between the roots. | realms | fantasy_landscape | emerald and earth | environmental | 9 | 8 |
+|  | A solitary lynx pauses among frost-coated birches and exposed roots in a quiet winter wood. | winter | animals | silver and umber | character_scene | 8 | 8 |
+|  | A wind-battered coastal headland holds a crowded colony of winter seabirds above shelves of sea ice. | winter | animals | cold stone and cream | panoramic | 8 | 8 |
+|  | A mossy stone shrine stair climbs through cedar roots to a small timber sanctuary tucked into the mountainside. | japan | architecture | deep green and stone | architectural | 8 | 8 |
+|  | A dense fern gorge descends in tiers around a narrow stream, with no paths or structures in sight. | wild_nature | nature | green monochrome | environmental | 8 | 8 |
+|  | A troop of macaques moves through a high jungle canopy among looping vines and broad seedpods. | wildlife | animals | leaf green and ochre | environmental | 8 | 8 |
+|  | A crowded inventor’s workbench holds a half-built brass automaton, hand tools, gears and carefully sorted springs. | workshops | workshop | brass and teal | top_down | 7 | 9 |
+|  | A curious fox-spirit with pale fur and a fan-shaped tail studies a cluster of weathered stone markers in an evergreen grove. | myths | character | cream and evergreen | character_scene | 8 | 8 |
+|  | A fractured basalt coastline reveals a maze of narrow rock channels and hardy succulents above the surf line. | wild_nature | nature | black and green | close_up | 8 | 8 |
+|  | A great hornbill pair tends a nest cavity high in a broad-canopied fig tree amid dense tropical foliage. | wildlife | animals | green and saffron | character_scene | 8 | 8 |
+|  | A compact curiosity shop displays antique lenses, carved wooden puzzles, mineral specimens and intricate clockwork across its shelves. | workshops | interior | earthy jewel tones | object_collection | 7 | 9 |
+|  | Wind-sculpted snow dunes curl around dark volcanic rock spires on a treeless plateau. | winter | nature | slate and ice | environmental | 8 | 7 |
+|  | Tiny skaters trace intersecting paths across a frozen lake ringed by distant dark hills. | winter | water | icy pastel | top_down | 7 | 8 |
+|  | A quiet timber townhouse lane steps downhill past weathered shopfronts and plain indigo noren curtains. | japan | architecture | indigo and wood | diagonal | 7 | 8 |
+|  | A steep mountain pass cuts between frost-dark cliffs, with a tiny line of climbers crossing the distant ridge. | winter | nature | earthy gray | diagonal | 7 | 7 |
+|  | A frost-rimed grove of ancient pines surrounds a bare, snow-dusted clearing patterned with long blue shadows. | winter | nature | green and frost | symmetrical | 7 | 7 |
