@@ -1,7 +1,7 @@
 {
   "schema": "snappuzzle.catalog/1",
   "base_url": "https://nicolaisova97.github.io/puzzle-content/",
-  "count": 56,
+  "count": 62,
   "items": [
     {
       "id": "winter_snowy_forest_01",
@@ -2249,6 +2249,263 @@
       "quality": "high",
       "warmth": 0.085,
       "theme": "myths"
+    },
+    {
+      "id": "cyberpunk_stacked_walkways_01",
+      "category": "future",
+      "category_label": {
+        "ru": "Будущее",
+        "en": "Future"
+      },
+      "title": {
+        "ru": "Город-переход",
+        "en": "Skyway City"
+      },
+      "tags": [
+        "futuristic",
+        "city",
+        "walkways",
+        "neon",
+        "garden",
+        "architecture",
+        "sci-fi"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/cyberpunk_stacked_walkways_01.webp",
+        "thumb": "previews/cyberpunk_stacked_walkways_01.webp"
+      },
+      "style": "cyberpunk_neon",
+      "palette": "cold_blue",
+      "time_of_day": "night",
+      "composition_profile": "isometric",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied detail fills the frame with few indistinct areas.",
+      "quality": "medium",
+      "warmth": 0.045,
+      "theme": "cyberpunk"
+    },
+    {
+      "id": "winter_blue_walls_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Ледяная расселина",
+        "en": "Glacier Crevasse"
+      },
+      "tags": [
+        "glacier",
+        "ice",
+        "crevasse",
+        "bubbles",
+        "blue",
+        "winter",
+        "nature"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/winter_blue_walls_01.webp",
+        "thumb": "previews/winter_blue_walls_01.webp"
+      },
+      "style": "cinematic_photo",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "composition_profile": "close_up",
+      "max_pieces": 96,
+      "max_pieces_reason": "Rich, varied ice textures and fractures remain distinguishable edge to edge · capped to 96 by puzzle metrics",
+      "quality": "medium",
+      "warmth": -0.398,
+      "theme": "winter"
+    },
+    {
+      "id": "cars_original_slung_01",
+      "category": "cars",
+      "category_label": {
+        "ru": "Машины",
+        "en": "Cars"
+      },
+      "title": {
+        "ru": "Соль и турбины",
+        "en": "Saltflat Turbines"
+      },
+      "tags": [
+        "vehicle",
+        "saltflat",
+        "turbines",
+        "desert",
+        "mountains",
+        "speed"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/cars_original_slung_01.webp",
+        "thumb": "previews/cars_original_slung_01.webp"
+      },
+      "style": "cinematic_photo",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "composition_profile": "diagonal",
+      "max_pieces": 280,
+      "max_pieces_reason": "Rich vehicle and terrain detail, with some smooth sky limiting higher counts.",
+      "quality": "medium",
+      "warmth": -0.038,
+      "theme": "cars"
+    },
+    {
+      "id": "far_seas_rocky_tide_01",
+      "category": "sea",
+      "category_label": {
+        "ru": "Море",
+        "en": "Sea"
+      },
+      "title": {
+        "ru": "Тайны отлива",
+        "en": "Tidepool Treasures"
+      },
+      "tags": [
+        "tidepool",
+        "anemone",
+        "crab",
+        "kelp",
+        "seashell",
+        "starfish",
+        "coast"
+      ],
+      "difficulty": "medium",
+      "price": 150,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/far_seas_rocky_tide_01.webp",
+        "thumb": "previews/far_seas_rocky_tide_01.webp"
+      },
+      "style": "anime_scenic",
+      "palette": "green",
+      "time_of_day": "day",
+      "composition_profile": "top_down",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied detail and clear landmarks are spread across the frame.",
+      "quality": "medium",
+      "warmth": 0.152,
+      "theme": "far_seas"
+    },
+    {
+      "id": "myths_long_bodied_01",
+      "category": "myths",
+      "category_label": {
+        "ru": "Мифы и легенды",
+        "en": "Myths & Legends"
+      },
+      "title": {
+        "ru": "Дракон ущелья",
+        "en": "Gorge Dragon"
+      },
+      "tags": [
+        "dragon",
+        "mountains",
+        "gorge",
+        "waterfall",
+        "village",
+        "autumn",
+        "fantasy"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/myths_long_bodied_01.webp",
+        "thumb": "previews/myths_long_bodied_01.webp"
+      },
+      "style": "anime_scenic",
+      "palette": "warm",
+      "time_of_day": "day",
+      "composition_profile": "panoramic",
+      "max_pieces": 500,
+      "max_pieces_reason": "Dense, varied detail throughout; only the upper sky is relatively calm.",
+      "quality": "medium",
+      "warmth": 0.0,
+      "theme": "myths"
+    },
+    {
+      "id": "realms_immense_underground_01",
+      "category": "fantasy",
+      "category_label": {
+        "ru": "Фэнтези",
+        "en": "Fantasy"
+      },
+      "title": {
+        "ru": "Хрустальный грот",
+        "en": "Crystal Cavern Path"
+      },
+      "tags": [
+        "crystals",
+        "cavern",
+        "waterfall",
+        "bridge",
+        "fantasy",
+        "flowers",
+        "adventure"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/realms_immense_underground_01.webp",
+        "thumb": "previews/realms_immense_underground_01.webp"
+      },
+      "style": "anime_scenic",
+      "palette": "green",
+      "time_of_day": "day",
+      "composition_profile": "environmental",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied detail and clear landmarks extend across the whole image.",
+      "quality": "medium",
+      "warmth": 0.083,
+      "theme": "realms"
     }
   ]
 }
