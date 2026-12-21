@@ -1,7 +1,7 @@
 {
   "schema": "snappuzzle.catalog/1",
   "base_url": "https://nicolaisova97.github.io/puzzle-content/",
-  "count": 56,
+  "count": 62,
   "items": [
     {
       "id": "winter_snowy_forest_01",
@@ -2249,6 +2249,264 @@
       "quality": "high",
       "warmth": 0.085,
       "theme": "myths"
+    },
+    {
+      "id": "cyberpunk_vertical_slice_01",
+      "category": "future",
+      "category_label": {
+        "ru": "Будущее",
+        "en": "Future"
+      },
+      "title": {
+        "ru": "Город ярусами",
+        "en": "City in Layers"
+      },
+      "tags": [
+        "futuristic",
+        "city",
+        "transit",
+        "gardens",
+        "architecture",
+        "evening",
+        "urban"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/cyberpunk_vertical_slice_01.webp",
+        "thumb": "previews/cyberpunk_vertical_slice_01.webp"
+      },
+      "style": "cinematic_photo",
+      "palette": "cold_blue",
+      "time_of_day": "evening",
+      "composition_profile": "architectural",
+      "max_pieces": 150,
+      "max_pieces_reason": "Fine detail and strong variation cover nearly the entire frame. · capped to 150 by puzzle metrics",
+      "quality": "medium",
+      "warmth": 0.0,
+      "theme": "cyberpunk"
+    },
+    {
+      "id": "far_seas_full_frame_01",
+      "category": "sea",
+      "category_label": {
+        "ru": "Море",
+        "en": "Sea"
+      },
+      "title": {
+        "ru": "Коралловый риф",
+        "en": "Coral Reef"
+      },
+      "tags": [
+        "reef",
+        "coral",
+        "ray",
+        "fish",
+        "underwater",
+        "ocean",
+        "marine"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/far_seas_full_frame_01.webp",
+        "thumb": "previews/far_seas_full_frame_01.webp"
+      },
+      "style": "cinematic_photo",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "composition_profile": "environmental",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich textures fill most areas; patterned open water is the main challenge.",
+      "quality": "medium",
+      "warmth": 0.028,
+      "theme": "far_seas"
+    },
+    {
+      "id": "wild_nature_gigantic_redwo_01",
+      "category": "nature",
+      "category_label": {
+        "ru": "Природа",
+        "en": "Nature"
+      },
+      "title": {
+        "ru": "Гиганты секвойи",
+        "en": "Redwood Cathedral"
+      },
+      "tags": [
+        "redwood",
+        "forest",
+        "ferns",
+        "moss",
+        "sunbeams",
+        "woodland",
+        "nature"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/wild_nature_gigantic_redwo_01.webp",
+        "thumb": "previews/wild_nature_gigantic_redwo_01.webp"
+      },
+      "style": "cinematic_photo",
+      "palette": "green",
+      "time_of_day": "day",
+      "composition_profile": "environmental",
+      "max_pieces": 48,
+      "max_pieces_reason": "Fine bark and foliage detail spans the frame; repeated trunks add challenge. · capped to 48 by puzzle metrics",
+      "quality": "medium",
+      "warmth": 0.16,
+      "theme": "wild_nature"
+    },
+    {
+      "id": "workshops_inventors_overhe_01",
+      "category": "workshops",
+      "category_label": {
+        "ru": "Мастерские",
+        "en": "Workshops"
+      },
+      "title": {
+        "ru": "Осенний механик",
+        "en": "Autumn Inventor's Desk"
+      },
+      "tags": [
+        "inventor",
+        "workshop",
+        "mechanisms",
+        "botanical",
+        "autumn",
+        "tools",
+        "illustration"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/workshops_inventors_overhe_01.webp",
+        "thumb": "previews/workshops_inventors_overhe_01.webp"
+      },
+      "style": "anime_scenic",
+      "palette": "warm",
+      "time_of_day": "day",
+      "composition_profile": "top_down",
+      "max_pieces": 500,
+      "max_pieces_reason": "Dense, varied detail and distinct shapes cover nearly the entire frame.",
+      "quality": "medium",
+      "warmth": 0.254,
+      "theme": "workshops"
+    },
+    {
+      "id": "myths_white_feathered_01",
+      "category": "myths",
+      "category_label": {
+        "ru": "Мифы и легенды",
+        "en": "Myths & Legends"
+      },
+      "title": {
+        "ru": "Феникс над пиками",
+        "en": "Phoenix Over Peaks"
+      },
+      "tags": [
+        "phoenix",
+        "fantasy",
+        "mountains",
+        "waterfall",
+        "autumn",
+        "temple",
+        "landscape"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/myths_white_feathered_01.webp",
+        "thumb": "previews/myths_white_feathered_01.webp"
+      },
+      "style": "anime_scenic",
+      "palette": "warm",
+      "time_of_day": "day",
+      "composition_profile": "diagonal",
+      "max_pieces": 280,
+      "max_pieces_reason": "Detailed throughout, but broad blue sky patches limit finer assembly.",
+      "quality": "medium",
+      "warmth": 0.018,
+      "theme": "myths"
+    },
+    {
+      "id": "realms_vast_cavern_01",
+      "category": "fantasy",
+      "category_label": {
+        "ru": "Фэнтези",
+        "en": "Fantasy"
+      },
+      "title": {
+        "ru": "Лестница в кристаллах",
+        "en": "Crystal Stairway"
+      },
+      "tags": [
+        "crystal",
+        "cavern",
+        "staircase",
+        "fungi",
+        "fantasy",
+        "waterfall",
+        "village"
+      ],
+      "difficulty": "medium",
+      "price": 150,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/realms_vast_cavern_01.webp",
+        "thumb": "previews/realms_vast_cavern_01.webp"
+      },
+      "style": "anime_scenic",
+      "palette": "cold_blue",
+      "time_of_day": "night",
+      "composition_profile": "architectural",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied detail fills the frame; stone steps remain textured.",
+      "quality": "medium",
+      "warmth": -0.101,
+      "theme": "realms"
     }
   ]
 }
