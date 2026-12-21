@@ -1,0 +1,643 @@
+{
+  "generated_at": "2026-12-21T16:48:15",
+  "provider": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "quality": "medium",
+  "size": "1024x1536",
+  "qc_model": "gpt-6-luna",
+  "cost_usd": 0.2425,
+  "image_cost_usd": 0.2377,
+  "qc_cost_usd": 0.0048,
+  "qc_tokens": {
+    "in": 17895,
+    "out": 6037
+  },
+  "cost_cap": 3.0,
+  "images": 7,
+  "image_cap": 12,
+  "stopped": null,
+  "accepted": 6,
+  "rejected": 0,
+  "reserved": 0,
+  "diversity": {
+    "count": 6,
+    "warm": 2,
+    "warm_fraction": 0.333,
+    "warm_cap": 0.333,
+    "warm_ok": true,
+    "by_style": {
+      "cinematic_photo": 3,
+      "anime_scenic": 3
+    },
+    "by_palette": {
+      "cold_blue": 3,
+      "green": 1,
+      "warm": 2
+    },
+    "by_time": {
+      "evening": 1,
+      "day": 4,
+      "night": 1
+    },
+    "mean_warmth": 0.06
+  },
+  "creative_director": {
+    "model": "gpt-6-luna",
+    "brainstormed": 21,
+    "chosen": 6,
+    "ideas": [
+      {
+        "subject": "A vertical slice through a future city reveals stacked transit balconies, compact rooftop gardens and tiny lift platforms between immense facades.",
+        "theme": "cyberpunk",
+        "wow": 9,
+        "puzzle": 9,
+        "score": 9.0,
+        "chosen": true,
+        "note": "The dense vertical layers offer a rewarding mix of large structural shapes and small discoveries.",
+        "composition_profile": "architectural",
+        "viewpoint": "steep upward view through the layered street canyon",
+        "palette_family": "violet and acid green",
+        "world": "architecture",
+        "motifs": [
+          "stacked balconies",
+          "lift platforms",
+          "rooftop gardens",
+          "abstract light panels"
+        ]
+      },
+      {
+        "subject": "A full-frame coral reef cross-section teems with branching corals, small fish, sea fans and a single broad ray gliding through a sunlit opening.",
+        "theme": "far_seas",
+        "wow": 9,
+        "puzzle": 9,
+        "score": 9.0,
+        "chosen": true,
+        "note": "A packed but readable ecosystem gives every region a different shape, texture and color.",
+        "composition_profile": "environmental",
+        "viewpoint": "underwater side view through the reef",
+        "palette_family": "turquoise and coral",
+        "world": "water",
+        "motifs": [
+          "branching coral",
+          "small fish",
+          "sea fans",
+          "broad ray"
+        ]
+      },
+      {
+        "subject": "A gigantic redwood grove fills the frame, with fallen trunks, fern terraces and tiny shafts of daylight revealing the scale of the trees.",
+        "theme": "wild_nature",
+        "wow": 9,
+        "puzzle": 8,
+        "score": 8.5,
+        "chosen": true,
+        "note": "Enormous vertical trunks and intricate forest-floor textures create varied, interlocking regions.",
+        "composition_profile": "environmental",
+        "viewpoint": "ground-level view looking deep into the grove",
+        "palette_family": "earthy green and umber",
+        "world": "nature",
+        "motifs": [
+          "redwood trunks",
+          "fern terraces",
+          "fallen log"
+        ]
+      },
+      {
+        "subject": "An inventor’s overhead workbench crowded with brass calipers, ceramic gears, folded paper mechanisms and a half-assembled mechanical seed pod.",
+        "theme": "workshops",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": true,
+        "note": "A dense arrangement of distinct tools and shapes rewards close looking without relying on a busy background.",
+        "composition_profile": "top_down",
+        "viewpoint": "directly overhead",
+        "palette_family": "brass and teal",
+        "world": "workshop",
+        "motifs": [
+          "calipers",
+          "ceramic gears",
+          "mechanical seed pod",
+          "folded paper"
+        ]
+      },
+      {
+        "subject": "A white-feathered phoenix wheels above a range of red stone pinnacles, its long tail tracing a broad curve through the open sky.",
+        "theme": "myths",
+        "wow": 9,
+        "puzzle": 8,
+        "score": 8.5,
+        "chosen": true,
+        "note": "A sweeping creature silhouette contrasts with crisp rock formations and generous open sky.",
+        "composition_profile": "diagonal",
+        "viewpoint": "distant upward view across the pinnacles",
+        "palette_family": "turquoise and coral",
+        "world": "fantasy_landscape",
+        "motifs": [
+          "phoenix",
+          "red stone pinnacles",
+          "curving tail feathers"
+        ]
+      },
+      {
+        "subject": "A vast cavern of blue crystal shelves rises around a winding staircase of natural stone, with luminous fungi tucked into deep crevices.",
+        "theme": "realms",
+        "wow": 9,
+        "puzzle": 8,
+        "score": 8.5,
+        "chosen": true,
+        "note": "Angular crystal planes and the winding stair offer strong geometry across a richly textured setting.",
+        "composition_profile": "architectural",
+        "viewpoint": "low view looking upward through the cavern",
+        "palette_family": "blue and lilac",
+        "world": "fantasy_landscape",
+        "motifs": [
+          "crystal shelves",
+          "stone staircase",
+          "luminous fungi"
+        ]
+      },
+      {
+        "subject": "A curiosity workshop’s wall of drawers, glass instruments and suspended brass mechanisms surrounds a small worktable holding an unfinished clockwork flower.",
+        "theme": "workshops",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "The layered shelves, hanging parts and central worktable create many distinct puzzle zones.",
+        "composition_profile": "isometric",
+        "viewpoint": "isometric view into the crowded room",
+        "palette_family": "copper and indigo",
+        "world": "interior",
+        "motifs": [
+          "drawer wall",
+          "glass instruments",
+          "brass mechanisms",
+          "clockwork flower"
+        ]
+      },
+      {
+        "subject": "A long-bodied sky dragon coils around a towering limestone spire above a high mountain gorge, its scales catching the light in small shifts of green.",
+        "theme": "myths",
+        "wow": 9,
+        "puzzle": 8,
+        "score": 8.5,
+        "chosen": false,
+        "note": "The dragon’s long curve connects the sharp spire and layered gorge into one dramatic, varied scene.",
+        "composition_profile": "character_scene",
+        "viewpoint": "distant upward view from the gorge floor",
+        "palette_family": "green and ochre",
+        "world": "fantasy_landscape",
+        "motifs": [
+          "sky dragon",
+          "limestone spire",
+          "mountain gorge"
+        ]
+      },
+      {
+        "subject": "An immense future-city transit atrium spirals upward in open tiers, with suspended walkways, luminous plant beds and small silent delivery drones.",
+        "theme": "cyberpunk",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "A clear central structure anchors a dense arrangement of repeating walkways and small details.",
+        "composition_profile": "symmetrical",
+        "viewpoint": "centered view from the atrium floor",
+        "palette_family": "cyan and magenta",
+        "world": "architecture",
+        "motifs": [
+          "spiral tiers",
+          "suspended walkways",
+          "plant beds",
+          "delivery drones"
+        ]
+      },
+      {
+        "subject": "A chain of immense stone terraces floats above a cloudless green valley, their undersides layered with roots and hanging gardens.",
+        "theme": "realms",
+        "wow": 9,
+        "puzzle": 8,
+        "score": 8.5,
+        "chosen": false,
+        "note": "Distinct island silhouettes, root patterns and garden patches make a fantastical scene with varied assembly regions.",
+        "composition_profile": "panoramic",
+        "viewpoint": "distant level view across the valley",
+        "palette_family": "green and lilac",
+        "world": "fantasy_landscape",
+        "motifs": [
+          "floating terraces",
+          "exposed roots",
+          "hanging gardens"
+        ]
+      },
+      {
+        "subject": "An entirely original, low-slung vehicle with a split canopy and broad crescent fenders races along a pale desert ridge, leaving a thin dust trail.",
+        "theme": "cars",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "The invented silhouette and slanted ridge create motion while the desert palette keeps the forms legible.",
+        "composition_profile": "diagonal",
+        "viewpoint": "low three-quarter view from the slope",
+        "palette_family": "sand terracotta ochre",
+        "world": "nature",
+        "motifs": [
+          "split canopy",
+          "crescent fenders",
+          "dust trail"
+        ]
+      },
+      {
+        "subject": "A New Year’s gathering watches a fan of fireworks rise above a broad frozen river, with small figures spaced along the snowy bank.",
+        "theme": "new_year",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "The expansive dark sky, branching firework shapes and tiny spectators offer strong changes of scale.",
+        "composition_profile": "panoramic",
+        "viewpoint": "distant view from across the river",
+        "palette_family": "indigo and silver",
+        "world": "water",
+        "motifs": [
+          "fireworks",
+          "frozen river",
+          "scattered figures"
+        ]
+      },
+      {
+        "subject": "A troop of gelada monkeys moves across steep highland grassland, with adults grooming on a rocky shelf and juveniles weaving through tall tussocks.",
+        "theme": "wildlife",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Multiple natural poses and the slanted grassland provide an engaging spread of detail.",
+        "composition_profile": "panoramic",
+        "viewpoint": "distant side view across the slope",
+        "palette_family": "ochre and slate",
+        "world": "animals",
+        "motifs": [
+          "gelada monkeys",
+          "rocky shelf",
+          "tussock grass"
+        ]
+      },
+      {
+        "subject": "An entirely original, compact exploration vehicle with a faceted glass dome and six articulated wheels climbs a rust-colored canyon ledge.",
+        "theme": "cars",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "The close viewpoint makes the unusual mechanical details a tactile focal point against bold rock layers.",
+        "composition_profile": "close_up",
+        "viewpoint": "close low-angle view beside the front wheel",
+        "palette_family": "rust and cream",
+        "world": "nature",
+        "motifs": [
+          "faceted glass dome",
+          "articulated wheels",
+          "canyon ledge"
+        ]
+      },
+      {
+        "subject": "A Christmas eve gathering of caribou crosses a broad, frost-covered tundra beneath a deep green aurora, with no buildings or decorations in view.",
+        "theme": "christmas",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "The flowing aurora and scattered herd create a seasonal scene through landscape and light alone.",
+        "composition_profile": "environmental",
+        "viewpoint": "wide view from a low rise",
+        "palette_family": "green and ice blue",
+        "world": "animals",
+        "motifs": [
+          "caribou herd",
+          "aurora bands",
+          "frosted tundra"
+        ]
+      },
+      {
+        "subject": "A herd of pale musk oxen crossing a wind-scoured winter plateau, their dark forms spaced across ridges of hard-packed snow.",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 7,
+        "score": 7.5,
+        "chosen": false,
+        "note": "Repeating animal silhouettes and layered snow ridges make a broad, satisfying landscape to assemble.",
+        "composition_profile": "panoramic",
+        "viewpoint": "low viewpoint across the plateau",
+        "palette_family": "ice blue and charcoal",
+        "world": "animals",
+        "motifs": [
+          "musk oxen",
+          "wind-carved snow",
+          "distant ridges"
+        ]
+      },
+      {
+        "subject": "A narrow Japanese timber footbridge crosses a ravine of bright green moss and exposed roots beneath towering cedar trunks.",
+        "theme": "japan",
+        "wow": 7,
+        "puzzle": 8,
+        "score": 7.5,
+        "chosen": false,
+        "note": "The bridge cuts a clear diagonal through dense, finely varied greens.",
+        "composition_profile": "diagonal",
+        "viewpoint": "slightly elevated view along the bridge",
+        "palette_family": "green monochrome",
+        "world": "nature",
+        "motifs": [
+          "timber bridge",
+          "cedar trunks",
+          "mossy roots"
+        ]
+      },
+      {
+        "subject": "A Japanese stone lantern garden is seen from directly above, its raked gravel patterns interrupted by stepping stones, clipped pines and a small moss island.",
+        "theme": "japan",
+        "wow": 7,
+        "puzzle": 8,
+        "score": 7.5,
+        "chosen": false,
+        "note": "The orderly gravel curves and irregular plant forms balance clean geometry with natural detail.",
+        "composition_profile": "top_down",
+        "viewpoint": "directly overhead",
+        "palette_family": "sage and stone",
+        "world": "nature",
+        "motifs": [
+          "raked gravel",
+          "stepping stones",
+          "clipped pines",
+          "moss island"
+        ]
+      },
+      {
+        "subject": "A pair of secretary birds strides through sunlit grassland, one poised beside a termite mound while the other scans the open plain.",
+        "theme": "wildlife",
+        "wow": 7,
+        "puzzle": 7,
+        "score": 7.0,
+        "chosen": false,
+        "note": "Distinctive bird shapes stand out against a richly textured, open habitat.",
+        "composition_profile": "character_scene",
+        "viewpoint": "eye-level view across the grass",
+        "palette_family": "sand and olive",
+        "world": "animals",
+        "motifs": [
+          "secretary birds",
+          "termite mound",
+          "seed grasses"
+        ]
+      },
+      {
+        "subject": "Reindeer gather in a broad snowy clearing between dark spruce stands, their breath visible in the sharp winter air.",
+        "theme": "christmas",
+        "wow": 7,
+        "puzzle": 7,
+        "score": 7.0,
+        "chosen": false,
+        "note": "The varied herd poses and contrasting treeline break up the snow without cluttering the scene.",
+        "composition_profile": "environmental",
+        "viewpoint": "slightly elevated view across the clearing",
+        "palette_family": "blue gray and evergreen",
+        "world": "animals",
+        "motifs": [
+          "reindeer",
+          "spruce silhouettes",
+          "frosted grasses"
+        ]
+      },
+      {
+        "subject": "Wind-scoured ice hummocks and dark gravel bands stripe a frozen polar plain beneath a pale, uninterrupted winter sky.",
+        "theme": "winter",
+        "wow": 7,
+        "puzzle": 7,
+        "score": 7.0,
+        "chosen": false,
+        "note": "Subtle surface patterns and broad tonal bands keep an open landscape interesting without added clutter.",
+        "composition_profile": "panoramic",
+        "viewpoint": "low view across the level plain",
+        "palette_family": "white and graphite",
+        "world": "nature",
+        "motifs": [
+          "ice hummocks",
+          "gravel bands",
+          "frost crust"
+        ]
+      }
+    ]
+  },
+  "per_image": [
+    {
+      "id": "cyberpunk_vertical_slice_01",
+      "quality": "medium",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Dense architectural, garden, transit, and pedestrian details span nearly the whole frame.",
+        "Layered bridges and platforms make the scene engaging to assemble.",
+        "A small patch of smooth twilight sky offers less piece-level detail."
+      ],
+      "cost_usd": 0.034,
+      "warmth": 0.0,
+      "requested_style": "cinematic_photo",
+      "composition_profile": "architectural",
+      "viewpoint": "steep upward view through the layered street canyon",
+      "lighting": "cool electric light against a dim violet dusk",
+      "weather": "humid haze softening the highest walkways",
+      "style": "cinematic_photo",
+      "palette": "cold_blue",
+      "season": "summer",
+      "max_pieces": 150,
+      "max_pieces_reason": "Fine detail and strong variation cover nearly the entire frame. · capped to 150 by puzzle metrics",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 234.1,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.667,
+        "twin_fraction_fine": 0.615,
+        "dominant_tone": 0.309,
+        "dark_fraction": 0.089,
+        "pieces_cap": 150
+      }
+    },
+    {
+      "id": "far_seas_full_frame_01",
+      "quality": "medium",
+      "score": 9,
+      "assemble_interest": 8,
+      "reasons": [
+        "Vivid coral textures, fish, and sea fans provide detail across most of the frame.",
+        "The broad ray creates a strong focal point; some open water is less distinctive.",
+        "Matches the requested reef cross-section closely."
+      ],
+      "cost_usd": 0.034,
+      "warmth": 0.028,
+      "requested_style": "cinematic_photo",
+      "composition_profile": "environmental",
+      "viewpoint": "underwater side view through the reef",
+      "lighting": "filtered daylight from above",
+      "weather": "clear tropical water with gentle suspended currents",
+      "style": "cinematic_photo",
+      "palette": "cold_blue",
+      "season": "none",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich textures fill most areas; patterned open water is the main challenge.",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 248.0,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.188,
+        "twin_fraction_fine": 0.276,
+        "dominant_tone": 0.237,
+        "dark_fraction": 0.057,
+        "pieces_cap": 500
+      }
+    },
+    {
+      "id": "wild_nature_gigantic_redwo_01",
+      "quality": "medium",
+      "score": 9,
+      "assemble_interest": 8,
+      "reasons": [
+        "Redwood trunks, fallen logs, ferns, mushrooms, and forest-floor plants provide detail across the whole frame.",
+        "Vertical trunks repeat, but their bark textures, lighting, and positions remain distinguishable.",
+        "Sunbeams add depth and help reveal the scale of the grove."
+      ],
+      "cost_usd": 0.034,
+      "warmth": 0.16,
+      "requested_style": "cinematic_photo",
+      "composition_profile": "environmental",
+      "viewpoint": "ground-level view looking deep into the grove",
+      "lighting": "diffused daylight with narrow pale shafts",
+      "weather": "cool, still forest air with a trace of ground mist",
+      "style": "cinematic_photo",
+      "palette": "green",
+      "season": "summer",
+      "max_pieces": 48,
+      "max_pieces_reason": "Fine bark and foliage detail spans the frame; repeated trunks add challenge. · capped to 48 by puzzle metrics",
+      "dark_warning": "pieces look alike (98% of cells have a near-twin) — lowers max_pieces",
+      "puzzle": {
+        "sharpness": 263.7,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.979,
+        "twin_fraction_fine": 0.932,
+        "dominant_tone": 0.302,
+        "dark_fraction": 0.118,
+        "pieces_cap": 48
+      }
+    },
+    {
+      "id": "workshops_inventors_overhe_01",
+      "quality": "medium",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Intricate tools, diagrams, plants, mechanisms, and wood grain provide detail across the whole frame.",
+        "Strong shapes and varied colors make neighboring pieces distinguishable.",
+        "The overhead inventor's workshop closely fits the requested subject."
+      ],
+      "cost_usd": 0.034,
+      "warmth": 0.254,
+      "requested_style": "anime_scenic",
+      "composition_profile": "top_down",
+      "viewpoint": "directly overhead",
+      "lighting": "clear window light from one side",
+      "weather": "indoors, dry and calm",
+      "style": "anime_scenic",
+      "palette": "warm",
+      "season": "autumn",
+      "max_pieces": 500,
+      "max_pieces_reason": "Dense, varied detail and distinct shapes cover nearly the entire frame.",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 242.2,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.167,
+        "twin_fraction_fine": 0.365,
+        "dominant_tone": 0.609,
+        "dark_fraction": 0.009,
+        "pieces_cap": 500
+      }
+    },
+    {
+      "id": "myths_white_feathered_01",
+      "quality": "medium",
+      "score": 8,
+      "assemble_interest": 8,
+      "reasons": [
+        "Rich, varied detail across the landscape, buildings, foliage, water, and phoenix feathers",
+        "Open blue sky creates a few less-distinct areas near the top",
+        "The phoenix is prominent, though much of the image focuses on the surrounding scenery and travelers"
+      ],
+      "cost_usd": 0.034,
+      "warmth": 0.018,
+      "requested_style": "anime_scenic",
+      "composition_profile": "diagonal",
+      "viewpoint": "distant upward view across the pinnacles",
+      "lighting": "bright, even daylight",
+      "weather": "clear air with faint heat shimmer above the rock",
+      "style": "anime_scenic",
+      "palette": "warm",
+      "season": "autumn",
+      "max_pieces": 280,
+      "max_pieces_reason": "Detailed throughout, but broad blue sky patches limit finer assembly.",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 350.9,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.0,
+        "twin_fraction_fine": 0.078,
+        "dominant_tone": 0.371,
+        "dark_fraction": 0.001,
+        "pieces_cap": 500
+      }
+    },
+    {
+      "id": "realms_vast_cavern_01",
+      "quality": "medium",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Rich crystal, stone, foliage, architecture, and fungi detail spans the frame.",
+        "The winding staircase and varied structures provide strong visual landmarks.",
+        "Lower steps repeat in shape but retain plenty of stone texture and color variation."
+      ],
+      "cost_usd": 0.034,
+      "warmth": -0.101,
+      "requested_style": "anime_scenic",
+      "composition_profile": "architectural",
+      "viewpoint": "low view looking upward through the cavern",
+      "lighting": "cool light emitted by crystals and fungi",
+      "weather": "still underground air with faint mineral haze",
+      "style": "anime_scenic",
+      "palette": "cold_blue",
+      "season": "none",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied detail fills the frame; stone steps remain textured.",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 259.3,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.042,
+        "twin_fraction_fine": 0.151,
+        "dominant_tone": 0.32,
+        "dark_fraction": 0.009,
+        "pieces_cap": 500
+      }
+    }
+  ],
+  "rejected_items": [],
+  "reserved_items": []
+}
