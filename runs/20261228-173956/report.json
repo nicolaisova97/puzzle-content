@@ -1,0 +1,637 @@
+{
+  "generated_at": "2026-12-28T17:39:56",
+  "provider": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "quality": "medium",
+  "size": "1024x1536",
+  "qc_model": "gpt-6-luna",
+  "cost_usd": 0.2421,
+  "image_cost_usd": 0.2377,
+  "qc_cost_usd": 0.0044,
+  "qc_tokens": {
+    "in": 17904,
+    "out": 5206
+  },
+  "cost_cap": 3.0,
+  "images": 7,
+  "image_cap": 12,
+  "stopped": null,
+  "accepted": 6,
+  "rejected": 0,
+  "reserved": 0,
+  "diversity": {
+    "count": 6,
+    "warm": 0,
+    "warm_fraction": 0.0,
+    "warm_cap": 0.333,
+    "warm_ok": true,
+    "by_style": {
+      "epic_fantasy_paint": 1,
+      "cinematic_photo": 1,
+      "cyberpunk_neon": 1,
+      "anime_scenic": 3
+    },
+    "by_palette": {
+      "green": 1,
+      "cold_blue": 5
+    },
+    "by_time": {
+      "day": 4,
+      "night": 2
+    },
+    "mean_warmth": -0.055
+  },
+  "creative_director": {
+    "model": "gpt-6-luna",
+    "brainstormed": 21,
+    "chosen": 6,
+    "ideas": [
+      {
+        "subject": "A great bronze-scaled dragon coils around a sheer mountain pinnacle, its whiskers and mane streaming into the gorge wind.",
+        "theme": "myths",
+        "wow": 10,
+        "puzzle": 9,
+        "score": 9.5,
+        "chosen": true,
+        "note": "The dragon’s sweeping silhouette winds through richly layered rock formations.",
+        "composition_profile": "character_scene",
+        "viewpoint": "Low view from the gorge floor",
+        "palette_family": "bronze and jade",
+        "world": "fantasy_landscape",
+        "motifs": [
+          "coiling dragon",
+          "sheer pinnacle",
+          "streaming mane"
+        ]
+      },
+      {
+        "subject": "Skaters trace looping paths across a frozen river as distant fireworks bloom over the snowy banks.",
+        "theme": "new_year",
+        "wow": 9,
+        "puzzle": 9,
+        "score": 9.0,
+        "chosen": true,
+        "note": "The river’s sweeping curves contrast with crisp skater marks and colorful bursts.",
+        "composition_profile": "panoramic",
+        "viewpoint": "High oblique view following the river bend",
+        "palette_family": "midnight blue and bright multicolor",
+        "world": "water",
+        "motifs": [
+          "skater trails",
+          "fireworks",
+          "frozen river"
+        ]
+      },
+      {
+        "subject": "A vertical cyberpunk undercity stacks elevated walkways and compact dwellings around a deep central shaft of electric color.",
+        "theme": "cyberpunk",
+        "wow": 9,
+        "puzzle": 9,
+        "score": 9.0,
+        "chosen": true,
+        "note": "Interlocking platforms, cables, and light blocks make a complex, satisfying assembly.",
+        "composition_profile": "isometric",
+        "viewpoint": "Isometric view down through the urban shaft",
+        "palette_family": "violet and acid green",
+        "world": "architecture",
+        "motifs": [
+          "stacked walkways",
+          "cable bundles",
+          "glowing panels"
+        ]
+      },
+      {
+        "subject": "A coral reef wall fills the scene with branching corals, anemones, and schools of small fish weaving through crevices.",
+        "theme": "far_seas",
+        "wow": 9,
+        "puzzle": 9,
+        "score": 9.0,
+        "chosen": true,
+        "note": "The full-frame reef offers dense texture and many distinct forms without a horizon.",
+        "composition_profile": "environmental",
+        "viewpoint": "Close underwater view along the reef face",
+        "palette_family": "turquoise and coral",
+        "world": "water",
+        "motifs": [
+          "branching coral",
+          "anemones",
+          "reef fish"
+        ]
+      },
+      {
+        "subject": "A vast underground crystal cavern is crossed by narrow stone bridges, with mineral formations rising from a dark, dry floor.",
+        "theme": "realms",
+        "wow": 9,
+        "puzzle": 9,
+        "score": 9.0,
+        "chosen": true,
+        "note": "The central bridge provides structure while varied crystal facets make every region distinct.",
+        "composition_profile": "symmetrical",
+        "viewpoint": "Centered view along the main bridge",
+        "palette_family": "violet and yellow",
+        "world": "fantasy_landscape",
+        "motifs": [
+          "crystal spires",
+          "stone bridges",
+          "mineral facets"
+        ]
+      },
+      {
+        "subject": "A blue-white glacier crevasse opens through dark stone, with layered ice walls descending into a quiet frozen depth.",
+        "theme": "winter",
+        "wow": 9,
+        "puzzle": 8,
+        "score": 8.5,
+        "chosen": true,
+        "note": "Intricate bands, fractures, and tonal shifts make the ice rewarding to assemble.",
+        "composition_profile": "close_up",
+        "viewpoint": "From the rim, angled steeply into the crevasse",
+        "palette_family": "blue monochrome",
+        "world": "nature",
+        "motifs": [
+          "glacier fissure",
+          "layered ice",
+          "dark stone"
+        ]
+      },
+      {
+        "subject": "A dense fern gorge fills the frame, its layered leaves and slick stone walls surrounding a narrow ribbon of dark earth.",
+        "theme": "wild_nature",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "Many overlapping leaf shapes keep the full-frame greenery engaging without adding clutter.",
+        "composition_profile": "top_down",
+        "viewpoint": "Directly overhead into the gorge",
+        "palette_family": "green monochrome",
+        "world": "nature",
+        "motifs": [
+          "fern fronds",
+          "slick stone",
+          "dark earth"
+        ]
+      },
+      {
+        "subject": "A snow leopard pauses on a broken shale ledge above a high, treeless valley, its rosetted coat echoing the rock patterns.",
+        "theme": "wildlife",
+        "wow": 9,
+        "puzzle": 8,
+        "score": 8.5,
+        "chosen": false,
+        "note": "The animal’s patterned coat ties into the terrain, rewarding close looking across the image.",
+        "composition_profile": "character_scene",
+        "viewpoint": "Distant side view across the ledge",
+        "palette_family": "stone gray and cream",
+        "world": "animals",
+        "motifs": [
+          "snow leopard",
+          "shale ledge",
+          "mountain grasses"
+        ]
+      },
+      {
+        "subject": "A crowded inventor’s workbench holds brass linkages, ceramic gears, tiny hand tools, and a half-assembled walking mechanism.",
+        "theme": "workshops",
+        "wow": 8,
+        "puzzle": 9,
+        "score": 8.5,
+        "chosen": false,
+        "note": "Small mechanical details and overlapping tools create excellent piece-level variety.",
+        "composition_profile": "top_down",
+        "viewpoint": "Directly overhead across the bench",
+        "palette_family": "brass and teal",
+        "world": "workshop",
+        "motifs": [
+          "gear train",
+          "hand tools",
+          "walking mechanism"
+        ]
+      },
+      {
+        "subject": "Wind-carved ice ridges and exposed tawny grass stripe a vast frozen basin beneath a pale winter sky.",
+        "theme": "winter",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Long bands of ice and grass create satisfying interlocking shapes without visual clutter.",
+        "composition_profile": "panoramic",
+        "viewpoint": "Low, wide view across the basin",
+        "palette_family": "icy blue and muted earth",
+        "world": "nature",
+        "motifs": [
+          "ice ridges",
+          "frost crust",
+          "dry grass"
+        ]
+      },
+      {
+        "subject": "A weathered Japanese temple complex steps through a mossy cedar hillside, with tiled roofs appearing between trunks.",
+        "theme": "japan",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Overlapping rooflines and varied moss textures offer plenty of distinct piece shapes.",
+        "composition_profile": "architectural",
+        "viewpoint": "Elevated oblique view across the hillside",
+        "palette_family": "moss green and stone",
+        "world": "architecture",
+        "motifs": [
+          "cedar trunks",
+          "tiled roofs",
+          "mossy steps"
+        ]
+      },
+      {
+        "subject": "A fictional compact crawler with a split-level cockpit climbs through black volcanic scree beneath towering rust-red cliffs.",
+        "theme": "cars",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Angular terrain and an original vehicle form a bold, highly segmented image.",
+        "composition_profile": "environmental",
+        "viewpoint": "High side view across the slope",
+        "palette_family": "black and terracotta",
+        "world": "mechanics",
+        "motifs": [
+          "split-level cockpit",
+          "crawler wheels",
+          "volcanic scree"
+        ]
+      },
+      {
+        "subject": "Towering redwood trunks rise through a forest interior where fallen bark, ferns, and roots form a rugged floor.",
+        "theme": "wild_nature",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Vertical trunks divide the view into bold panels, while the forest floor adds intricate detail.",
+        "composition_profile": "environmental",
+        "viewpoint": "Low viewpoint looking up between trunks",
+        "palette_family": "earthy green and russet",
+        "world": "nature",
+        "motifs": [
+          "redwood trunks",
+          "exposed roots",
+          "forest ferns"
+        ]
+      },
+      {
+        "subject": "A troop of red-shanked douc langurs crosses a dense tropical canopy, their pale faces and russet legs threading between leaves.",
+        "theme": "wildlife",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "Distributed animals and varied foliage create multiple focal points across the frame.",
+        "composition_profile": "diagonal",
+        "viewpoint": "Canopy-height view through layered branches",
+        "palette_family": "leaf green and coral",
+        "world": "animals",
+        "motifs": [
+          "langurs",
+          "broad leaves",
+          "lianas"
+        ]
+      },
+      {
+        "subject": "A lone courier in a translucent rain cape crosses a multilevel future street beneath blank, color-shifting light panels.",
+        "theme": "cyberpunk",
+        "wow": 8,
+        "puzzle": 8,
+        "score": 8.0,
+        "chosen": false,
+        "note": "The small figure anchors an asymmetrical maze of platforms and reflective surfaces.",
+        "composition_profile": "character_scene",
+        "viewpoint": "Street-level view from behind the courier",
+        "palette_family": "cyan and magenta",
+        "world": "character",
+        "motifs": [
+          "rain cape",
+          "layered footbridges",
+          "blank light panels"
+        ]
+      },
+      {
+        "subject": "A bundled group gathers on a snow-covered ridge to watch the first sunrise of the year spill across distant peaks.",
+        "theme": "new_year",
+        "wow": 8,
+        "puzzle": 7,
+        "score": 7.5,
+        "chosen": false,
+        "note": "Distinct figures and layered mountain silhouettes provide clear, varied puzzle regions.",
+        "composition_profile": "character_scene",
+        "viewpoint": "Behind the group, at shoulder height",
+        "palette_family": "violet and rose",
+        "world": "character",
+        "motifs": [
+          "winter coats",
+          "ridge line",
+          "sunrise glow"
+        ]
+      },
+      {
+        "subject": "A small herd of reindeer stands among snow-laden evergreens in a quiet clearing, their breath visible in the dawn air.",
+        "theme": "christmas",
+        "wow": 7,
+        "puzzle": 8,
+        "score": 7.5,
+        "chosen": false,
+        "note": "Antler shapes, evergreen layers, and open snow make a rich but readable scene.",
+        "composition_profile": "environmental",
+        "viewpoint": "Eye-level view from the clearing’s edge",
+        "palette_family": "evergreen and silver",
+        "world": "animals",
+        "motifs": [
+          "reindeer",
+          "snow-laden firs",
+          "frosted breath"
+        ]
+      },
+      {
+        "subject": "A modest stone chapel sits among tall dark pines, its steep roof edged with snow and its windows glowing softly at twilight.",
+        "theme": "christmas",
+        "wow": 7,
+        "puzzle": 8,
+        "score": 7.5,
+        "chosen": false,
+        "note": "Strong roof geometry and repeating tree trunks create a pleasing mix of large and small pieces.",
+        "composition_profile": "architectural",
+        "viewpoint": "Slightly elevated three-quarter view",
+        "palette_family": "pine green and plum",
+        "world": "architecture",
+        "motifs": [
+          "stone chapel",
+          "snow-lined roof",
+          "pine trunks"
+        ]
+      },
+      {
+        "subject": "A narrow old-town lane bends past timber shopfronts, with indigo noren curtains shifting in a mild breeze.",
+        "theme": "japan",
+        "wow": 7,
+        "puzzle": 8,
+        "score": 7.5,
+        "chosen": false,
+        "note": "The angled lane leads the eye through layered façades, shutters, and paving.",
+        "composition_profile": "diagonal",
+        "viewpoint": "Street-level view from the lane’s bend",
+        "palette_family": "indigo and warm wood",
+        "world": "architecture",
+        "motifs": [
+          "timber facades",
+          "noren curtains",
+          "stone paving"
+        ]
+      },
+      {
+        "subject": "An entirely fictional low-slung vehicle with a crescent canopy and oversized faceted wheels cuts across a pale salt flat.",
+        "theme": "cars",
+        "wow": 8,
+        "puzzle": 7,
+        "score": 7.5,
+        "chosen": false,
+        "note": "The invented silhouette and long tire tracks give the composition strong directional energy.",
+        "composition_profile": "diagonal",
+        "viewpoint": "Low tracking view beside the vehicle",
+        "palette_family": "sand and turquoise",
+        "world": "mechanics",
+        "motifs": [
+          "crescent canopy",
+          "faceted wheels",
+          "salt flats"
+        ]
+      },
+      {
+        "subject": "A solitary musk ox picks its way across a steep, wind-scoured tundra slope, its coat catching on the icy gusts.",
+        "theme": "winter",
+        "wow": 7,
+        "puzzle": 7,
+        "score": 7.0,
+        "chosen": false,
+        "note": "The animal’s textured silhouette stands out against broad, clean snow shapes.",
+        "composition_profile": "diagonal",
+        "viewpoint": "Low side view looking up the slope",
+        "palette_family": "charcoal and pale blue",
+        "world": "animals",
+        "motifs": [
+          "musk ox",
+          "tundra grass",
+          "wind-carved snow"
+        ]
+      }
+    ]
+  },
+  "per_image": [
+    {
+      "id": "myths_great_bronze_01",
+      "quality": "medium",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Rich detail across the frame: dragon scales, cliffs, buildings, foliage, and waterfalls.",
+        "A few calm blue-sky and mist areas, but they are broken up by clouds and strong shapes.",
+        "No visible text, logos, gore, or recognizable protected characters."
+      ],
+      "cost_usd": 0.034,
+      "warmth": -0.014,
+      "requested_style": "cinematic_photo",
+      "composition_profile": "character_scene",
+      "viewpoint": "Low view from the gorge floor",
+      "lighting": "Clear daylight with cool shadow in the ravine",
+      "weather": "Strong mountain wind through the gorge",
+      "style": "epic_fantasy_paint",
+      "palette": "green",
+      "season": "spring",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied detail spans nearly the whole image.",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 319.1,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.208,
+        "twin_fraction_fine": 0.354,
+        "dominant_tone": 0.408,
+        "dark_fraction": 0.059,
+        "pieces_cap": 500
+      }
+    },
+    {
+      "id": "new_year_skaters_trace_01",
+      "quality": "medium",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Fireworks, snowy trees, buildings, skaters, and looping ice marks provide varied detail throughout.",
+        "The frozen river and dark sky have enough texture and visual landmarks to support assembly.",
+        "Strongly matches the winter skating and fireworks subject."
+      ],
+      "cost_usd": 0.034,
+      "warmth": -0.064,
+      "requested_style": "cinematic_photo",
+      "composition_profile": "panoramic",
+      "viewpoint": "High oblique view following the river bend",
+      "lighting": "Firework flashes against deep blue night",
+      "weather": "Cold, clear night with a faint river mist",
+      "style": "cinematic_photo",
+      "palette": "cold_blue",
+      "season": "winter",
+      "max_pieces": 280,
+      "max_pieces_reason": "Rich, varied detail extends across the scene, including textured ice and sky. · capped to 280 by puzzle metrics",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 338.8,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.542,
+        "twin_fraction_fine": 0.531,
+        "dominant_tone": 0.341,
+        "dark_fraction": 0.021,
+        "pieces_cap": 280
+      }
+    },
+    {
+      "id": "cyberpunk_vertical_underci_01",
+      "quality": "medium",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Dense walkways, dwellings, pipes, plants, and market details cover the frame",
+        "Bright neon shaft and varied lighting provide strong visual landmarks",
+        "Roofing and foliage have some repeated textures but remain distinguishable"
+      ],
+      "cost_usd": 0.034,
+      "warmth": 0.055,
+      "requested_style": "cinematic_photo",
+      "composition_profile": "isometric",
+      "viewpoint": "Isometric view down through the urban shaft",
+      "lighting": "Contrasting neon spill and shadow",
+      "weather": "Dry interior air with faint mechanical haze",
+      "style": "cyberpunk_neon",
+      "palette": "cold_blue",
+      "season": "none",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied detail and color landmarks are spread throughout.",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 249.7,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.188,
+        "twin_fraction_fine": 0.292,
+        "dominant_tone": 0.243,
+        "dark_fraction": 0.08,
+        "pieces_cap": 500
+      }
+    },
+    {
+      "id": "far_seas_coral_reef_01",
+      "quality": "medium",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Dense, colorful reef detail and varied sea life fill nearly the whole frame.",
+        "Corals, fish, and the diver provide clear visual landmarks for assembling.",
+        "A few open-water patches are less varied, but they retain texture and fish."
+      ],
+      "cost_usd": 0.034,
+      "warmth": -0.098,
+      "requested_style": "anime_scenic",
+      "composition_profile": "environmental",
+      "viewpoint": "Close underwater view along the reef face",
+      "lighting": "Clear daylight filtered through the sea",
+      "weather": "Calm water with gentle suspended currents",
+      "style": "anime_scenic",
+      "palette": "cold_blue",
+      "season": "none",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied detail spans nearly the entire image.",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 272.9,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.125,
+        "twin_fraction_fine": 0.203,
+        "dominant_tone": 0.356,
+        "dark_fraction": 0.009,
+        "pieces_cap": 500
+      }
+    },
+    {
+      "id": "realms_vast_underground_01",
+      "quality": "medium",
+      "score": 9,
+      "assemble_interest": 9,
+      "reasons": [
+        "Rich, varied detail spans the frame, from crystals and bridges to figures and textured paving.",
+        "Distinct colors and shapes make the image engaging and feasible to assemble.",
+        "The scene includes waterfalls and lush greenery, rather than a completely dry cavern floor."
+      ],
+      "cost_usd": 0.034,
+      "warmth": 0.022,
+      "requested_style": "anime_scenic",
+      "composition_profile": "symmetrical",
+      "viewpoint": "Centered view along the main bridge",
+      "lighting": "Soft mineral glow reflected from crystal faces",
+      "weather": "Still subterranean air",
+      "style": "anime_scenic",
+      "palette": "cold_blue",
+      "season": "none",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied detail and strong color contrasts cover nearly the whole frame.",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 265.3,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.104,
+        "twin_fraction_fine": 0.234,
+        "dominant_tone": 0.416,
+        "dark_fraction": 0.001,
+        "pieces_cap": 500
+      }
+    },
+    {
+      "id": "winter_blue_white_01",
+      "quality": "medium",
+      "score": 8,
+      "assemble_interest": 9,
+      "reasons": [
+        "Layered ice, rock textures, snow, flowers, and figures provide detail across the frame.",
+        "The crevasse matches the requested subject, though the explorer, dog, and spring flowers shift the mood from a quiet frozen scene.",
+        "Spring flowers make the depicted season a mismatch for the winter batch."
+      ],
+      "cost_usd": 0.034,
+      "warmth": -0.233,
+      "requested_style": "anime_scenic",
+      "composition_profile": "close_up",
+      "viewpoint": "From the rim, angled steeply into the crevasse",
+      "lighting": "Diffuse light softened by ice",
+      "weather": "Clear, frigid air with no falling snow",
+      "style": "anime_scenic",
+      "palette": "cold_blue",
+      "season": "spring",
+      "max_pieces": 500,
+      "max_pieces_reason": "Intricate ice, rock, and foreground details stay distinct throughout.",
+      "dark_warning": null,
+      "puzzle": {
+        "sharpness": 191.5,
+        "flat_fraction": 0.0,
+        "color_zones": 8,
+        "twin_fraction": 0.104,
+        "twin_fraction_fine": 0.422,
+        "dominant_tone": 0.507,
+        "dark_fraction": 0.001,
+        "pieces_cap": 500
+      }
+    }
+  ],
+  "rejected_items": [],
+  "reserved_items": []
+}

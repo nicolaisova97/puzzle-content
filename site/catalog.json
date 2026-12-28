@@ -1,7 +1,7 @@
 {
   "schema": "snappuzzle.catalog/1",
   "base_url": "https://nicolaisova97.github.io/puzzle-content/",
-  "count": 56,
+  "count": 62,
   "items": [
     {
       "id": "winter_snowy_forest_01",
@@ -2249,6 +2249,264 @@
       "quality": "high",
       "warmth": 0.085,
       "theme": "myths"
+    },
+    {
+      "id": "myths_great_bronze_01",
+      "category": "myths",
+      "category_label": {
+        "ru": "Мифы и легенды",
+        "en": "Myths & Legends"
+      },
+      "title": {
+        "ru": "Дракон над ущельем",
+        "en": "Dragon of the Gorge"
+      },
+      "tags": [
+        "dragon",
+        "mountains",
+        "fantasy",
+        "waterfall",
+        "temple",
+        "adventurer",
+        "landscape"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/myths_great_bronze_01.webp",
+        "thumb": "previews/myths_great_bronze_01.webp"
+      },
+      "style": "epic_fantasy_paint",
+      "palette": "green",
+      "time_of_day": "day",
+      "composition_profile": "character_scene",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied detail spans nearly the whole image.",
+      "quality": "medium",
+      "warmth": -0.014,
+      "theme": "myths"
+    },
+    {
+      "id": "new_year_skaters_trace_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Ледяной праздник",
+        "en": "Winter Ice Festival"
+      },
+      "tags": [
+        "winter",
+        "skating",
+        "fireworks",
+        "frozen river",
+        "snow",
+        "village",
+        "night"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/new_year_skaters_trace_01.webp",
+        "thumb": "previews/new_year_skaters_trace_01.webp"
+      },
+      "style": "cinematic_photo",
+      "palette": "cold_blue",
+      "time_of_day": "night",
+      "composition_profile": "panoramic",
+      "max_pieces": 280,
+      "max_pieces_reason": "Rich, varied detail extends across the scene, including textured ice and sky. · capped to 280 by puzzle metrics",
+      "quality": "medium",
+      "warmth": -0.064,
+      "theme": "new_year"
+    },
+    {
+      "id": "cyberpunk_vertical_underci_01",
+      "category": "future",
+      "category_label": {
+        "ru": "Будущее",
+        "en": "Future"
+      },
+      "title": {
+        "ru": "Неоновый ярус",
+        "en": "Neon Undercity"
+      },
+      "tags": [
+        "cyberpunk",
+        "undercity",
+        "neon",
+        "walkways",
+        "market",
+        "vertical",
+        "night"
+      ],
+      "difficulty": "medium",
+      "price": 150,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/cyberpunk_vertical_underci_01.webp",
+        "thumb": "previews/cyberpunk_vertical_underci_01.webp"
+      },
+      "style": "cyberpunk_neon",
+      "palette": "cold_blue",
+      "time_of_day": "night",
+      "composition_profile": "isometric",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied detail and color landmarks are spread throughout.",
+      "quality": "medium",
+      "warmth": 0.055,
+      "theme": "cyberpunk"
+    },
+    {
+      "id": "far_seas_coral_reef_01",
+      "category": "sea",
+      "category_label": {
+        "ru": "Море",
+        "en": "Sea"
+      },
+      "title": {
+        "ru": "Риф в бирюзе",
+        "en": "Turquoise Reef"
+      },
+      "tags": [
+        "coral",
+        "reef",
+        "underwater",
+        "fish",
+        "diver",
+        "tropical",
+        "ocean"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/far_seas_coral_reef_01.webp",
+        "thumb": "previews/far_seas_coral_reef_01.webp"
+      },
+      "style": "anime_scenic",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "composition_profile": "environmental",
+      "max_pieces": 500,
+      "max_pieces_reason": "Rich, varied detail spans nearly the entire image.",
+      "quality": "medium",
+      "warmth": -0.098,
+      "theme": "far_seas"
+    },
+    {
+      "id": "realms_vast_underground_01",
+      "category": "fantasy",
+      "category_label": {
+        "ru": "Фэнтези",
+        "en": "Fantasy"
+      },
+      "title": {
+        "ru": "Кристальный грот",
+        "en": "Crystal Cavern"
+      },
+      "tags": [
+        "crystals",
+        "cavern",
+        "fantasy",
+        "bridges",
+        "adventurers",
+        "waterfall",
+        "anime"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/realms_vast_underground_01.webp",
+        "thumb": "previews/realms_vast_underground_01.webp"
+      },
+      "style": "anime_scenic",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "composition_profile": "symmetrical",
+      "max_pieces": 500,
+      "max_pieces_reason": "Fine, varied detail and strong color contrasts cover nearly the whole frame.",
+      "quality": "medium",
+      "warmth": 0.022,
+      "theme": "realms"
+    },
+    {
+      "id": "winter_blue_white_01",
+      "category": "seasonal",
+      "category_label": {
+        "ru": "Сезонное",
+        "en": "Seasonal"
+      },
+      "title": {
+        "ru": "Ледяная расщелина",
+        "en": "Glacier Chasm"
+      },
+      "tags": [
+        "glacier",
+        "crevasse",
+        "ice",
+        "mountains",
+        "explorer",
+        "dog",
+        "flowers"
+      ],
+      "difficulty": "medium",
+      "price": 0,
+      "source": "AI (OpenAI gpt-image-2.6-sunburst)",
+      "license": "AI-generated (OpenAI)",
+      "flags": {
+        "isNew": true,
+        "isRare": false,
+        "isPro": false
+      },
+      "files": {
+        "full": "images/winter_blue_white_01.webp",
+        "thumb": "previews/winter_blue_white_01.webp"
+      },
+      "style": "anime_scenic",
+      "palette": "cold_blue",
+      "time_of_day": "day",
+      "composition_profile": "close_up",
+      "max_pieces": 500,
+      "max_pieces_reason": "Intricate ice, rock, and foreground details stay distinct throughout.",
+      "quality": "medium",
+      "warmth": -0.233,
+      "theme": "winter"
     }
   ]
 }
